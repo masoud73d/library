@@ -923,9 +923,11 @@ function confirmExit() {
 /* دریافت اطلاعات به‌روزرسانی از سایت و منبع پشتیبان گیت‌هاب */
 async function fetchUpdateInfo() {
   const stamp = Date.now();
+  // Prefer the page's own origin: it works on GitHub Pages and on the
+  // appassets offline fallback without depending on cross-origin CORS.
   const sources = [
-    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp,
-    "./update.json?t=" + stamp
+    "./update.json?t=" + stamp,
+    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp
   ];
   let lastInfo = null;
   let lastError = null;
@@ -982,6 +984,9 @@ function isNewerVersion(latest, installed) {
 }
 
 /* بررسی نسخه جدید و نمایش اعلان فقط در صورت جدیدتر بودن آن */
+let updateBannerRetryCount = 0;
+let updateBannerRetryTimer = null;
+
 async function checkUpdateBanner() {
   const banner = document.getElementById("updateBanner");
   const version = document.getElementById("bannerVersion");
@@ -1006,10 +1011,33 @@ async function checkUpdateBanner() {
     } else {
       banner.hidden = true;
     }
+    updateBannerRetryCount = 0;
+    if (updateBannerRetryTimer) {
+      clearTimeout(updateBannerRetryTimer);
+      updateBannerRetryTimer = null;
+    }
   } catch (error) {
     banner.hidden = true;
+    // The app may have opened its offline copy before the connection was ready.
+    // Retry a few times, and also retry immediately when connectivity returns.
+    if (updateBannerRetryCount < 5 && !updateBannerRetryTimer) {
+      updateBannerRetryCount += 1;
+      updateBannerRetryTimer = setTimeout(() => {
+        updateBannerRetryTimer = null;
+        checkUpdateBanner();
+      }, 3000);
+    }
   }
 }
+
+window.addEventListener("online", () => {
+  updateBannerRetryCount = 0;
+  if (updateBannerRetryTimer) {
+    clearTimeout(updateBannerRetryTimer);
+    updateBannerRetryTimer = null;
+  }
+  checkUpdateBanner();
+});
 
 /* مدیریت صفحه شروع */
 async function finishStartup() {
