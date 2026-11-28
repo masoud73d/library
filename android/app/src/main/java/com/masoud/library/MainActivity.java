@@ -704,6 +704,23 @@ public class MainActivity extends Activity {
                 info.put("device", Build.DEVICE);
                 info.put("product", Build.PRODUCT);
                 info.put("hardware", Build.HARDWARE);
+                // Android 12+ exposes the SoC model directly on supported devices.
+                // Keep vendor properties as fallbacks for OEMs that leave SOC_MODEL empty.
+                String socModel = "";
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    socModel = Build.SOC_MODEL;
+                }
+                info.put("socModel", firstNonEmpty(
+                        socModel,
+                        readSystemProperty("ro.soc.model"),
+                        readSystemProperty("ro.vendor.soc.model"),
+                        readSystemProperty("ro.hardware.chipname"),
+                        readSystemProperty("ro.mediatek.platform")
+                ));
+                info.put("boardPlatform", firstNonEmpty(
+                        readSystemProperty("ro.board.platform"),
+                        readSystemProperty("ro.boot.hardware")
+                ));
                 info.put("display", Build.DISPLAY);
                 info.put("buildNumber", Build.VERSION.INCREMENTAL);
                 info.put("androidVersion", Build.VERSION.RELEASE);
