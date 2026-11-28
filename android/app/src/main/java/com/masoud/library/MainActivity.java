@@ -869,8 +869,13 @@ public class MainActivity extends Activity {
             return -1;
         }
 
-        private String firstNonEmpty(String first, String second) {
-            return first != null && !first.trim().isEmpty() ? first : (second == null ? "" : second);
+        private String firstNonEmpty(String... values) {
+            if (values != null) {
+                for (String value : values) {
+                    if (value != null && !value.trim().isEmpty()) return value.trim();
+                }
+            }
+            return "";
         }
 
         @JavascriptInterface
