@@ -10,6 +10,10 @@ import android.os.StatFs;
 import org.json.JSONObject;
 import org.json.JSONArray;
 import java.lang.reflect.Method;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import android.os.Bundle;
 import android.os.Build;
 import android.os.Message;
@@ -884,6 +888,39 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isNetworkAvailable() {
             return trustedLocalPageLoaded && MainActivity.this.isNetworkAvailable();
+        }
+
+        @JavascriptInterface
+        public String getLatestUpdateInfo() {
+            if (!trustedLocalPageLoaded || !MainActivity.this.isNetworkAvailable()) return "";
+            HttpURLConnection connection = null;
+            try {
+                URL url = new URL("https://raw.githubusercontent.com/masoud73d/library/main/update.json");
+                connection = (HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(7000);
+                connection.setReadTimeout(7000);
+                connection.setUseCaches(false);
+                connection.setRequestProperty("Cache-Control", "no-cache");
+                connection.setRequestProperty("User-Agent", "Library-Android-Updater");
+                int status = connection.getResponseCode();
+                if (status != HttpURLConnection.HTTP_OK) return "";
+                StringBuilder body = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) body.append(line);
+                }
+                JSONObject info = new JSONObject(body.toString());
+                if (!info.optBoolean("published", false)
+                        || !info.optString("version", "").matches("[0-9]+(\\.[0-9]+)*")
+                        || !info.optString("downloadUrl", "").startsWith("https://")) return "";
+                return info.toString();
+            } catch (Exception ignored) {
+                return "";
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
         }
 
         @JavascriptInterface
