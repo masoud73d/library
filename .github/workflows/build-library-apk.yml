@@ -147,6 +147,50 @@ jobs:
           for file in provinces.json cities.json counties.json county-centers.json; do
             curl -fLsS "https://raw.githubusercontent.com/masoud73d/fasle-yab/${TOOL_REFS[fasle-yab]}/$file" -o "$ROOT/tools/fasle-yab/$file"
           done
+          # Remove tool-level developer/about panels from the packaged Android tools only.
+          # The hosted website and its main-page About Me section are intentionally untouched.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("android/app/src/main/assets/offline/tools")
+          marker = "library-tool-about-cleanup-v1"
+          script = r'''<script id="library-tool-about-cleanup-v1">
+          (function(){
+            "use strict";
+            var normalize=function(value){return String(value||"").replace(/[\\s‌]+/g,"").toLowerCase();};
+            var isAbout=function(value){return /دربارهمن|دربارهبرنامه|aboutme|aboutthedeveloper|aboutdeveloper/.test(normalize(value));};
+            function sweep(){
+              document.querySelectorAll('button,a,[role="button"],input[type="button"],input[type="submit"]').forEach(function(el){
+                var label=[el.innerText,el.textContent,el.getAttribute("aria-label"),el.getAttribute("title"),el.value].filter(Boolean).join(" ");
+                if(isAbout(label)) el.remove();
+              });
+              document.querySelectorAll('dialog,[role="dialog"],[aria-modal="true"],.modal,.modal-backdrop,.about-panel,#about,#aboutPanel,#aboutModal,[id*="about" i],[class*="about" i]').forEach(function(el){
+                if(el===document.body||el===document.documentElement) return;
+                var label=el.innerText||el.textContent||"";
+                var identity=String(el.id||"")+" "+String(el.className||"");
+                if(isAbout(label)||/about/i.test(identity)) el.remove();
+              });
+            }
+            sweep();
+            new MutationObserver(sweep).observe(document.documentElement,{childList:true,subtree:true});
+          })();
+          </script>'''
+          patched = 0
+          for file in root.glob("*/index.html"):
+              content = file.read_text(encoding="utf-8")
+              if marker in content:
+                  continue
+              if re.search(r"</body\\s*>", content, flags=re.I):
+                  content = re.sub(r"</body\\s*>", lambda match: script + "\\n" + match.group(0), content, count=1, flags=re.I)
+              else:
+                  content += "\\n" + script
+              file.write_text(content, encoding="utf-8")
+              patched += 1
+          print(f"Android tool About Me cleanup injected into {patched} tool pages.")
+          if patched != 19:
+              raise SystemExit(f"Expected 19 tool pages to be patched, found {patched}.")
+          PY
+
           # Vendor browser libraries so the core tools do not depend on a CDN at runtime.
           curl -fLsS https://cdn.tailwindcss.com/3.4.17 -o "$ROOT/vendor/tailwind.js"
           curl -fLsS https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o "$ROOT/vendor/three.min.js"
