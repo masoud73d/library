@@ -1099,6 +1099,38 @@ function openBook(index) {
 
   const frame = document.getElementById("appFrame");
 
+  // Android-only filter: keep the main library About page, hide About controls inside tools.
+  if (!frame.dataset.androidAboutFilterInstalled) {
+    frame.dataset.androidAboutFilterInstalled = "true";
+    const removeBookAbout = () => {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.body) return;
+        const aboutLabel = /درباره\s*(?:من|سازنده|توسعه[‌\s]?دهنده)|about\s*(?:me|developer)/i;
+        Array.from(doc.querySelectorAll("button, a, [role='button'], input[type='button'], input[type='submit']")).forEach(el => {
+          const label = [el.innerText, el.textContent, el.getAttribute("aria-label"), el.getAttribute("title"), el.value].filter(Boolean).join(" ");
+          if (aboutLabel.test(label)) el.remove();
+        });
+        Array.from(doc.querySelectorAll("[id*='about' i], [class*='about' i], [id*='developer' i], [class*='developer' i], #modal")).forEach(el => {
+          if (!el.isConnected || el === doc.body) return;
+          const content = el.innerText || el.textContent || "";
+          const hasDeveloperInfo = /masoud\s+delavar/i.test(content) || /masoud0098d@gmail\.com/i.test(content);
+          if (hasDeveloperInfo && aboutLabel.test(content)) el.remove();
+        });
+      } catch (error) {}
+    };
+    frame.addEventListener("load", () => {
+      removeBookAbout();
+      try {
+        const doc = frame.contentDocument;
+        if (doc && doc.documentElement && !doc.documentElement.dataset.aboutObserverInstalled) {
+          doc.documentElement.dataset.aboutObserverInstalled = "true";
+          new MutationObserver(removeBookAbout).observe(doc.documentElement, { childList: true, subtree: true });
+        }
+      } catch (error) {}
+    });
+  }
+
   frame.src = "about:blank";
 
   document.getElementById("appOverlay").classList.add("show");
