@@ -443,6 +443,12 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { return false; }
     }
 
+    private boolean isTrustedLibraryPageLoaded() {
+        if (trustedLocalPageLoaded) return true;
+        WebView current = webView;
+        return current != null && isLibraryWebsiteUrl(current.getUrl());
+    }
+
     private boolean isNetworkAvailable() {
         try {
             ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
@@ -887,13 +893,13 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isNetworkAvailable() {
-            return trustedLocalPageLoaded && MainActivity.this.isNetworkAvailable();
+            return isTrustedLibraryPageLoaded() && MainActivity.this.isNetworkAvailable();
         }
 
         // Native updater bridge reads the live release metadata without WebView CORS.
         @JavascriptInterface
         public String getLatestUpdateInfo() {
-            if (!trustedLocalPageLoaded || !MainActivity.this.isNetworkAvailable()) return "";
+            if (!isTrustedLibraryPageLoaded() || !MainActivity.this.isNetworkAvailable()) return "";
             HttpURLConnection connection = null;
             try {
                 URL url = new URL("https://raw.githubusercontent.com/masoud73d/library/main/update.json");
@@ -926,7 +932,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String getAppVersion() {
-            if (!trustedLocalPageLoaded) return "";
+            if (!isTrustedLibraryPageLoaded()) return "";
             try {
                 android.content.pm.PackageInfo packageInfo =
                         getPackageManager().getPackageInfo(getPackageName(), 0);
