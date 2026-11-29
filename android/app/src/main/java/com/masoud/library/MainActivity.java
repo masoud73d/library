@@ -890,6 +890,7 @@ public class MainActivity extends Activity {
             return trustedLocalPageLoaded && MainActivity.this.isNetworkAvailable();
         }
 
+        // Native updater bridge reads the live release metadata without WebView CORS.
         @JavascriptInterface
         public String getLatestUpdateInfo() {
             if (!trustedLocalPageLoaded || !MainActivity.this.isNetworkAvailable()) return "";
