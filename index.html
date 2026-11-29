@@ -997,14 +997,19 @@ async function fetchUpdateInfo() {
 
   const pageSource = "./update.json?t=" + stamp;
   const rawSource =
-    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp;
+    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?nocache=" + stamp;
+  const cdnSource =
+    "https://cdn.jsdelivr.net/gh/masoud73d/library@main/update.json?nocache=" + stamp;
   const isAndroidApp = !!(window.AndroidApp &&
     typeof window.AndroidApp.getAppVersion === "function");
-  // Never treat the APK's bundled update.json as live release metadata:
-  // it is frozen at build time and can falsely report that an old APK is current.
+  // Do not trust a single CDN response: stale edge caches previously made
+  // Android report that an older installed build was already up to date.
+  // Never use the APK-bundled metadata because it is frozen at build time.
   const sources = isAndroidApp
-    ? [rawSource]
-    : (isHostedLibraryPage ? [pageSource, rawSource] : [rawSource, pageSource]);
+    ? [rawSource, cdnSource]
+    : (isHostedLibraryPage
+        ? [pageSource, rawSource, cdnSource]
+        : [rawSource, cdnSource, pageSource]);
 
   const results = await Promise.all(sources.map(async source => {
     try {
