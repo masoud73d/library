@@ -90,27 +90,7 @@ jobs:
           ROOT="android/app/src/main/assets/offline"
           mkdir -p "$ROOT/tools" "$ROOT/vendor"
           cp index.html "$ROOT/index.html"
-          # Keep the packaged offline copy checking the live release metadata first,
-          # so an old bundled update.json cannot hide a newer APK from the updater.
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("android/app/src/main/assets/offline/index.html")
-          content = path.read_text(encoding="utf-8")
-          remote_first = '"https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp,'
-          local_first = '"./update.json?t=" + stamp,'
-          if remote_first in content and content.index(remote_first) < content.index(local_first):
-              print("Android offline updater already checks live release metadata first.")
-          elif local_first in content and remote_first in content:
-              content = content.replace(
-                  local_first + "\n    " + remote_first,
-                  remote_first + "\n    " + local_first,
-                  1
-              )
-              path.write_text(content, encoding="utf-8")
-              print("Android offline updater now checks live release metadata first.")
-          else:
-              raise SystemExit("Expected updater source entries were not found in offline index.html")
-          PY
+          # The source index.html already checks live release metadata before the bundled fallback.
           cp library-bg.png "$ROOT/library-bg.png"
           cp update.json "$ROOT/update.json"
           declare -A TOOL_REFS=(
