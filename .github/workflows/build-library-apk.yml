@@ -92,6 +92,7 @@ jobs:
           cp index.html "$ROOT/index.html"
           # The source index.html already checks live release metadata before the bundled fallback.
           cp library-bg.png "$ROOT/library-bg.png"
+          cp second-library-image.js "$ROOT/second-library-image.js"
           cp update.json "$ROOT/update.json"
           declare -A TOOL_REFS=(
             [jadval-tanavobi]=d2929cecf15f7491422e09b0fbc6590b0d24b733
