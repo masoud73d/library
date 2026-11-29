@@ -890,14 +890,14 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
   </div>
 </div>
 
-<script src="./second-library-image.js"></script>
+
 <script>
 /* ورود به کتابخانه دوم با انیمیشن و سوایپ */
 let secondLibraryOpen=false,secondLibraryHistoryEntry=false;
 function openSecondLibrary(){
  if(secondLibraryOpen)return;
  const screen=document.getElementById("secondLibraryScreen"),image=document.getElementById("secondLibraryImage");
- if(!image.src)image.src=window.SECOND_LIBRARY_IMAGE||"";
+ if(!image.getAttribute("src"))image.src="./second-library-image.webp";
  if(!image.src){console.error("Second library image asset is missing.");return;}
  secondLibraryOpen=true;document.body.classList.add("second-library-active");screen.classList.add("active");document.body.style.overflow="hidden";
  try{history.pushState({secondLibrary:true},"",location.href);secondLibraryHistoryEntry=true;}catch(e){}
