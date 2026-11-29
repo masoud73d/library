@@ -157,7 +157,7 @@ jobs:
           script = r'''<script id="library-tool-about-cleanup-v1">
           (function(){
             "use strict";
-            var normalize=function(value){return String(value||"").replace(/[\\s‌]+/g,"").toLowerCase();};
+            var normalize=function(value){return String(value||"").replace(/[\s‌]+/g,"").toLowerCase();};
             var isAbout=function(value){return /دربارهمن|دربارهبرنامه|aboutme|aboutthedeveloper|aboutdeveloper/.test(normalize(value));};
             function sweep(){
               document.querySelectorAll('button,a,[role="button"],input[type="button"],input[type="submit"]').forEach(function(el){
@@ -180,10 +180,10 @@ jobs:
               content = file.read_text(encoding="utf-8")
               if marker in content:
                   continue
-              if re.search(r"</body\\s*>", content, flags=re.I):
-                  content = re.sub(r"</body\\s*>", lambda match: script + "\\n" + match.group(0), content, count=1, flags=re.I)
+              if re.search(r"</body\s*>", content, flags=re.I):
+                  content = re.sub(r"</body\s*>", lambda match: script + "\n" + match.group(0), content, count=1, flags=re.I)
               else:
-                  content += "\\n" + script
+                  content += "\n" + script
               file.write_text(content, encoding="utf-8")
               patched += 1
           print(f"Android tool About Me cleanup injected into {patched} tool pages.")
