@@ -324,3 +324,5 @@ jobs:
 # Use the Android API signature onRangeStart(String,int,int,int).
 # Publish the next verified APK release when the commit message includes [publish-apk].
 # Release publication is intentionally gated to avoid publishing unreviewed builds.
+
+# Trigger verified publication of the updater bridge fix.
