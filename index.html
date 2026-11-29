@@ -922,11 +922,24 @@ function confirmExit() {
 
 /* دریافت اطلاعات به‌روزرسانی از سایت و منبع پشتیبان گیت‌هاب */
 async function fetchUpdateInfo() {
+  // In the Android app, retrieve release metadata through the native bridge.
+  // This avoids WebView cross-origin/CORS failures from the appassets origin.
+  if (window.AndroidApp &&
+      typeof window.AndroidApp.getLatestUpdateInfo === "function") {
+    try {
+      const nativeInfo = window.AndroidApp.getLatestUpdateInfo();
+      if (nativeInfo) {
+        const info = JSON.parse(nativeInfo);
+        const validUrl = typeof info.downloadUrl === "string" &&
+          /^https:\/\//i.test(info.downloadUrl);
+        if (info.published === true && validUrl && info.version) return info;
+      }
+    } catch (error) {
+      // Continue with the web sources if the native request is unavailable.
+    }
+  }
+
   const stamp = Date.now();
-  // Prefer the page's own origin: it works on GitHub Pages and on the
-  // appassets offline fallback without depending on cross-origin CORS.
-  // Prefer the live GitHub metadata first. The packaged offline update.json
-  // can be older than the installed app and must not mask a newer release.
   const sources = [
     "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp,
     "./update.json?t=" + stamp
