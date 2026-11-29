@@ -231,6 +231,20 @@ button {
   border-radius: 16px;
 }
 
+/* کتابخانه دوم و انتقال سینمایی */
+.second-library-entry{position:absolute;left:50%;bottom:8.1%;transform:translateX(-50%);z-index:9;min-width:190px;padding:10px 22px;border:1px solid #e8bd72;border-radius:13px;color:#fff0d2;font-size:14px;font-weight:bold;white-space:nowrap;background:linear-gradient(145deg,rgba(132,79,29,.98),rgba(40,19,9,.98));box-shadow:0 5px 20px #000b,inset 0 1px 0 #ffffff45}
+.second-library-entry:active{transform:translateX(-50%) scale(.97)}
+.scene{transition:transform .72s cubic-bezier(.2,.8,.2,1),filter .72s ease;transform-style:preserve-3d}
+body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotateY(-5deg);filter:brightness(.38) blur(2px)}
+.second-library-screen{position:fixed;inset:0;z-index:10020;display:flex;align-items:flex-start;justify-content:center;overflow:auto;background:radial-gradient(circle at 50% 50%,#9b5b19 0%,#241006 55%,#080402 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),visibility .7s;overscroll-behavior:contain;touch-action:pan-y}
+.second-library-screen.active{opacity:1;visibility:visible;pointer-events:auto}
+.second-library-screen:before{content:"";position:fixed;inset:-30%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,204,112,.48),rgba(255,145,35,.12) 32%,transparent 65%);transform:scale(.35);transition:transform .8s ease,opacity .55s ease}
+.second-library-screen.active:before{opacity:1;transform:scale(1.3)}
+.second-library-image{position:relative;z-index:1;display:block;width:100%;max-width:754px;height:auto;min-height:100dvh;object-fit:contain;object-position:top center;opacity:0;transform:scale(1.075) translateY(18px);filter:blur(9px) brightness(.65);transition:opacity .68s ease .08s,transform .78s cubic-bezier(.16,1,.3,1) .04s,filter .72s ease .08s;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.second-library-screen.active .second-library-image{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}
+.second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
+@media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
+
 /* دکمه خروج */
 .exit-button {
   position: absolute;
@@ -767,12 +781,19 @@ button {
     <button class="hotspot book-16" type="button" aria-label="آب و هوا" onclick="openBook(15)"></button>
     <button class="hotspot book-17" type="button" aria-label="دانشنامه جهان شناسی" onclick="openBook(16)"></button>
     <button class="hotspot book-18" type="button" aria-label="مرکز زمان" onclick="openBook(17)"></button>
-    <button class="hotspot book-19" type="button" aria-label="فاصله یاب" onclick="openBook(18)"></button><button class="exit-button" type="button" onclick="showExitConfirm()">
+    <button class="hotspot book-19" type="button" aria-label="فاصله یاب" onclick="openBook(18)"></button>
+    <button class="second-library-entry" type="button" onclick="openSecondLibrary()">📚 کتاب خونه دوم</button>
+    <button class="exit-button" type="button" onclick="showExitConfirm()">
       خروج از برنامه
     </button>
 
   </div>
 </main>
+
+<div class="second-library-screen" id="secondLibraryScreen" aria-label="کتابخانه دوم">
+  <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
+  <button class="second-library-back" type="button" onclick="closeSecondLibrary()">‹ بازگشت به کتابخانه اول</button>
+</div>
 
 <!-- تأیید خروج -->
 <div class="exit-confirm" id="exitConfirm" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle">
@@ -869,7 +890,32 @@ button {
   </div>
 </div>
 
+<script src="./second-library-image.js"></script>
 <script>
+/* ورود به کتابخانه دوم با انیمیشن و سوایپ */
+let secondLibraryOpen=false,secondLibraryHistoryEntry=false;
+function openSecondLibrary(){
+ if(secondLibraryOpen)return;
+ const screen=document.getElementById("secondLibraryScreen"),image=document.getElementById("secondLibraryImage");
+ if(!image.src)image.src=window.SECOND_LIBRARY_IMAGE||"";
+ if(!image.src){console.error("Second library image asset is missing.");return;}
+ secondLibraryOpen=true;document.body.classList.add("second-library-active");screen.classList.add("active");document.body.style.overflow="hidden";
+ try{history.pushState({secondLibrary:true},"",location.href);secondLibraryHistoryEntry=true;}catch(e){}
+}
+function closeSecondLibrary(fromHistory=false){
+ if(!secondLibraryOpen)return;
+ secondLibraryOpen=false;document.getElementById("secondLibraryScreen").classList.remove("active");document.body.classList.remove("second-library-active");document.body.style.overflow="";
+ if(!fromHistory&&secondLibraryHistoryEntry){secondLibraryHistoryEntry=false;try{history.back();}catch(e){}}else secondLibraryHistoryEntry=false;
+}
+window.addEventListener("popstate",()=>{if(secondLibraryOpen)closeSecondLibrary(true);});
+(function(){
+ let sx=0,sy=0;const scene=document.querySelector(".scene"),screen=document.getElementById("secondLibraryScreen");if(!scene||!screen)return;
+ scene.addEventListener("touchstart",e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}},{passive:true});
+ scene.addEventListener("touchend",e=>{if(secondLibraryOpen||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dx< -70&&Math.abs(dx)>Math.abs(dy)*1.35)openSecondLibrary();},{passive:true});
+ screen.addEventListener("touchstart",e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}},{passive:true});
+ screen.addEventListener("touchend",e=>{if(!secondLibraryOpen||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dx>75&&Math.abs(dx)>Math.abs(dy)*1.35)closeSecondLibrary();},{passive:true});
+})();
+
 const books = [
   { name: "جدول تناوبی", url: "https://masoud73d.github.io/jadval-tanavobi/" },
   { name: "داروشناس", url: "https://masoud73d.github.io/darooshenas/" },
