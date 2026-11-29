@@ -925,9 +925,11 @@ async function fetchUpdateInfo() {
   const stamp = Date.now();
   // Prefer the page's own origin: it works on GitHub Pages and on the
   // appassets offline fallback without depending on cross-origin CORS.
+  // Prefer the live GitHub metadata first. The packaged offline update.json
+  // can be older than the installed app and must not mask a newer release.
   const sources = [
-    "./update.json?t=" + stamp,
-    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp
+    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp,
+    "./update.json?t=" + stamp
   ];
   let lastInfo = null;
   let lastError = null;
