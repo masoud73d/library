@@ -967,8 +967,8 @@ async function fetchUpdateInfo() {
       if (!response.ok) throw new Error("Update source unavailable: " + response.status);
       const info = await response.json();
       const validVersion = /^[0-9]+(\.[0-9]+)*$/.test(String(info.version || ""));
-      const validUrl = typeof info.downloadUrl === "string" &&
-            info.downloadUrl.startsWith("https://")) {
+    const validUrl = typeof info.downloadUrl === "string" &&
+      info.downloadUrl.startsWith("https://");
       if (info.published === true && validVersion && validUrl) return info;
       throw new Error("Invalid update metadata");
     } catch (error) {
@@ -1039,7 +1039,7 @@ async function checkUpdateBanner() {
     const info = await fetchUpdateInfo();
     const installedVersion = getInstalledAppVersion();
     const validUrl = typeof info.downloadUrl === "string" &&
-            info.downloadUrl.startsWith("https://")) {
+      info.downloadUrl.startsWith("https://");
 
     const isAndroidApp = !!(window.AndroidApp &&
       typeof window.AndroidApp.exitApp === "function");
@@ -1294,7 +1294,7 @@ async function loadUpdateInfo() {
   try {
     const info = await fetchUpdateInfo();
     const safeUrl = typeof info.downloadUrl === "string" &&
-            info.downloadUrl.startsWith("https://")) {
+      info.downloadUrl.startsWith("https://");
 
     const installedVersion = getInstalledAppVersion();
     const isAndroidApp = !!(window.AndroidApp &&
