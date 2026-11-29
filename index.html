@@ -1057,7 +1057,7 @@ function isNewerVersion(latest, installed) {
     const parts = String(value).trim().replace(/^v/i, "").split(".").map(Number);
     if (!parts.length || parts.some(part => !Number.isInteger(part) || part < 0)) return null;
 
-    // Android may expose versionCode as a bare number (e.g. "297"),
+    // Normalize bare Android versionCode values (e.g. "297") to this app's 1.0.N scheme.
     // while update.json uses the matching versionName format ("1.0.297").
     return parts.length === 1 ? [1, 0, parts[0]] : parts;
   };
