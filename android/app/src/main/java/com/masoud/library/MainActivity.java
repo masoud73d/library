@@ -897,40 +897,64 @@ public class MainActivity extends Activity {
         }
 
         // Native updater bridge reads the live release metadata without WebView CORS.
+        private boolean isNewerReleaseVersion(String candidate, String current) {
+            try {
+                String[] a = candidate.split("\\.");
+                String[] b = current.split("\\.");
+                int count = Math.max(a.length, b.length);
+                for (int i = 0; i < count; i++) {
+                    int av = i < a.length ? Integer.parseInt(a[i]) : 0;
+                    int bv = i < b.length ? Integer.parseInt(b[i]) : 0;
+                    if (av > bv) return true;
+                    if (av < bv) return false;
+                }
+            } catch (Exception ignored) { }
+            return false;
+        }
+
         @JavascriptInterface
         public String getLatestUpdateInfo() {
-            // Try the live release endpoint directly. NET_CAPABILITY_VALIDATED can
-            // briefly be false even when HTTPS requests are possible (for example
-            // during VPN or network handover), so do not block the updater here.
             if (!isTrustedLibraryPageLoaded()) return "";
-            HttpURLConnection connection = null;
-            try {
-                URL url = new URL("https://raw.githubusercontent.com/masoud73d/library/main/update.json");
-                connection = (HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("GET");
-                connection.setConnectTimeout(7000);
-                connection.setReadTimeout(7000);
-                connection.setUseCaches(false);
-                connection.setRequestProperty("Cache-Control", "no-cache");
-                connection.setRequestProperty("User-Agent", "Library-Android-Updater");
-                int status = connection.getResponseCode();
-                if (status != HttpURLConnection.HTTP_OK) return "";
-                StringBuilder body = new StringBuilder();
-                try (BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) body.append(line);
+            String stamp = String.valueOf(System.currentTimeMillis());
+            String[] sources = new String[] {
+                    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?nocache=" + stamp,
+                    "https://cdn.jsdelivr.net/gh/masoud73d/library@main/update.json?nocache=" + stamp,
+                    "https://masoud73d.github.io/library/update.json?nocache=" + stamp
+            };
+            JSONObject best = null;
+            for (String source : sources) {
+                HttpURLConnection connection = null;
+                try {
+                    connection = (HttpURLConnection) new URL(source).openConnection();
+                    connection.setRequestMethod("GET");
+                    connection.setConnectTimeout(6000);
+                    connection.setReadTimeout(6000);
+                    connection.setUseCaches(false);
+                    connection.setRequestProperty("Cache-Control", "no-cache, no-store");
+                    connection.setRequestProperty("Pragma", "no-cache");
+                    connection.setRequestProperty("User-Agent", "Library-Android-Updater");
+                    if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) continue;
+                    StringBuilder body = new StringBuilder();
+                    try (BufferedReader reader = new BufferedReader(
+                            new InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = reader.readLine()) != null) body.append(line);
+                    }
+                    JSONObject info = new JSONObject(body.toString());
+                    String version = info.optString("version", "");
+                    if (!info.optBoolean("published", false)
+                            || !version.matches("[0-9]+(\\.[0-9]+)*")
+                            || !info.optString("downloadUrl", "").startsWith("https://")) continue;
+                    if (best == null || isNewerReleaseVersion(version, best.optString("version", ""))) {
+                        best = info;
+                    }
+                } catch (Exception ignored) {
+                    // Try the next independent metadata host.
+                } finally {
+                    if (connection != null) connection.disconnect();
                 }
-                JSONObject info = new JSONObject(body.toString());
-                if (!info.optBoolean("published", false)
-                        || !info.optString("version", "").matches("[0-9]+(\\.[0-9]+)*")
-                        || !info.optString("downloadUrl", "").startsWith("https://")) return "";
-                return info.toString();
-            } catch (Exception ignored) {
-                return "";
-            } finally {
-                if (connection != null) connection.disconnect();
             }
+            return best == null ? "" : best.toString();
         }
 
         @JavascriptInterface
