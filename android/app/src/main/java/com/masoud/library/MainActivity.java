@@ -899,7 +899,10 @@ public class MainActivity extends Activity {
         // Native updater bridge reads the live release metadata without WebView CORS.
         @JavascriptInterface
         public String getLatestUpdateInfo() {
-            if (!isTrustedLibraryPageLoaded() || !MainActivity.this.isNetworkAvailable()) return "";
+            // Try the live release endpoint directly. NET_CAPABILITY_VALIDATED can
+            // briefly be false even when HTTPS requests are possible (for example
+            // during VPN or network handover), so do not block the updater here.
+            if (!isTrustedLibraryPageLoaded()) return "";
             HttpURLConnection connection = null;
             try {
                 URL url = new URL("https://raw.githubusercontent.com/masoud73d/library/main/update.json");
