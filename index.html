@@ -964,7 +964,30 @@ function confirmExit() {
   }
 }
 
-/* دریافت اطلاعات به‌روزرسانی؛ این نسخه در APK و فایل آفلاین نیز بسته‌بندی می‌شود */
+/* تبدیل پاسخ Release API گیت‌هاب به قالب یکسان اطلاعات آپدیت */
+function normalizeUpdateInfo(payload) {
+  if (!payload || typeof payload !== "object") return null;
+  if (typeof payload.tag_name === "string") {
+    if (payload.draft === true || payload.prerelease === true) return null;
+    const version = payload.tag_name.replace(/^v/i, "");
+    const assets = Array.isArray(payload.assets) ? payload.assets : [];
+    const apk = assets.find(asset =>
+      asset && typeof asset.name === "string" &&
+      /^library-.*\.apk$/i.test(asset.name) &&
+      typeof asset.browser_download_url === "string" &&
+      asset.browser_download_url.startsWith("https://")
+    );
+    if (!apk) return null;
+    return {
+      version, published: true, downloadUrl: apk.browser_download_url,
+      releaseNotes: payload.body || "نسخه جدید کتابخانه منتشر شده است.",
+      updatedAt: payload.published_at || payload.created_at || ""
+    };
+  }
+  return payload;
+}
+
+/* دریافت اطلاعات به‌روزرسانی از Release API و چند آینه مستقل */
 async function fetchUpdateInfo() {
   const candidates = [];
   let lastError = null;
@@ -995,6 +1018,7 @@ async function fetchUpdateInfo() {
     }
   }
 
+  const releaseApiSource = "https://api.github.com/repos/masoud73d/library/releases/latest?nocache=" + stamp;
   const pageSource = "./update.json?t=" + stamp;
   const rawSource =
     "https://raw.githubusercontent.com/masoud73d/library/main/update.json?nocache=" + stamp;
@@ -1008,10 +1032,10 @@ async function fetchUpdateInfo() {
   // frozen at APK build time and can falsely claim that an old installation is current.
   // Use independent hosts so a blocked or stale GitHub Raw response is not decisive.
   const sources = isAndroidApp
-    ? [rawSource, cdnSource, pagesSource]
+    ? [releaseApiSource, rawSource, cdnSource, pagesSource]
     : (isHostedLibraryPage
-        ? [pageSource, rawSource, cdnSource]
-        : [rawSource, cdnSource, pagesSource, pageSource]);
+        ? [releaseApiSource, pageSource, rawSource, cdnSource]
+        : [releaseApiSource, rawSource, cdnSource, pagesSource, pageSource]);
 
   const results = await Promise.all(sources.map(async source => {
     try {
@@ -1020,10 +1044,12 @@ async function fetchUpdateInfo() {
         headers: { "Cache-Control": "no-cache" }
       });
       if (!response.ok) throw new Error("Update source unavailable: " + response.status);
-      const info = await response.json();
+      const payload = await response.json();
+      const info = normalizeUpdateInfo(payload);
+      if (!info) throw new Error("Unusable update metadata");
       const validVersion = /^[0-9]+(\.[0-9]+)*$/.test(String(info.version || ""));
-    const validUrl = typeof info.downloadUrl === "string" &&
-      info.downloadUrl.startsWith("https://");
+      const validUrl = typeof info.downloadUrl === "string" &&
+        info.downloadUrl.startsWith("https://");
       if (info.published === true && validVersion && validUrl) return info;
       throw new Error("Invalid update metadata");
     } catch (error) {
@@ -1124,12 +1150,12 @@ async function checkUpdateBanner() {
     banner.hidden = true;
     // The app may have opened its offline copy before the connection was ready.
     // Retry a few times, and also retry immediately when connectivity returns.
-    if (updateBannerRetryCount < 5 && !updateBannerRetryTimer) {
+    if (!updateBannerRetryTimer) {
       updateBannerRetryCount += 1;
       updateBannerRetryTimer = setTimeout(() => {
         updateBannerRetryTimer = null;
         checkUpdateBanner();
-      }, 3000);
+      }, 30000);
     }
   }
 }
@@ -1142,6 +1168,15 @@ window.addEventListener("online", () => {
   }
   checkUpdateBanner();
 });
+
+// Re-check after returning from the installer or switching back to the app.
+window.addEventListener("focus", checkUpdateBanner);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkUpdateBanner();
+});
+setInterval(() => {
+  if (document.visibilityState === "visible") checkUpdateBanner();
+}, 5 * 60 * 1000);
 
 /* مدیریت صفحه شروع */
 async function finishStartup() {
