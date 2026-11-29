@@ -922,48 +922,76 @@ function confirmExit() {
 
 /* دریافت اطلاعات به‌روزرسانی از سایت و منبع پشتیبان گیت‌هاب */
 async function fetchUpdateInfo() {
-  // In the Android app, retrieve release metadata through the native bridge.
-  // This avoids WebView cross-origin/CORS failures from the appassets origin.
+  const candidates = [];
+  let lastError = null;
+  const stamp = Date.now();
+  const isHostedLibraryPage =
+    location.protocol === "https:" &&
+    location.hostname === "masoud73d.github.io" &&
+    (location.pathname === "/library" || location.pathname.startsWith("/library/"));
+
+  // On the hosted app, prefer its same-origin update file. The native bridge
+  // in older installed APKs may reject the hosted origin, so it must not be
+  // the only source of update information.
   if (window.AndroidApp &&
       typeof window.AndroidApp.getLatestUpdateInfo === "function") {
     try {
       const nativeInfo = window.AndroidApp.getLatestUpdateInfo();
       if (nativeInfo) {
         const info = JSON.parse(nativeInfo);
-        const validUrl = typeof info.downloadUrl === "string" &&
-          /^https:\/\//i.test(info.downloadUrl);
-        if (info.published === true && validUrl && info.version) return info;
+        if (info.published === true &&
+            /^[0-9]+(\\.[0-9]+)*$/.test(String(info.version || "")) &&
+            typeof info.downloadUrl === "string" &&
+            /^https:\\/\\//i.test(info.downloadUrl)) {
+          candidates.push(info);
+        }
       }
-    } catch (error) {
-      // Continue with the web sources if the native request is unavailable.
-    }
-  }
-
-  const stamp = Date.now();
-  const sources = [
-    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp,
-    "./update.json?t=" + stamp
-  ];
-  let lastInfo = null;
-  let lastError = null;
-
-  for (const source of sources) {
-    try {
-      const response = await fetch(source, { cache: "no-store" });
-      if (!response.ok) throw new Error("Update source unavailable");
-      const info = await response.json();
-      lastInfo = info;
-
-      const validUrl = typeof info.downloadUrl === "string" &&
-        /^https:\/\//i.test(info.downloadUrl);
-
-      if (info.published === true && validUrl) return info;
     } catch (error) {
       lastError = error;
     }
   }
 
-  if (lastInfo) return lastInfo;
+  const pageSource = "./update.json?t=" + stamp;
+  const rawSource =
+    "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp;
+  const sources = isHostedLibraryPage
+    ? [pageSource, rawSource]
+    : [rawSource, pageSource];
+
+  const results = await Promise.all(sources.map(async source => {
+    try {
+      const response = await fetch(source, {
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache" }
+      });
+      if (!response.ok) throw new Error("Update source unavailable: " + response.status);
+      const info = await response.json();
+      const validVersion = /^[0-9]+(\\.[0-9]+)*$/.test(String(info.version || ""));
+      const validUrl = typeof info.downloadUrl === "string" &&
+        /^https:\\/\\//i.test(info.downloadUrl);
+      if (info.published === true && validVersion && validUrl) return info;
+      throw new Error("Invalid update metadata");
+    } catch (error) {
+      lastError = error;
+      return null;
+    }
+  }));
+
+  for (const info of results) {
+    if (info) candidates.push(info);
+  }
+
+  if (candidates.length) {
+    // CDN or Pages propagation can briefly leave sources on different versions.
+    // Always use the newest valid published version, not whichever source answered first.
+    candidates.sort((a, b) => {
+      if (isNewerVersion(a.version, b.version)) return -1;
+      if (isNewerVersion(b.version, a.version)) return 1;
+      return 0;
+    });
+    return candidates[0];
+  }
+
   throw lastError || new Error("Update information unavailable");
 }
 
