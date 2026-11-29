@@ -940,7 +940,7 @@ async function fetchUpdateInfo() {
       if (nativeInfo) {
         const info = JSON.parse(nativeInfo);
         if (info.published === true &&
-            /^[0-9]+(\\.[0-9]+)*$/.test(String(info.version || "")) &&
+            /^[0-9]+(\.[0-9]+)*$/.test(String(info.version || "")) &&
             typeof info.downloadUrl === "string" &&
             /^https:\\/\\//i.test(info.downloadUrl)) {
           candidates.push(info);
@@ -966,7 +966,7 @@ async function fetchUpdateInfo() {
       });
       if (!response.ok) throw new Error("Update source unavailable: " + response.status);
       const info = await response.json();
-      const validVersion = /^[0-9]+(\\.[0-9]+)*$/.test(String(info.version || ""));
+      const validVersion = /^[0-9]+(\.[0-9]+)*$/.test(String(info.version || ""));
       const validUrl = typeof info.downloadUrl === "string" &&
         /^https:\\/\\//i.test(info.downloadUrl);
       if (info.published === true && validVersion && validUrl) return info;
