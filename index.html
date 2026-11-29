@@ -1051,19 +1051,25 @@ function getInstalledAppVersion() {
 }
 
 function isNewerVersion(latest, installed) {
-  if (!latest || !installed) return false;
+  if (latest == null || installed == null || latest === "" || installed === "") return false;
 
-  const latestParts = String(latest).replace(/^v/i, "").split(".").map(Number);
-  const installedParts = String(installed).replace(/^v/i, "").split(".").map(Number);
+  const normalize = value => {
+    const parts = String(value).trim().replace(/^v/i, "").split(".").map(Number);
+    if (!parts.length || parts.some(part => !Number.isInteger(part) || part < 0)) return null;
 
-  if (latestParts.some(Number.isNaN) || installedParts.some(Number.isNaN)) {
-    return false;
-  }
+    // Android may expose versionCode as a bare number (e.g. "297"),
+    // while update.json uses the matching versionName format ("1.0.297").
+    return parts.length === 1 ? [1, 0, parts[0]] : parts;
+  };
+
+  const latestParts = normalize(latest);
+  const installedParts = normalize(installed);
+  if (!latestParts || !installedParts) return false;
 
   const count = Math.max(latestParts.length, installedParts.length);
   for (let i = 0; i < count; i++) {
-    const a = latestParts[i] || 0;
-    const b = installedParts[i] || 0;
+    const a = latestParts[i] ?? 0;
+    const b = installedParts[i] ?? 0;
     if (a > b) return true;
     if (a < b) return false;
   }
