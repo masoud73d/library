@@ -998,9 +998,13 @@ async function fetchUpdateInfo() {
   const pageSource = "./update.json?t=" + stamp;
   const rawSource =
     "https://raw.githubusercontent.com/masoud73d/library/main/update.json?t=" + stamp;
-  const sources = isHostedLibraryPage
-    ? [pageSource, rawSource]
-    : [rawSource, pageSource];
+  const isAndroidApp = !!(window.AndroidApp &&
+    typeof window.AndroidApp.getAppVersion === "function");
+  // Never treat the APK's bundled update.json as live release metadata:
+  // it is frozen at build time and can falsely report that an old APK is current.
+  const sources = isAndroidApp
+    ? [rawSource]
+    : (isHostedLibraryPage ? [pageSource, rawSource] : [rawSource, pageSource]);
 
   const results = await Promise.all(sources.map(async source => {
     try {
