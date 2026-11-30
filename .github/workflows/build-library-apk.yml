@@ -170,7 +170,7 @@ jobs:
           from pathlib import Path
           data_file = Path("android/app/src/main/assets/offline/tools/daneshnameye-moein/moein-data.js")
           source = data_file.read_text(encoding="utf-8")
-          match = re.search(r"window\\.MOEIN_DATA\\s*=\\s*(\\[[\\s\\S]*\\]);?\\s*$", source)
+          match = re.search(r"window\.MOEIN_DATA\s*=\s*(\[[\s\S]*\]);?\s*$", source)
           if not match:
               raise SystemExit("Moein dataset assignment is missing or malformed")
           entries = json.loads(match.group(1))
