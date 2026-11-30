@@ -242,6 +242,14 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 .second-library-screen.active:before{opacity:1;transform:scale(1.3)}
 .second-library-image{position:relative;z-index:1;display:block;width:100%;max-width:754px;height:auto;min-height:100dvh;object-fit:contain;object-position:top center;opacity:0;transform:scale(1.075) translateY(18px);filter:blur(9px) brightness(.65);transition:opacity .68s ease .08s,transform .78s cubic-bezier(.16,1,.3,1) .04s,filter .72s ease .08s;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .second-library-screen.active .second-library-image{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}
+.second-library-scene{position:relative;z-index:1;width:100%;max-width:754px;flex:0 0 auto;line-height:0}
+.second-library-image{width:100%;max-width:none;height:auto;min-height:0;object-fit:contain}
+.second-library-book{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;padding:5px 3px;border:0;border-radius:8px;color:#fff4d7;background:transparent;font: bold clamp(9px,2.1vw,15px)/1.45 Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 2px 5px #160600,0 0 8px #000;line-height:1.45;cursor:pointer}
+.second-library-book:active{background:#ffffff18;transform:scale(.97)}
+.second-library-book.herbs{left:8.5%;top:9.8%;width:16.4%;height:7.1%}
+.second-library-book.moein{left:27.5%;top:9.8%;width:13.6%;height:7.1%}
+.second-library-book.iran{left:44%;top:9.8%;width:13.4%;height:7.1%}
+#appOverlay{z-index:10030}
 .second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
@@ -791,7 +799,12 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 </main>
 
 <div class="second-library-screen" id="secondLibraryScreen" aria-label="کتابخانه دوم">
-  <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
+  <div class="second-library-scene">
+    <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
+    <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)">گیاهان<br>دارویی</button>
+    <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)">دانشنامه<br>معین</button>
+    <button class="second-library-book iran" type="button" aria-label="ایران‌شناسی" onclick="openBook(21)">ایران‌شناسی</button>
+  </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">‹ بازگشت به کتابخانه اول</button>
 </div>
 
@@ -935,7 +948,10 @@ const books = [
   { name: "آب و هوا", url: "https://masoud73d.github.io/weather/" },
   { name: "دانشنامه جهان‌شناسی", url: "https://masoud73d.github.io/Jaahaan-shenasi/?v=20261121-contrast-fix" },
   { name: "مرکز زمان", url: "https://masoud73d.github.io/markaz-zaman/" },
-  { name: "فاصله‌یاب", url: "https://masoud73d.github.io/fasle-yab/" }
+  { name: "فاصله‌یاب", url: "https://masoud73d.github.io/fasle-yab/" },
+  { name: "گیاهان دارویی", url: "https://masoud73d.github.io/attari/" },
+  { name: "دانشنامه معین", url: "https://masoud73d.github.io/daneshnameye-moein/" },
+  { name: "ایران‌شناسی", url: "https://masoud73d.github.io/iran-shenasi/" }
 ];
 
 let activeUrl = "";
