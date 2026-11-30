@@ -116,7 +116,7 @@ jobs:
             [markaz-zaman]=8a8f1b09962966725d866b8655f87391d9e5a1ba
             [fasle-yab]=91012b64faf4e75b7b49f401ff3cbcdc23407120
             [attari]=b935cb22fdf87a98b1a50b42e94d353d9d0ef156
-            [daneshnameye-moein]=7921befb8997674fe2711f8c8cd3a915cd7c9545
+            [daneshnameye-moein]=86f5ae7d0f3217295d92afe6b7ed5996146c62a5
             [iran-shenasi]=b8bddea66dafffa0487bf466853e4b82cfdaeb70
           )
           declare -A TOOLS=(
@@ -152,12 +152,33 @@ jobs:
             else
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/index.html" -o "$ROOT/tools/$slug/index.html"
             fi
+            if [[ "$slug" == "daneshnameye-moein" ]]; then
+              # The Moein page loads its complete dictionary from this adjacent data file.
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/moein-data.js" -o "$ROOT/tools/$slug/moein-data.js"
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/LICENSE-MOEIN-DATA.txt" -o "$ROOT/tools/$slug/LICENSE-MOEIN-DATA.txt"
+              test -s "$ROOT/tools/$slug/moein-data.js"
+              test -s "$ROOT/tools/$slug/LICENSE-MOEIN-DATA.txt"
+            fi
           done
           # Ensure the packaged Moein dictionary is the corrected standalone offline dataset.
           grep -Fq 'فهرست فعلی فقط از مدخل‌های موجود ساخته می‌شود' "$ROOT/tools/daneshnameye-moein/index.html" || {
             echo "::error::The packaged Moein dictionary is not the verified standalone dataset."
             exit 1
           }
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          data_file = Path("android/app/src/main/assets/offline/tools/daneshnameye-moein/moein-data.js")
+          source = data_file.read_text(encoding="utf-8")
+          match = re.search(r"window\\.MOEIN_DATA\\s*=\\s*(\\[[\\s\\S]*\\]);?\\s*$", source)
+          if not match:
+              raise SystemExit("Moein dataset assignment is missing or malformed")
+          entries = json.loads(match.group(1))
+          valid = [item for item in entries if isinstance(item, list) and len(item) >= 2 and isinstance(item[1], str) and item[1].strip()]
+          if len(entries) < 27000 or len(valid) != len(entries):
+              raise SystemExit(f"Incomplete Moein dataset: {len(valid)} valid definitions / {len(entries)} entries")
+          print(f"Verified bundled Moein dictionary: {len(valid):,} entries with definitions")
+          PY
           if grep -Eq 'MILLION_EXTRA_STEMS|INITIAL_BATCH_SIZE|CHUNK_BATCH_SIZE|1,000,000|1000000' "$ROOT/tools/daneshnameye-moein/index.html"; then
             echo "::error::Obsolete million-word generation/loading code is still packaged."
             exit 1
