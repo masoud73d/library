@@ -732,6 +732,23 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
     box-shadow: 0 0 50px #000;
   }
 }
+
+/* تثبیت قاب منوی اول روی ارتفاع کوچکِ پایدار نمایشگر موبایل */
+@media (max-width: 600px) {
+  html, body { height: 100%; min-height: 100%; }
+  body { height: 100svh; min-height: 100svh; overflow: hidden; }
+  .page {
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    align-items: center;
+    overflow: hidden;
+  }
+  .scene {
+    max-height: 100svh;
+    flex: 0 0 auto;
+  }
+}
 </style>
 </head>
 
