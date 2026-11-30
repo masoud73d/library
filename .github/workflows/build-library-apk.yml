@@ -115,6 +115,9 @@ jobs:
             [Jaahaan-shenasi]=9e217091813ef401acb2d8d52dcb9e6bebba8f02
             [markaz-zaman]=8a8f1b09962966725d866b8655f87391d9e5a1ba
             [fasle-yab]=91012b64faf4e75b7b49f401ff3cbcdc23407120
+            [attari]=b935cb22fdf87a98b1a50b42e94d353d9d0ef156
+            [daneshnameye-moein]=d79752f3079ec83dadecfb0e451fa224f3f0b3f4
+            [iran-shenasi]=b8bddea66dafffa0487bf466853e4b82cfdaeb70
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -136,6 +139,9 @@ jobs:
             [Jaahaan-shenasi]=Jaahaan-shenasi
             [markaz-zaman]=markaz-zaman
             [fasle-yab]=fasle-yab
+            [attari]=attari
+            [daneshnameye-moein]=daneshnameye-moein
+            [iran-shenasi]=iran-shenasi
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -189,8 +195,8 @@ jobs:
                   content += "\n" + script
               file.write_text(content, encoding="utf-8")
               patched += 1
-          print(f"Android tool About Me cleanup injected into {patched} tool pages.")
-          if patched < 19:
+          print(f"Android tool About Me cleanup injected into {patched} tool pages (22 expected).")
+          if patched < 22:
               raise SystemExit(f"Expected 19 tool pages to be patched, found {patched}.")
           PY
 
