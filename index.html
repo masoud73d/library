@@ -244,16 +244,17 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 .second-library-screen.active .second-library-image{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}
 .second-library-scene{position:relative;z-index:1;width:100%;max-width:754px;flex:0 0 auto;line-height:0}
 .second-library-image{width:100%;max-width:none;height:auto;min-height:0;object-fit:contain}
-.second-library-book{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;border:1px solid rgba(255,225,164,.72);border-radius:7px;color:#fff5d9;background:linear-gradient(145deg,rgba(18,12,5,.12),rgba(18,12,5,.34));box-shadow:inset 0 0 0 2px rgba(255,225,164,.18),0 2px 7px #16060066;font:900 clamp(8px,1.65vw,12px)/1.2 Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 2px 4px #160600,0 0 7px #000;line-height:1.2;cursor:pointer;overflow:hidden}
-.second-library-book:before{content:"";display:block;font-size:clamp(15px,3.2vw,24px);line-height:1.05;filter:drop-shadow(0 2px 2px #160600)}
-.second-library-book:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,225,164,.35);border-radius:4px;pointer-events:none}
-.second-library-book:active{filter:brightness(1.2);transform:scale(.97)}
-.second-library-book.herbs{left:8.5%;top:13.65%;width:16.4%;height:7.2%;border-color:#b9e8a1}
-.second-library-book.herbs:before{content:"🌿"}
-.second-library-book.moein{left:27.5%;top:13.65%;width:13.6%;height:7.2%;border-color:#f5d28a}
-.second-library-book.moein:before{content:"📖"}
-.second-library-book.iran{left:44%;top:13.65%;width:13.4%;height:7.2%;border-color:#8fe0dc}
-.second-library-book.iran:before{content:"🏛️"}
+.second-library-book{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 2px 3px;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff8e8;font:900 clamp(7px,1.35vw,10px)/1.2 Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 2px 5px #080402,0 0 9px #000;cursor:pointer;overflow:visible;-webkit-appearance:none;appearance:none}
+.second-library-book:before,.second-library-book:after{content:none!important;display:none!important}
+.second-library-book svg{display:block;width:clamp(23px,4.2vw,34px);height:clamp(23px,4.2vw,34px);flex:0 0 auto;margin:0 auto 2px;overflow:visible;filter:drop-shadow(0 2px 3px #090402) drop-shadow(0 0 5px #f4c66b88)}
+.second-library-book span{display:block;position:relative;z-index:1;max-width:100%;padding:2px 5px;border-radius:5px;background:linear-gradient(90deg,transparent,rgba(15,8,3,.78) 18%,rgba(15,8,3,.78) 82%,transparent);white-space:nowrap;line-height:1.35}
+.second-library-book:active{filter:brightness(1.3);transform:scale(.96)}
+.second-library-book.herbs{left:8.5%;top:12.9%;width:16.4%;height:8.2%}
+.second-library-book.moein{left:27.5%;top:12.9%;width:13.6%;height:8.2%}
+.second-library-book.iran{left:44%;top:12.9%;width:13.4%;height:8.2%}
+.second-library-book.herbs svg{filter:drop-shadow(0 2px 3px #081b08) drop-shadow(0 0 7px #9eea82aa)}
+.second-library-book.moein svg{filter:drop-shadow(0 2px 3px #281707) drop-shadow(0 0 7px #f8d78caa)}
+.second-library-book.iran svg{filter:drop-shadow(0 2px 3px #062323) drop-shadow(0 0 7px #8ce9e1aa)}
 #appOverlay{z-index:10030}
 .second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
@@ -806,9 +807,15 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 <div class="second-library-screen" id="secondLibraryScreen" aria-label="کتابخانه دوم">
   <div class="second-library-scene">
     <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
-    <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)"><span>گیاهان دارویی</span></button>
-    <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)"><span>دانشنامه معین</span></button>
-    <button class="second-library-book iran" type="button" aria-label="ایران‌شناسی" onclick="openBook(21)"><span>ایران‌شناسی</span></button>
+    <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaffc4"/><stop offset=".48" stop-color="#7ed56f"/><stop offset="1" stop-color="#287c48"/></linearGradient></defs><path d="M12 49C10 22 28 8 54 9 54 35 40 55 12 49Z" fill="url(#leafGold)" stroke="#efffd1" stroke-width="2"/><path d="M13 51C25 39 34 29 50 15M28 37l-2-14m12 4 9-1M22 44l-9-3" fill="none" stroke="#f4ffd8" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>گیاهان دارویی</span></button>
+    <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bookGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#c88a37"/></linearGradient></defs><path d="M7 15Q20 9 31 17v36Q19 29 7 37Z" fill="url(#bookGold)" stroke="#fff1c8" stroke-width="2"/><path d="M57 15Q44 9 33 17v36Q45 29 57 37Z" fill="#e2ad55" stroke="#fff1c8" stroke-width="2"/><path d="M32 17v36M13 22q8-2 14 2m-14 5q8-2 14 2m11-7q8-4 14-2m-14 9q8-4 14-2" fill="none" stroke="#80501e" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>دانشنامه معین</span></button>
+    <button class="second-library-book iran" type="button" aria-label="ایران‌شناسی" onclick="openBook(21)">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fff6"/><stop offset=".5" stop-color="#6ac9c1"/><stop offset="1" stop-color="#277c82"/></linearGradient></defs><path d="M7 27 32 9l25 18H7Z" fill="url(#archGold)" stroke="#e1fff7" stroke-width="2"/><path d="M12 30h40v5H12zM15 37h34v15H15zM9 55h46v4H9z" fill="#4aaba8" stroke="#d7fffa" stroke-width="1.7"/><path d="M21 39v12m11-12v12m11-12v12" stroke="#e8fffb" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>ایران‌شناسی</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">‹ بازگشت به کتابخانه اول</button>
 </div>
