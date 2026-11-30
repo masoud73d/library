@@ -144,9 +144,10 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(true);
 
-        // Keep WebView's disk and memory cache: clearing it on every launch
-        // forced every page and asset to download/rebuild from scratch.
+        // Keep WebView's cache for normal launches, but invalidate stale website
+        // pages and assets once after each app update so published content appears.
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        invalidateWebViewCacheAfterAppUpdate();
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -390,6 +391,22 @@ public class MainActivity extends Activity {
 
         offlineFallbackLoaded = true;
         webView.loadUrl("https://appassets.androidplatform.net/assets/offline/index.html");
+    }
+
+    private void invalidateWebViewCacheAfterAppUpdate() {
+        try {
+            String currentVersion = getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName;
+            android.content.SharedPreferences prefs = getSharedPreferences(
+                    "library_webview_cache", MODE_PRIVATE);
+            String previousVersion = prefs.getString("last_app_version", "");
+            if (!currentVersion.equals(previousVersion)) {
+                webView.clearCache(true);
+                prefs.edit().putString("last_app_version", currentVersion).apply();
+            }
+        } catch (Exception ignored) {
+            // A cache invalidation failure must never prevent the app from opening.
+        }
     }
 
     private boolean isTrustedLocalOrigin(String rawUrl) {
