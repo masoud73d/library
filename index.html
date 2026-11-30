@@ -244,11 +244,16 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 .second-library-screen.active .second-library-image{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}
 .second-library-scene{position:relative;z-index:1;width:100%;max-width:754px;flex:0 0 auto;line-height:0}
 .second-library-image{width:100%;max-width:none;height:auto;min-height:0;object-fit:contain}
-.second-library-book{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;padding:5px 3px;border:0;border-radius:8px;color:#fff4d7;background:transparent;font: bold clamp(9px,2.1vw,15px)/1.45 Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 2px 5px #160600,0 0 8px #000;line-height:1.45;cursor:pointer}
-.second-library-book:active{background:#ffffff18;transform:scale(.97)}
-.second-library-book.herbs{left:8.5%;top:9.8%;width:16.4%;height:7.1%}
-.second-library-book.moein{left:27.5%;top:9.8%;width:13.6%;height:7.1%}
-.second-library-book.iran{left:44%;top:9.8%;width:13.4%;height:7.1%}
+.second-library-book{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;border:1px solid rgba(255,225,164,.72);border-radius:7px;color:#fff5d9;background:linear-gradient(145deg,rgba(18,12,5,.12),rgba(18,12,5,.34));box-shadow:inset 0 0 0 2px rgba(255,225,164,.18),0 2px 7px #16060066;font:900 clamp(8px,1.65vw,12px)/1.2 Tahoma,Arial,sans-serif;text-align:center;text-shadow:0 2px 4px #160600,0 0 7px #000;line-height:1.2;cursor:pointer;overflow:hidden}
+.second-library-book:before{content:"";display:block;font-size:clamp(15px,3.2vw,24px);line-height:1.05;filter:drop-shadow(0 2px 2px #160600)}
+.second-library-book:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,225,164,.35);border-radius:4px;pointer-events:none}
+.second-library-book:active{filter:brightness(1.2);transform:scale(.97)}
+.second-library-book.herbs{left:8.5%;top:13.65%;width:16.4%;height:7.2%;border-color:#b9e8a1}
+.second-library-book.herbs:before{content:"🌿"}
+.second-library-book.moein{left:27.5%;top:13.65%;width:13.6%;height:7.2%;border-color:#f5d28a}
+.second-library-book.moein:before{content:"📖"}
+.second-library-book.iran{left:44%;top:13.65%;width:13.4%;height:7.2%;border-color:#8fe0dc}
+.second-library-book.iran:before{content:"🏛️"}
 #appOverlay{z-index:10030}
 .second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
@@ -801,9 +806,9 @@ body.second-library-active .scene{transform:perspective(1200px) scale(.93) rotat
 <div class="second-library-screen" id="secondLibraryScreen" aria-label="کتابخانه دوم">
   <div class="second-library-scene">
     <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
-    <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)">گیاهان<br>دارویی</button>
-    <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)">دانشنامه<br>معین</button>
-    <button class="second-library-book iran" type="button" aria-label="ایران‌شناسی" onclick="openBook(21)">ایران‌شناسی</button>
+    <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)"><span>گیاهان دارویی</span></button>
+    <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)"><span>دانشنامه معین</span></button>
+    <button class="second-library-book iran" type="button" aria-label="ایران‌شناسی" onclick="openBook(21)"><span>ایران‌شناسی</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">‹ بازگشت به کتابخانه اول</button>
 </div>
