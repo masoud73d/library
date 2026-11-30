@@ -116,7 +116,7 @@ jobs:
             [markaz-zaman]=8a8f1b09962966725d866b8655f87391d9e5a1ba
             [fasle-yab]=91012b64faf4e75b7b49f401ff3cbcdc23407120
             [attari]=b935cb22fdf87a98b1a50b42e94d353d9d0ef156
-            [daneshnameye-moein]=d79752f3079ec83dadecfb0e451fa224f3f0b3f4
+            [daneshnameye-moein]=7921befb8997674fe2711f8c8cd3a915cd7c9545
             [iran-shenasi]=b8bddea66dafffa0487bf466853e4b82cfdaeb70
           )
           declare -A TOOLS=(
@@ -153,6 +153,15 @@ jobs:
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/index.html" -o "$ROOT/tools/$slug/index.html"
             fi
           done
+          # Ensure the packaged Moein dictionary is the corrected standalone offline dataset.
+          grep -Fq 'فهرست فعلی فقط از مدخل‌های موجود ساخته می‌شود' "$ROOT/tools/daneshnameye-moein/index.html" || {
+            echo "::error::The packaged Moein dictionary is not the verified standalone dataset."
+            exit 1
+          }
+          if grep -Eq 'MILLION_EXTRA_STEMS|INITIAL_BATCH_SIZE|CHUNK_BATCH_SIZE|1,000,000|1000000' "$ROOT/tools/daneshnameye-moein/index.html"; then
+            echo "::error::Obsolete million-word generation/loading code is still packaged."
+            exit 1
+          fi
           for file in provinces.json cities.json counties.json county-centers.json; do
             curl -fLsS "https://raw.githubusercontent.com/masoud73d/fasle-yab/${TOOL_REFS[fasle-yab]}/$file" -o "$ROOT/tools/fasle-yab/$file"
           done
