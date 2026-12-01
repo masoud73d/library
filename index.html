@@ -1317,13 +1317,11 @@ function openBook(index) {
   const book = books[index];
   if (!book) return;
   activeUrl = book.url;
+  // آشپزی در وب و اندروید دقیقاً از یک منبع رسمی در GitHub Pages باز می‌شود.
+  // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index === 22) {
-      // The cooking encyclopedia is bundled as a standalone offline asset.
-      // Use its explicit file path; a directory URL is not resolved to index.html by WebViewAssetLoader.
-      targetUrl = "https://appassets.androidplatform.net/assets/offline/ashpazi/index.html";
-    } else if (window.AndroidApp && index >= 0 && index < 22) {
+    if (window.AndroidApp && index >= 0 && index < 22) {
       const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
