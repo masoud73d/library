@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دانشنامه آشپزی ایران</title>
+<title>آشپزی ایرانی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -180,7 +180,7 @@ ol li.done{
 <div class="blob b1"></div><div class="blob b2"></div>
 <div id="app">
   <header>
-    <h1>دانشنامه آشپزی ایران</h1>
+    <h1>آشپزی ایرانی</h1>
     <div class="sub" id="sub"></div>
   </header>
   <label class="search">
@@ -1083,11 +1083,28 @@ function openSheet(raw, tag, isLocal){
   $("bd").querySelectorAll(".ing span, ol li").forEach(el => {
     el.onclick = () => el.classList.toggle("done");
   });
+  if (!$("sheet").classList.contains("open")) {
+    history.pushState({ cookingSheet: true }, "", location.href);
+    sheetHistoryEntry = true;
+  }
   $("sheet").classList.add("open");
 }
 
-function closeSheet(){
+let sheetHistoryEntry = false;
+let ignoreSheetPopstate = false;
+
+function closeSheet(fromPopstate = false){
+  if (!$("sheet").classList.contains("open")) return;
   $("sheet").classList.remove("open");
+  if (fromPopstate) {
+    sheetHistoryEntry = false;
+    return;
+  }
+  if (sheetHistoryEntry) {
+    sheetHistoryEntry = false;
+    ignoreSheetPopstate = true;
+    history.back();
+  }
 }
 
 $("sel").onchange = e => {
@@ -1119,6 +1136,18 @@ $("sheet").onclick = e => {
 };
 window.addEventListener("keydown", e => {
   if(e.key === "Escape") closeSheet();
+});
+
+window.addEventListener("popstate", () => {
+  if (ignoreSheetPopstate) {
+    ignoreSheetPopstate = false;
+    return;
+  }
+  if ($("sheet").classList.contains("open")) {
+    closeSheet(true);
+  } else {
+    sheetHistoryEntry = false;
+  }
 });
 
 renderAll();
