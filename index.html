@@ -245,30 +245,31 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 .second-library-scene{position:relative;z-index:1;width:min(100vw,calc(100dvh * .4906));height:100dvh;max-width:754px;flex:0 0 auto;line-height:0;overflow:hidden}
 .second-library-image{display:block;width:100%;max-width:none;height:100%;min-height:0;object-fit:fill;object-position:center}
 /* [publish-apk] استاندارد دائمی جلد کتاب‌ها: جایگاه بر اساس محدوده واقعی جلد، نماد بالا و عنوان زیر آن */
+/* هماهنگ‌سازی ظاهر نماد و نوشته کتاب‌های کتابخانه دوم با صفحه اول */
 .second-library-book{
   position:absolute;z-index:2;display:flex;box-sizing:border-box;
   flex-direction:column;align-items:center;justify-content:center;
-  gap:1px;padding:3px 2px;border:0!important;outline:0!important;
+  gap:3px;padding:3px 2px;border:0!important;outline:0!important;
   border-radius:0;background:transparent!important;box-shadow:none!important;
-  color:#fff8df;font-family:"Noto Naskh Arabic","Noto Serif Arabic","Times New Roman",serif;
-  font-size:clamp(10px,2.4vw,13px);font-weight:900;line-height:1.12;
-  text-align:center;text-shadow:0 1px 2px #160a06,0 0 4px #160a06,0 0 7px #160a06;
+  color:#fff8df;font-family:"Noto Naskh Arabic","Noto Serif Arabic",Tahoma,Arial,sans-serif;
+  font-size:clamp(12px,2.8vw,15px);font-weight:700;line-height:1.18;
+  text-align:center;text-shadow:0 1px 2px #160a06,0 0 4px #160a06;
   cursor:pointer;overflow:hidden;contain:paint;min-width:0;min-height:0;
   -webkit-appearance:none;appearance:none;transform-origin:center;
 }
 .second-library-book:before,.second-library-book:after{content:none!important;display:none!important}
 .second-library-book svg{
-  display:block;width:clamp(21px,3.5vw,27px);height:clamp(21px,3.5vw,27px);
-  max-width:100%;flex:0 0 auto;margin:0 auto;overflow:hidden;
-  filter:drop-shadow(0 1px 2px #160a06) drop-shadow(0 0 4px #f4d18a88);
+  display:block;width:clamp(32px,5.2vw,40px);height:clamp(32px,5.2vw,40px);
+  max-width:100%;flex:0 0 auto;margin:0 auto;overflow:visible;
+  filter:drop-shadow(0 1px 2px #160a06) drop-shadow(0 0 3px #f4d18a66);
 }
 .second-library-book span{
   display:-webkit-box;position:relative;z-index:1;width:100%;max-width:100%;
-  max-height:2.35em;padding:0;margin:0;border:0;border-radius:0;
+  max-height:2.45em;padding:0;margin:0;border:0;border-radius:0;
   background:transparent!important;box-shadow:none!important;color:#fff8df;
   text-align:center;text-shadow:0 1px 2px #160a06,0 0 4px #160a06!important;
   white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;
-  line-height:1.15;font-size:inherit;font-weight:900;flex:0 1 auto;
+  line-height:1.18;font-size:inherit;font-weight:700;flex:0 1 auto;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .second-library-book:active{filter:brightness(1.2)}
@@ -282,8 +283,8 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 .second-library-book.iran svg{filter:drop-shadow(0 1px 2px #062323) drop-shadow(0 0 4px #8ce9e1cc)}
 .second-library-book.cooking svg{filter:drop-shadow(0 1px 2px #3a1708) drop-shadow(0 0 4px #ffc47dcc)}
 @media(max-width:380px){
-  .second-library-book{font-size:10px;gap:1px;padding:2px 1px}
-  .second-library-book svg{width:21px;height:21px}
+  .second-library-book{font-size:12px;gap:2px;padding:2px 1px}
+  .second-library-book svg{width:31px;height:31px}
 }
 #appOverlay{z-index:10030}
 .second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
