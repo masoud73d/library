@@ -65,6 +65,9 @@ jobs:
           grep -q 'if (!trustedLocalPageLoaded) return "{}";' "$JAVA"
           grep -q 'WebViewCompat.addWebMessageListener' "$JAVA"
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
+          grep -Fq 'if (!child.__libraryBackShimInstalled && !/\/(?:ashpazi|attari)(?:\/|$)/i.test(child.location.pathname)) {' index.html
+          grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
+          grep -q 'history.pushState({ herbalDetailModal: true }' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/attari/index.html"
           echo "WebView trust-boundary checks passed."
 
       - name: Prepare persistent APK signing key
