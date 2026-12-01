@@ -121,7 +121,7 @@ jobs:
             [fasle-yab]=91012b64faf4e75b7b49f401ff3cbcdc23407120
             [attari]=b935cb22fdf87a98b1a50b42e94d353d9d0ef156
             [daneshnameye-moein]=86f5ae7d0f3217295d92afe6b7ed5996146c62a5
-            [iran-shenasi]=b8bddea66dafffa0487bf466853e4b82cfdaeb70
+            [iran-shenasi]=51b620c8bd9c8e6dc5d263e7f2960fc50740b70a
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
