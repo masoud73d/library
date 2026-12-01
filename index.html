@@ -244,26 +244,47 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 .second-library-screen.active .second-library-image{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .second-library-scene{position:relative;z-index:1;width:min(100vw,calc(100dvh * .4906));height:100dvh;max-width:754px;flex:0 0 auto;line-height:0;overflow:hidden}
 .second-library-image{display:block;width:100%;max-width:none;height:100%;min-height:0;object-fit:fill;object-position:center}
-/* [publish-apk] تایپوگرافی و نمادهای کتابخانه دوم؛ هماهنگ با جلدهای صفحه اول */
-.second-library-book{position:absolute;z-index:2;display:flex;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 3px 7px;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff8df;font-family:"Noto Naskh Arabic","Noto Serif Arabic","Times New Roman",serif;font-size:clamp(14px,2.9vw,18px);font-weight:900;line-height:1.25;text-align:center;text-shadow:0 2px 2px #160a06,0 0 5px #160a06,0 0 9px #160a06;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none}
-/* [publish-apk] اندازه متعادل‌تر عنوان روی جلد کتاب‌ها */
+/* [publish-apk] استاندارد دائمی جلد کتاب‌ها: جایگاه بر اساس محدوده واقعی جلد، نماد بالا و عنوان زیر آن */
+.second-library-book{
+  position:absolute;z-index:2;display:flex;box-sizing:border-box;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;padding:3px 2px;border:0!important;outline:0!important;
+  border-radius:0;background:transparent!important;box-shadow:none!important;
+  color:#fff8df;font-family:"Noto Naskh Arabic","Noto Serif Arabic","Times New Roman",serif;
+  font-size:clamp(10px,2.4vw,13px);font-weight:900;line-height:1.12;
+  text-align:center;text-shadow:0 1px 2px #160a06,0 0 4px #160a06,0 0 7px #160a06;
+  cursor:pointer;overflow:hidden;contain:paint;min-width:0;min-height:0;
+  -webkit-appearance:none;appearance:none;transform-origin:center;
+}
 .second-library-book:before,.second-library-book:after{content:none!important;display:none!important}
-.second-library-book svg{display:block;width:clamp(36px,6.1vw,46px);height:clamp(36px,6.1vw,46px);flex:0 0 auto;margin:0 auto 2px;overflow:visible;filter:drop-shadow(0 2px 2px #160a06) drop-shadow(0 0 5px #f4d18a88);transition:transform .2s ease,filter .2s ease}
-.second-library-book span{display:block;position:relative;z-index:1;width:100%;max-width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff8df;text-shadow:0 2px 2px #160a06,0 0 5px #160a06,0 0 9px #160a06!important;white-space:normal;overflow-wrap:normal;word-break:keep-all;line-break:strict;line-height:1.22;font-size:inherit;font-weight:900;flex:0 0 auto}
-.second-library-book:active{filter:brightness(1.3);transform:scale(.96)}
-.second-library-book.herbs{left:8.5%;top:11.5%;width:16.4%;height:11.2%}
-.second-library-book.moein{left:27.5%;top:11.5%;width:13.6%;height:11.2%}
-.second-library-book.iran{left:44%;top:11.5%;width:13.4%;height:11.2%}
-.second-library-book.cooking{left:61.5%;top:11.5%;width:15.5%;height:11.2%;direction:rtl;align-items:center;justify-content:center;gap:1px;padding:0 2px;text-align:center}
-.second-library-book.cooking svg{display:block;width:clamp(27px,4.5vw,34px);height:clamp(27px,4.5vw,34px);flex:0 0 auto;margin:0 auto;filter:drop-shadow(0 2px 3px #3a1708) drop-shadow(0 0 8px #ffc47dcc)}
-.second-library-book.cooking span{display:block;width:100%;margin:0 auto;text-align:center;direction:rtl;white-space:nowrap;line-height:1.15}
-.second-library-book.iran{gap:2px;padding:2px 3px 4px;font-size:clamp(14px,2.9vw,17px)}
-.second-library-book.iran svg{width:clamp(29px,4.7vw,35px);height:clamp(29px,4.7vw,35px);margin-bottom:0}
-.second-library-book.iran span{line-height:1.12}
-.second-library-book.herbs svg{filter:drop-shadow(0 2px 3px #081b08) drop-shadow(0 0 8px #9eea82cc)}
-.second-library-book.moein svg{filter:drop-shadow(0 2px 3px #281707) drop-shadow(0 0 8px #f8d78ccc)}
-.second-library-book.iran svg{filter:drop-shadow(0 2px 3px #062323) drop-shadow(0 0 8px #8ce9e1cc)}
-@media(max-width:380px){.second-library-book{font-size:clamp(13px,3vw,16px);gap:3px}.second-library-book svg{width:clamp(31px,7vw,38px);height:clamp(31px,7vw,38px)}}
+.second-library-book svg{
+  display:block;width:clamp(21px,3.5vw,27px);height:clamp(21px,3.5vw,27px);
+  max-width:100%;flex:0 0 auto;margin:0 auto;overflow:hidden;
+  filter:drop-shadow(0 1px 2px #160a06) drop-shadow(0 0 4px #f4d18a88);
+}
+.second-library-book span{
+  display:-webkit-box;position:relative;z-index:1;width:100%;max-width:100%;
+  max-height:2.35em;padding:0;margin:0;border:0;border-radius:0;
+  background:transparent!important;box-shadow:none!important;color:#fff8df;
+  text-align:center;text-shadow:0 1px 2px #160a06,0 0 4px #160a06!important;
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;
+  line-height:1.15;font-size:inherit;font-weight:900;flex:0 1 auto;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.second-library-book:active{filter:brightness(1.2)}
+/* مختصات زیر با حاشیه امن داخل لبه‌های واقعی جلدهای ردیف اول تنظیم شده‌اند. */
+.second-library-book.herbs{left:9.55%;top:14.0%;width:14.85%;height:8.45%}
+.second-library-book.moein{left:27.1%;top:14.0%;width:13.2%;height:8.45%}
+.second-library-book.iran{left:42.7%;top:14.0%;width:13.5%;height:8.45%}
+.second-library-book.cooking{left:59.2%;top:14.0%;width:13.8%;height:8.45%;direction:rtl}
+.second-library-book.herbs svg{filter:drop-shadow(0 1px 2px #081b08) drop-shadow(0 0 4px #9eea82cc)}
+.second-library-book.moein svg{filter:drop-shadow(0 1px 2px #281707) drop-shadow(0 0 4px #f8d78ccc)}
+.second-library-book.iran svg{filter:drop-shadow(0 1px 2px #062323) drop-shadow(0 0 4px #8ce9e1cc)}
+.second-library-book.cooking svg{filter:drop-shadow(0 1px 2px #3a1708) drop-shadow(0 0 4px #ffc47dcc)}
+@media(max-width:380px){
+  .second-library-book{font-size:10px;gap:1px;padding:2px 1px}
+  .second-library-book svg{width:21px;height:21px}
+}
 #appOverlay{z-index:10030}
 .second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
