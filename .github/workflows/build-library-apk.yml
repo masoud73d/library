@@ -369,3 +369,4 @@ jobs:
 # Release publication is intentionally gated to avoid publishing unreviewed builds.
 
 # Trigger verified publication of the updater bridge fix.
+# Publish the verified provincial cooking encyclopedia build.
