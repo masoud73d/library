@@ -82,15 +82,14 @@ main{
 .card:nth-child(4n){border-radius:36px 36px 14px 14px}
 .card:active{transform:scale(.96)}
 .card:hover{border-radius:34px;transform:translateY(-2px)}
-.ph{
-  height:122px;background:linear-gradient(110deg,var(--sf2) 30%,var(--pc) 50%,var(--sf2) 70%);
-  background-size:200%;animation:sh 1.4s linear infinite;overflow:hidden
-}
-.ph.ok{animation:none;background:var(--sf2)}
-.ph img{width:100%;height:100%;object-fit:cover;animation:fi .45s ease}
-.ph.no{display:none}
-@keyframes sh{to{background-position:-200%}}
-@keyframes fi{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+.ph{height:142px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 78%,#f8dca7 0%,#d89b58 30%,#7b4728 68%,#382017 100%)}
+.ph:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:radial-gradient(circle at 18% 18%,#fff8d855 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#fff8d844 0 2px,transparent 3px)}
+.dish-art{width:100%;height:100%;display:block;filter:drop-shadow(0 9px 7px #1c0d0870)}
+.dish-art .steam{transform-origin:center;animation:steam 3s ease-in-out infinite}
+.dish-art .steam:nth-child(2){animation-delay:.7s}
+@keyframes steam{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:.8;transform:translateY(-5px)}}
+.top-banner .dish-art{width:100%;height:100%;max-height:230px}
+.top-banner{background:radial-gradient(ellipse at 50% 70%,#f8dca7 0%,#d89b58 34%,#754126 75%,#2b170f 100%)}
 .card h3{font-size:14.5px;padding:10px 12px 4px;line-height:1.45;font-weight:700}
 .card .meta{font-size:11.5px;color:var(--tx2);padding:0 12px 12px}
 
@@ -892,69 +891,27 @@ function parse(raw){
   };
 }
 
-function scoreCandidate(pg, qTerm){
-  const titleText = (pg.title || "").toLowerCase();
-  const info = pg.imageinfo?.[0];
-  if(!info) return -999;
-  const mime = info.mime || "";
-  if(!mime.startsWith("image/") || mime.includes("svg") || mime.includes("tiff") || mime.includes("gif")){
-    return -999;
-  }
-  const w = info.width || 0;
-  if(w > 0 && w < 320) return -50;
-  if(titleText.includes("logo") || titleText.includes("map") || titleText.includes("flag") || titleText.includes("icon") || titleText.includes("book")){
-    return -80;
-  }
-  let score = 0;
-  const ignored = new Set(["persian","iranian","traditional","food","dish","soup","rice","style","recipe"]);
-  const words = qTerm.toLowerCase().split(/\s+/).filter(word => word.length > 2 && !ignored.has(word));
-  let matched = 0;
-  for(const word of words){
-    if(titleText.includes(word)){ score += 12; matched++; }
-  }
-  if(titleText.includes("persian") || titleText.includes("iranian")) score += 3;
-  if(w >= 700) score += 5;
-  else if(w >= 450) score += 3;
-  return matched ? score : -999;
+function dishPalette(title){
+ if(/کباب|جوجه|چنجه|شیشلیک|تنورچه|بریانی/.test(title))return{food:"#a94d25",light:"#f4a45a",green:"#6f963d",accent:"#e6c46b",kind:"grill"};
+ if(/آش|سوپ|اشکنه|قروت|ترخینه|کشک/.test(title))return{food:"#b97932",light:"#f2c56e",green:"#6b963d",accent:"#f5e1a2",kind:"soup"};
+ if(/ماهی|قلیه|هواری|میگو/.test(title))return{food:"#bd6b36",light:"#f0b15f",green:"#578b58",accent:"#e8d18c",kind:"fish"};
+ if(/سالاد|بورانی|ماست|دوغ|دویماج/.test(title))return{food:"#e7e0c7",light:"#fff6dd",green:"#5e9b55",accent:"#d65b45",kind:"cold"};
+ if(/نان|فتیر|کلانه|کماج/.test(title))return{food:"#bd7935",light:"#f3c477",green:"#78934a",accent:"#8b4c29",kind:"bread"};
+ if(/دسر|حلوا|شیرین|باقلوا|فرنی|شله زرد|مسقطی/.test(title))return{food:"#d99b42",light:"#ffe0a0",green:"#6b9148",accent:"#b9473d",kind:"sweet"};
+ if(/پلو|چلو|دمی|ته.?چین|زرشک|عدس پلو|لوبیا پلو/.test(title))return{food:"#e5bd66",light:"#fff0b0",green:"#67914a",accent:"#c84a3e",kind:"rice"};
+ return{food:"#a95e32",light:"#e9a75b",green:"#668b42",accent:"#d5b35b",kind:"stew"};
 }
-
-function fetchCommonsTerm(term){
-  return fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
-    encodeURIComponent(term) +
-    "&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=700&format=json&origin=*")
-    .then(r => r.json())
-    .then(d => {
-      const pages = Object.values(d?.query?.pages || {});
-      let bestUrl = null, bestScore = -10;
-      for(const pg of pages){
-        const sc = scoreCandidate(pg, term);
-        const url = pg.imageinfo?.[0]?.thumburl || pg.imageinfo?.[0]?.url;
-        if(url && sc >= 12 && sc > bestScore){
-          bestScore = sc;
-          bestUrl = url;
-        }
-      }
-      return bestUrl;
-    })
-    .catch(() => null);
+function dishIllustration(title){
+ const p=dishPalette(title),seed=[...title].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const sprinkles=Array.from({length:12},(_,i)=>{const x=85+(seed+i*31)%130,y=83+(seed+i*19)%58;const c=[p.light,p.green,p.accent,"#fff0c8"][(i+seed)%4];return `<ellipse cx="${x}" cy="${y}" rx="${i%3?5:9}" ry="4" fill="${c}" transform="rotate(${(seed+i*17)%60-30} ${x} ${y})"/>`}).join("");
+ let food=sprinkles;
+ if(p.kind==="grill")food=`<g fill="${p.food}" stroke="#713b22" stroke-width="3"><ellipse cx="130" cy="104" rx="43" ry="15" transform="rotate(-13 130 104)"/><ellipse cx="190" cy="91" rx="40" ry="14" transform="rotate(-13 190 91)"/><ellipse cx="162" cy="139" rx="44" ry="15" transform="rotate(-10 162 139)"/></g><g stroke="#492719" stroke-width="4" stroke-linecap="round"><path d="M92 112L235 76M100 139L238 104M112 160L232 131"/></g>`;
+ if(p.kind==="fish")food=`<path d="M88 118Q145 67 220 111Q248 129 220 148Q145 190 88 135L63 155V99Z" fill="${p.food}" stroke="#713c25" stroke-width="4"/><circle cx="204" cy="119" r="5" fill="#24150f"/><path d="M116 117q40-23 76-5" fill="none" stroke="${p.light}" stroke-width="6" stroke-linecap="round"/>`;
+ if(p.kind==="bread")food=`<g fill="${p.food}" stroke="#8a4c26" stroke-width="4"><ellipse cx="130" cy="117" rx="65" ry="34" transform="rotate(-13 130 117)"/><ellipse cx="195" cy="140" rx="55" ry="28" transform="rotate(12 195 140)"/></g><path d="M95 111q35-25 70-6M163 139q30-18 54-3" fill="none" stroke="${p.light}" stroke-width="7" stroke-linecap="round"/>`;
+ if(p.kind==="sweet")food=`<g fill="${p.food}" stroke="#a36a2c" stroke-width="3"><path d="M104 145l22-66 37 10 18 68z"/><path d="M164 151l15-62 41 13 8 56z"/></g><path d="M120 111l42 10m18-1 35 9" stroke="${p.light}" stroke-width="6" stroke-linecap="round"/>`;
+ const bowl=["soup","stew","cold"].includes(p.kind);
+ return `<svg class="dish-art" viewBox="0 0 300 210" role="img" aria-label="تصویر سه‌بعدی ${title}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pl${seed}" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff8e6"/><stop offset=".5" stop-color="#e6c99c"/><stop offset="1" stop-color="#9d704b"/></linearGradient><linearGradient id="bo${seed}" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff1d2"/><stop offset=".4" stop-color="#d9a66d"/><stop offset="1" stop-color="#70402a"/></linearGradient><radialGradient id="fd${seed}" cx="45%" cy="28%" r="80%"><stop stop-color="${p.light}"/><stop offset=".65" stop-color="${p.food}"/><stop offset="1" stop-color="#6f3520"/></radialGradient></defs><ellipse cx="150" cy="179" rx="112" ry="17" fill="#1d100b" opacity=".35"/><ellipse cx="150" cy="151" rx="120" ry="42" fill="url(#pl${seed})" stroke="#fff1d2" stroke-width="3"/><ellipse cx="150" cy="143" rx="103" ry="32" fill="#fff5df" stroke="#b88a5b" stroke-width="2"/>${bowl?`<path d="M52 105Q58 177 150 178Q242 177 248 105Z" fill="url(#bo${seed})" stroke="#f8e4c4" stroke-width="3"/><ellipse cx="150" cy="106" rx="99" ry="36" fill="#6b3b25" stroke="#f7e2c1" stroke-width="5"/><ellipse cx="150" cy="104" rx="88" ry="28" fill="url(#fd${seed})"/>`:`<ellipse cx="150" cy="111" rx="91" ry="42" fill="url(#fd${seed})" stroke="#fff0d2" stroke-width="4"/>`}${food}<g fill="${p.green}"><ellipse cx="93" cy="88" rx="14" ry="6" transform="rotate(-35 93 88)"/><ellipse cx="221" cy="93" rx="13" ry="6" transform="rotate(35 221 93)"/><ellipse cx="113" cy="158" rx="12" ry="5" transform="rotate(20 113 158)"/></g><g class="steam" fill="none" stroke="#fff4dd" stroke-width="5" stroke-linecap="round"><path d="M78 47q-12-17 1-27M149 43q-12-17 1-27M219 48q-12-17 1-27"/></g></svg>`;
 }
-
-const IMG_CACHE = new Map();
-function searchMainDishImage(title, fallbackQuery){
-  const key = "MAIN::" + title;
-  if(IMG_CACHE.has(key)) return IMG_CACHE.get(key);
-  const terms = DISH_QUERIES[title] || [fallbackQuery, fallbackQuery + " Iranian food", fallbackQuery + " traditional dish"];
-  const promise = (async () => {
-    for(const term of terms){
-      const found = await fetchCommonsTerm(term);
-      if(found) return found;
-    }
-    return null;
-  })();
-  IMG_CACHE.set(key, promise);
-  return promise;
-}
-
 function list(){
   const s = search.trim().toLowerCase();
   if(s){
@@ -1027,7 +984,7 @@ function renderAll(){
     const d = parse(r);
     const phClass = "ph";
     return `<button class="card" data-i="${i}">
-      <div class="${phClass}" id="ph-${i}"></div>
+      <div class="${phClass}">${dishIllustration(d.title)}</div>
       <h3>${d.title}</h3>
       <div class="meta">${tag} · ${d.steps.length} مرحله</div>
     </button>`;
@@ -1035,21 +992,6 @@ function renderAll(){
 
   grid.querySelectorAll(".card").forEach((el, i) => {
     el.onclick = () => openSheet(items[i].r, items[i].tag, items[i].isLocal);
-    {
-      const d = parse(items[i].r);
-      searchMainDishImage(d.title, d.query).then(url => {
-        const ph = $("ph-" + i);
-        if(!ph) return;
-        if(url){
-          ph.classList.add("ok");
-          ph.innerHTML = `<img src="${url}" alt="${d.title}" loading="lazy">`;
-          const photo = ph.querySelector("img");
-          photo.onerror = () => { ph.classList.remove("ok"); ph.classList.add("no"); ph.innerHTML = ""; };
-        }else{
-          ph.classList.add("no");
-        }
-      });
-    }
   });
 }
 
@@ -1058,22 +1000,7 @@ function openSheet(raw, tag, isLocal){
   const hero = $("hero");
 
   hero.classList.remove("empty-banner");
-  hero.innerHTML = `<span class="banner-status">در حال بارگذاری تصویر باکیفیت…</span>`;
-  searchMainDishImage(d.title, d.query).then(url => {
-    if(!$("sheet").classList.contains("open")) return;
-    if(url){
-      hero.innerHTML = `<img class="hero-img" id="modalImg" src="${url}" alt="${d.title}">`;
-      const img = $("modalImg");
-      if(img){
-        img.onload = () => img.classList.add("loaded");
-        img.onerror = () => {
-          hero.innerHTML = `<span class="banner-status">تصویر معتبر این غذا پیدا نشد</span>`;
-        };
-      }
-    }else{
-      hero.innerHTML = `<span class="banner-status">تصویر معتبر این غذا پیدا نشد</span>`;
-    }
-  });
+  hero.innerHTML = dishIllustration(d.title);
 
   $("bd").innerHTML = `
     <h2>${d.title}</h2>
