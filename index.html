@@ -265,6 +265,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   width:100%;height:auto;flex:0 0 auto;margin:0 auto;
   filter:drop-shadow(0 1px 2px #160a06);
 }
+.second-library-book.animals .animal-paw-icon{display:block;width:clamp(34px,5.6vw,43px);height:auto;max-height:43px;margin:0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .second-library-book .book-title{
   display:-webkit-box;position:relative;z-index:1;width:100%;max-width:100%;
   max-height:2.45em;padding:0;margin:0;border:0;border-radius:0;
@@ -889,7 +890,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
       <span class="book-title">آشپزی ایرانی</span></button>
     <!-- Animal encyclopedia book entry: published in the second library shelf. -->
     <button class="second-library-book animals" type="button" aria-label="دایرةالمعارف حیوانات" onclick="openBook(23)">
-      <span class="book-emblem" aria-hidden="true">🐾</span>
+      <span class="book-emblem" aria-hidden="true"><svg class="animal-paw-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="#fff" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="43" rx="14" ry="11"/><ellipse cx="14" cy="29" rx="6" ry="8" transform="rotate(-20 14 29)"/><ellipse cx="26" cy="17" rx="6" ry="8" transform="rotate(-8 26 17)"/><ellipse cx="40" cy="17" rx="6" ry="8" transform="rotate(8 40 17)"/><ellipse cx="52" cy="29" rx="6" ry="8" transform="rotate(20 52 29)"/></g></svg></span>
       <span class="book-title">دانشنامه جانوران</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
