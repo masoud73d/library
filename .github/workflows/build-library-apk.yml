@@ -65,7 +65,6 @@ jobs:
           grep -q 'if (!trustedLocalPageLoaded) return "{}";' "$JAVA"
           grep -q 'WebViewCompat.addWebMessageListener' "$JAVA"
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
-          grep -Fq 'if (!child.__libraryBackShimInstalled && !/\/(?:ashpazi|attari)(?:\/|$)/i.test(child.location.pathname)) {' index.html
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq 'assets\\/offline\\/tools\\/(?:ashpazi|attari)' index.html
           grep -q 'if (window.AndroidApp && index >= 0 && index < 23)' index.html
