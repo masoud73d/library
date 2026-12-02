@@ -69,7 +69,7 @@ jobs:
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -q 'if (window.AndroidApp && index >= 0 && index < 23)' index.html
           grep -q '"ashpazi"' index.html
-          grep -q 'window.__libraryHandleAndroidBack' "$JAVA"
+          grep -q 'child.__libraryHandleAndroidBack' "$JAVA"
           grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
           echo "WebView trust-boundary checks passed."
 
