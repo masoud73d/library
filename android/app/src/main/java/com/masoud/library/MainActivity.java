@@ -1061,6 +1061,7 @@ public class MainActivity extends Activity {
             "var frame=document.getElementById('appFrame');" +
             "try{" +
             "var child=frame&&frame.contentWindow;" +
+            "if(child&&typeof child.__libraryHandleAndroidBack==='function'&&child.__libraryHandleAndroidBack()===true)return 'handled';" +
             "if(child&&Number(child.__libraryBackDepth||0)>0){" +
             "child.history.back();return 'handled';}" +
             "}catch(e){}" +
