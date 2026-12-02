@@ -1353,7 +1353,7 @@ function openBook(index) {
       }
 
       // Add modal back entries to every tool, including tools with their own routes.
-      if (!child.__libraryBackShimInstalled && !/\/(?:ashpazi|attari)(?:\/|$)/i.test(child.location.pathname)) {
+      if (!child.__libraryBackShimInstalled && !/\/(?:ashpazi|attari)(?:\/|$)|\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html$/i.test(child.location.pathname)) {
         child.__libraryBackShimInstalled = true;
           let modalBackEntry = false;
           let closingViaBack = false;
