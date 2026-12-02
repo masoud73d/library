@@ -1062,6 +1062,8 @@ public class MainActivity extends Activity {
             "try{" +
             "var child=frame&&frame.contentWindow;" +
             "if(child&&typeof child.__libraryHandleAndroidBack==='function'&&child.__libraryHandleAndroidBack()===true)return 'handled';" +
+            // Herbal pages have no separate in-tool navigation stack: after closing a plant detail, Back returns to the library.
+            "if(child&&/\\/attari\\//i.test(String(child.location&&child.location.pathname||''))){if(typeof closeApp==='function')closeApp();return 'handled';}" +
             "if(child&&Number(child.__libraryBackDepth||0)>0){" +
             "child.history.back();return 'handled';}" +
             "}catch(e){}" +
