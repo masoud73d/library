@@ -280,6 +280,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 .second-library-book.moein{left:27.1%;top:14.0%;width:13.2%;height:8.45%}
 .second-library-book.iran{left:42.7%;top:14.0%;width:13.5%;height:8.45%}
 .second-library-book.cooking{left:59.2%;top:14.0%;width:13.8%;height:8.45%;direction:rtl}
+.second-library-book.animals{left:76.0%;top:14.0%;width:13.8%;height:8.45%;direction:rtl}
 @media(max-width:380px){
   .second-library-book{font-size:12px;gap:2px;padding:2px 1px}
   .second-library-book .book-emblem{font-size:31px}
@@ -886,6 +887,9 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
     <button class="second-library-book cooking" type="button" aria-label="آشپزی ایرانی" onclick="openBook(22)">
       <span class="book-emblem" aria-hidden="true">🍲</span>
       <span class="book-title">آشپزی ایرانی</span></button>
+    <button class="second-library-book animals" type="button" aria-label="دایرةالمعارف حیوانات" onclick="openBook(23)">
+      <span class="book-emblem" aria-hidden="true">🐾</span>
+      <span class="book-title">دانشنامه جانوران</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1035,7 +1039,8 @@ const books = [
   { name: "گیاهان دارویی", url: "https://masoud73d.github.io/attari/" },
   { name: "دانشنامه معین", url: "https://masoud73d.github.io/daneshnameye-moein/" },
   { name: "ایران‌شناسی", url: "https://masoud73d.github.io/iran-shenasi/" },
-  { name: "آشپزی ایرانی", url: "https://masoud73d.github.io/library/ashpazi/index.html" }
+  { name: "آشپزی ایرانی", url: "https://masoud73d.github.io/library/ashpazi/index.html" },
+  { name: "دانشنامه جانوران", url: "https://masoud73d.github.io/janevar-shenasi/" }
 ];
 
 let activeUrl = "";
