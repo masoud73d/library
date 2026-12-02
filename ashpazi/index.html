@@ -1086,7 +1086,6 @@ function openSheet(raw, tag, isLocal){
   if (!$("sheet").classList.contains("open")) {
     history.pushState({ cookingSheet: true }, "", location.href);
     sheetHistoryEntry = true;
-    window.__libraryBackDepth = (Number(window.__libraryBackDepth) || 0) + 1;
   }
   $("sheet").classList.add("open");
 }
@@ -1099,12 +1098,10 @@ function closeSheet(fromPopstate = false){
   $("sheet").classList.remove("open");
   if (fromPopstate) {
     sheetHistoryEntry = false;
-    window.__libraryBackDepth = Math.max(0, (Number(window.__libraryBackDepth) || 0) - 1);
     return;
   }
   if (sheetHistoryEntry) {
     sheetHistoryEntry = false;
-    window.__libraryBackDepth = Math.max(0, (Number(window.__libraryBackDepth) || 0) - 1);
     ignoreSheetPopstate = true;
     history.back();
   }
