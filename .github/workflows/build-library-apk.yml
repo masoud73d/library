@@ -67,6 +67,10 @@ jobs:
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -Fq 'if (!child.__libraryBackShimInstalled && !/\/(?:ashpazi|attari)(?:\/|$)/i.test(child.location.pathname)) {' index.html
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 23)' index.html
+          grep -q '"ashpazi"' index.html
+          grep -q 'window.__libraryHandleAndroidBack' "$JAVA"
+          grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
           echo "WebView trust-boundary checks passed."
 
       - name: Prepare persistent APK signing key
@@ -121,7 +125,7 @@ jobs:
             [Jaahaan-shenasi]=9e217091813ef401acb2d8d52dcb9e6bebba8f02
             [markaz-zaman]=8a8f1b09962966725d866b8655f87391d9e5a1ba
             [fasle-yab]=91012b64faf4e75b7b49f401ff3cbcdc23407120
-            [attari]=0d73e0d602e704cc39dab6fd58513b7ae783d7ff
+            [attari]=1c9a921c1d6742f230fe29176c54bc13f3835b15
             [daneshnameye-moein]=86f5ae7d0f3217295d92afe6b7ed5996146c62a5
             [iran-shenasi]=51b620c8bd9c8e6dc5d263e7f2960fc50740b70a
           )
@@ -307,6 +311,7 @@ jobs:
           print("Offline asset preparation completed; continuing to APK build.")
           PY
           grep -q 'history.pushState({ herbalDetailModal: true }' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/attari/index.html"
+          grep -q 'window.__libraryHandleAndroidBack' "$ROOT/tools/attari/index.html"
           echo "Cooking and herbal Android Back checks passed."
 
       - name: Build APK
