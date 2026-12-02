@@ -67,7 +67,7 @@ jobs:
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
-          grep -q 'if (window.AndroidApp && index >= 0 && index < 23)' index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 24)' index.html
           grep -q '"ashpazi"' index.html
           grep -q 'child.__libraryHandleAndroidBack' "$JAVA"
           grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
