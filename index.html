@@ -232,8 +232,9 @@ button {
 }
 
 /* کتابخانه دوم و انتقال سینمایی */
-.second-library-entry{position:fixed;left:50%;bottom:8.1%;top:auto;right:auto;transform:translateX(-50%);z-index:10021;min-width:190px;padding:10px 22px;border:1px solid #e8bd72;border-radius:13px;color:#fff0d2;font-size:14px;font-weight:bold;white-space:nowrap;background:linear-gradient(145deg,rgba(132,79,29,.98),rgba(40,19,9,.98));box-shadow:0 5px 20px #000b,inset 0 1px 0 #ffffff45}
-.second-library-entry:active{transform:translateX(-50%) scale(.97)}
+.second-library-back,.second-library-entry{position:fixed;left:50%;bottom:8.1%;top:auto;right:auto;transform:translateX(-50%);z-index:4;min-width:190px;padding:10px 22px;border:1px solid #e8bd72;border-radius:13px;color:#fff0d2;font-size:14px;font-weight:bold;white-space:nowrap;background:linear-gradient(145deg,rgba(132,79,29,.98),rgba(40,19,9,.98));box-shadow:0 5px 20px #000b,inset 0 1px 0 #ffffff45}
+.second-library-back:active,.second-library-entry:active{transform:translateX(-50%) scale(.97)}
+.second-library-entry{z-index:10021}
 .scene{transition:transform .42s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
 body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200px) scale(.97) rotateY(-2deg)}
 .second-library-screen{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#9b5b19 0%,#241006 55%,#080402 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s cubic-bezier(.2,.8,.2,1),visibility .42s;overscroll-behavior:contain;touch-action:pan-y;contain:paint}
@@ -284,7 +285,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   .second-library-book .book-emblem{font-size:31px}
 }
 #appOverlay{z-index:10030}
-.second-library-back{position:fixed;left:50%;bottom:8.1%;top:auto;right:auto;transform:translateX(-50%);z-index:4;min-width:190px;padding:10px 22px;border:1px solid #e8bd72;border-radius:13px;color:#fff0d2;font-size:14px;font-weight:bold;white-space:nowrap;background:linear-gradient(145deg,rgba(132,79,29,.98),rgba(40,19,9,.98));box-shadow:0 5px 20px #000b,inset 0 1px 0 #ffffff45} .second-library-back:active{transform:translateX(-50%) scale(.97)} .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
+ .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
 /* دکمه خروج */
