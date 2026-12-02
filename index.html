@@ -284,7 +284,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   .second-library-book .book-emblem{font-size:31px}
 }
 #appOverlay{z-index:10030}
-.second-library-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:10px 16px;border:1px solid #e8bd72;border-radius:11px;color:#fff0d2;font-size:13px;font-weight:bold;background:linear-gradient(145deg,#70451f,#29170c);box-shadow:0 3px 14px #000b}
+.second-library-back{position:fixed;left:50%;bottom:8.1%;top:auto;right:auto;transform:translateX(-50%);z-index:4;min-width:190px;padding:10px 22px;border:1px solid #e8bd72;border-radius:13px;color:#fff0d2;font-size:14px;font-weight:bold;white-space:nowrap;background:linear-gradient(145deg,rgba(132,79,29,.98),rgba(40,19,9,.98));box-shadow:0 5px 20px #000b,inset 0 1px 0 #ffffff45} .second-library-back:active{transform:translateX(-50%) scale(.97)} .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
 /* دکمه خروج */
@@ -885,7 +885,8 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
       <span class="book-emblem" aria-hidden="true">🍲</span>
       <span class="book-title">آشپزی ایرانی</span></button>
   </div>
-  <button class="second-library-back" type="button" onclick="closeSecondLibrary()">‹ بازگشت به کتابخانه اول</button>
+  <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
+  <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
 </div>
 
 <!-- تأیید خروج -->
