@@ -1110,6 +1110,14 @@ function closeSheet(fromPopstate = false){
   }
 }
 
+window.__libraryHandleAndroidBack = function(){
+  if ($("sheet").classList.contains("open")) {
+    closeSheet();
+    return true;
+  }
+  return false;
+};
+
 $("sel").onchange = e => {
   search = "";
   $("q").value = "";
