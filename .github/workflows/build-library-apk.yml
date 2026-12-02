@@ -101,10 +101,10 @@ jobs:
           cp second-library-image.webp "$ROOT/second-library-image.webp"
           test -s "$ROOT/second-library-image.webp" || { echo "::error::Missing full-resolution second library image"; exit 1; }
           cp update.json "$ROOT/update.json"
-          # Bundle the cooking encyclopedia page; food photos remain online from Wikimedia Commons.
-          mkdir -p "$ROOT/ashpazi"
-          cp ashpazi/index.html "$ROOT/ashpazi/index.html"
-          test -s "$ROOT/ashpazi/index.html"
+          # Bundle cooking at the exact path used by openBook() for Android offline tools.
+          mkdir -p "$ROOT/tools/ashpazi"
+          cp ashpazi/index.html "$ROOT/tools/ashpazi/index.html"
+          test -s "$ROOT/tools/ashpazi/index.html"
           declare -A TOOL_REFS=(
             [jadval-tanavobi]=d2929cecf15f7491422e09b0fbc6590b0d24b733
             [darooshenas]=b9cc0f03abd5a31cd758fb3718add3218d9a7041
@@ -312,6 +312,7 @@ jobs:
           PY
           grep -q 'history.pushState({ herbalDetailModal: true }' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/attari/index.html"
           grep -q 'window.__libraryHandleAndroidBack' "$ROOT/tools/attari/index.html"
+          test -s "$ROOT/tools/ashpazi/index.html"
           echo "Cooking and herbal Android Back checks passed."
 
       - name: Build APK
