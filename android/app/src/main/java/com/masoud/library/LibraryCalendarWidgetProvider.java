@@ -1,7 +1,9 @@
 package com.masoud.library;
 
+import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
@@ -17,15 +19,21 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         for (int id : ids) updateOne(context, manager, id);
     }
 
+    static void updateAll(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, LibraryCalendarWidgetProvider.class));
+        if (ids != null && ids.length > 0) {
+            new LibraryCalendarWidgetProvider().onUpdate(context, manager, ids);
+        }
+    }
+
     @Override
-    public void onReceive(Context context, android.content.Intent intent) {
+    public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         String action = intent == null ? null : intent.getAction();
         if (Intent.ACTION_DATE_CHANGED.equals(action) || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
-            AppWidgetManager manager = AppWidgetManager.getInstance(context);
-            onUpdate(context, manager, manager.getAppWidgetIds(
-                    new android.content.ComponentName(context, LibraryCalendarWidgetProvider.class)));
+            updateAll(context);
         }
     }
 
@@ -40,10 +48,13 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_day, toPersianDigits(String.valueOf(p[2])));
         views.setTextViewText(R.id.widget_month_year, month + " " + toPersianDigits(String.valueOf(p[0])));
         views.setTextViewText(R.id.widget_gregorian, "تقویم کتابخانه");
+        Intent launch = new Intent(context, MainActivity.class);
+        PendingIntent click = PendingIntent.getActivity(context, 43903, launch,
+                PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+        views.setOnClickPendingIntent(R.id.widget_calendar_root, click);
         manager.updateAppWidget(id, views);
     }
 
-    // Gregorian to Jalali conversion using the 2820-year arithmetic calendar.
     private int[] toPersian(int gy, int gm, int gd) {
         int[] gdm = {0,31,59,90,120,151,181,212,243,273,304,334};
         int gy2 = gm > 2 ? gy + 1 : gy;
