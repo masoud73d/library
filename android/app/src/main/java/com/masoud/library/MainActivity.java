@@ -657,6 +657,73 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean scheduleLibraryAlarm(String alarmId, long triggerAtMillis, String label) {
+            if (!isTrustedLibraryPageLoaded()) return false;
+            if (alarmId == null || alarmId.trim().isEmpty()) return false;
+            LibraryAlarmScheduler.schedule(MainActivity.this, alarmId.trim(), triggerAtMillis, label);
+            return triggerAtMillis > System.currentTimeMillis();
+        }
+
+        @JavascriptInterface
+        public void cancelLibraryAlarm(String alarmId) {
+            if (!isTrustedLibraryPageLoaded()) return;
+            LibraryAlarmScheduler.cancel(MainActivity.this, alarmId);
+        }
+
+        @JavascriptInterface
+        public String getBackgroundCapabilities() {
+            if (!isTrustedLibraryPageLoaded()) return "{}";
+            try {
+                JSONObject result = new JSONObject();
+                android.app.AlarmManager manager = (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+                boolean exactAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+                        || (manager != null && manager.canScheduleExactAlarms());
+                boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
+                        || checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                        == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                result.put("nativeBackground", true);
+                result.put("exactAlarmsAllowed", exactAllowed);
+                result.put("notificationsAllowed", notificationsAllowed);
+                result.put("calendarWidgetAvailable", true);
+                return result.toString();
+            } catch (Exception ignored) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void openBackgroundPermissionSettings() {
+            if (!isTrustedLibraryPageLoaded()) return;
+            runOnUiThread(() -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        android.app.AlarmManager manager =
+                                (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+                        if (manager != null && !manager.canScheduleExactAlarms()) {
+                            Intent intent = new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                    Uri.parse("package:" + getPackageName()));
+                            startActivity(intent);
+                            return;
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 33
+                            && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1004);
+                        return;
+                    }
+                    startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                } catch (Exception ignored) {
+                    try {
+                        startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (Exception ignoredAgain) { }
+                }
+            });
+        }
+
+        @JavascriptInterface
         public String saveBase64File(String base64, String fileName, String mimeType) {
             if (!trustedLocalPageLoaded) return "ERROR:UNTRUSTED";
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return "ERROR:UNSUPPORTED";
