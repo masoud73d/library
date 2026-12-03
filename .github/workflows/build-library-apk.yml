@@ -135,7 +135,6 @@ jobs:
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
             [darooshenas]=darooshenas
-            [taghvim]=taghvim
             [etela-ate-system-]=etela-ate-system-
             [azmayeshgah]=azmayeshgah
             [ghoree-keshi]=ghoree-keshi
