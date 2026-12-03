@@ -2,9 +2,6 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_calendar_root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:layoutDirection="rtl" android:background="@drawable/widget_calendar_background" android:padding="15dp">
-    <ImageView android:layout_width="104dp" android:layout_height="104dp" android:layout_gravity="top|start"
-        android:translationX="28dp" android:translationY="-38dp" android:background="@drawable/widget_calendar_glow"
-        android:contentDescription="@null" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:orientation="vertical" android:gravity="center_vertical" android:layoutDirection="rtl">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -12,8 +9,6 @@
             <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:text="تقویم شمسی" android:textColor="#DDEBFF" android:textSize="12sp"
                 android:fontFamily="sans" android:textStyle="bold" android:textDirection="rtl" android:gravity="right" />
-            <TextView android:layout_width="28dp" android:layout_height="28dp" android:gravity="center"
-                android:text="✦" android:textColor="#A8D9FF" android:textSize="17sp" android:background="@drawable/widget_calendar_icon_bg" />
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
             android:gravity="center_vertical" android:orientation="horizontal" android:layoutDirection="rtl">

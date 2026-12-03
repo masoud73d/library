@@ -9,4 +9,7 @@
     <TextView android:id="@+id/notification_calendar_date" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="2dp" android:text="۱۲ آذر ۱۴۰۵" android:textDirection="rtl" android:gravity="right"
         android:textAlignment="viewEnd" android:textColor="#3C4043" android:textSize="16sp" />
+    <TextView android:id="@+id/notification_calendar_gregorian" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="3dp" android:text="۱۴ آوریل ۲۰۲۶" android:textDirection="rtl" android:gravity="right"
+        android:textAlignment="viewEnd" android:textColor="#687078" android:textSize="13sp" />
 </LinearLayout>

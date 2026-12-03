@@ -17,6 +17,7 @@ public final class LibraryCalendarNotification {
  private static final int ALARM_REQUEST=43902;
  private static final String RLM="\u200F";
  private static final String[] MONTHS={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};
+ private static final String[] GREGORIAN_MONTHS={"ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"};
  private static final String[] WEEKDAYS={"یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"};
  private LibraryCalendarNotification(){}
  static boolean isEnabled(Context c){return c.getSharedPreferences(PREFS,0).getBoolean(ENABLED,false);}
@@ -33,7 +34,7 @@ public final class LibraryCalendarNotification {
   NotificationManager n=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(n==null)return;
   if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel(CHANNEL,"تاریخ شمسی در نوار اعلان‌ها",NotificationManager.IMPORTANCE_LOW);ch.setDescription("نمایش دائمی تاریخ روز به تقویم شمسی");ch.setShowBadge(false);n.createNotificationChannel(ch);}
   Calendar now=Calendar.getInstance();int[] d=toPersian(now.get(Calendar.YEAR),now.get(Calendar.MONTH)+1,now.get(Calendar.DAY_OF_MONTH));
-  String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
+  String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);String gregorianDate=digits(now.get(Calendar.DAY_OF_MONTH)+" "+GREGORIAN_MONTHS[now.get(Calendar.MONTH)]+" "+now.get(Calendar.YEAR));String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
   String title=RLM+weekday+"  ·  "+date+RLM;
   Intent open=new Intent(c,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTIFICATION_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
@@ -45,6 +46,7 @@ public final class LibraryCalendarNotification {
    RemoteViews custom=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
    custom.setTextViewText(R.id.notification_calendar_weekday,weekday);
    custom.setTextViewText(R.id.notification_calendar_date,date);
+   custom.setTextViewText(R.id.notification_calendar_gregorian,gregorianDate);
    b.setCustomContentView(custom);b.setCustomBigContentView(custom);
   } else { b.setStyle(new Notification.BigTextStyle().bigText(title)); }
   n.notify(NOTIFICATION_ID,b.build());
