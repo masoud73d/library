@@ -280,6 +280,13 @@ async function loadWeather(coordinates=null, locationLabel=null){
    card.innerHTML='<div class="day-name">'+(i===0?"امروز":faDay(d.time[i]))+'</div><div class="day-date">'+faDate(d.time[i])+'</div><div class="day-icon">'+w.icon+'</div><div class="day-temp">'+Math.round(d.temperature_2m_max[i])+'°</div><div class="day-low">کمینه '+Math.round(d.temperature_2m_min[i])+'°</div><div class="hour-rain">🌧 '+(d.precipitation_probability_max?.[i]??0)+'٪</div>';dc.appendChild(card);
   }
   makeAdvice(c.temperature_2m,d.precipitation_probability_max?.[0]??0,c.wind_speed_10m,uv);
+  if(window.AndroidApp&&typeof AndroidApp.setWidgetWeatherSnapshot==="function"){
+   const cityLabel=locationLabel||(province+"، "+city);
+   AndroidApp.setWidgetWeatherSnapshot(cityLabel,String(Math.round(c.temperature_2m)),cond.text,cond.icon,
+    "کمینه "+Math.round(d.temperature_2m_min[0])+"° / بیشینه "+Math.round(d.temperature_2m_max[0])+"°",
+    String(c.relative_humidity_2m)+"٪",String(d.precipitation_probability_max?.[0]??0)+"٪",
+    String(Math.round(c.wind_speed_10m))+" km/h");
+  }
   $("weatherContent").classList.remove("hidden");setStatus("آخرین اطلاعات با موفقیت دریافت شد.");
  }catch(e){setStatus("دریافت اطلاعات ناموفق بود. اینترنت را بررسی کنید و دوباره تلاش کنید.",true)}
  finally{getButton.disabled=false;getButton.textContent="☁️ دریافت آخرین وضعیت هوا"}

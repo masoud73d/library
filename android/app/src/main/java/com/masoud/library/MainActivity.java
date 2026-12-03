@@ -690,12 +690,41 @@ public class MainActivity extends Activity {
                     && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
                     != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 pendingCalendarNotificationEnable = true;
-                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
-                        CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE);
+                runOnUiThread(() -> requestPermissions(
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE));
                 return false;
             }
             LibraryCalendarNotification.enable(MainActivity.this);
             return true;
+        }
+
+
+        @JavascriptInterface
+        public void setWidgetWeatherSnapshot(String city, String temperature, String condition,
+                String icon, String minMax, String humidity, String rain, String wind) {
+            if (!isTrustedLibraryPageLoaded()) return;
+            try {
+                android.content.SharedPreferences prefs = getSharedPreferences("library_widget_weather", MODE_PRIVATE);
+                prefs.edit()
+                    .putString("city", safeWidgetText(city, 48))
+                    .putString("temperature", safeWidgetText(temperature, 12))
+                    .putString("condition", safeWidgetText(condition, 36))
+                    .putString("icon", safeWidgetText(icon, 8))
+                    .putString("minmax", safeWidgetText(minMax, 36))
+                    .putString("humidity", safeWidgetText(humidity, 12))
+                    .putString("rain", safeWidgetText(rain, 12))
+                    .putString("wind", safeWidgetText(wind, 18))
+                    .putLong("updated", System.currentTimeMillis())
+                    .apply();
+                runOnUiThread(() -> LibraryCalendarWidgetProvider.updateAll(MainActivity.this));
+            } catch (Exception ignored) { }
+        }
+
+        private String safeWidgetText(String value, int maxLength) {
+            if (value == null) return "";
+            String clean = value.replaceAll("[\\r\\n\\t]", " ").trim();
+            return clean.length() > maxLength ? clean.substring(0, maxLength) : clean;
         }
 
         @JavascriptInterface
