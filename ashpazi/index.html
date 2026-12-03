@@ -82,9 +82,12 @@ main{
 .card:nth-child(4n){border-radius:36px 36px 14px 14px}
 .card:active{transform:scale(.96)}
 .card:hover{border-radius:34px;transform:translateY(-2px)}
-.ph{height:154px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 70%,#fff4df 0%,#ead3b1 52%,#c9a47e 100%)}
-.ph:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#fff9ee 0%,transparent 68%),radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 78%,#fff 0 1px,transparent 2px);opacity:.8}
-.dish-art{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 9px #55351e35);transform:scale(1.04)}
+.ph{height:154px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 72%,#fff9ec 0%,#f1dfc4 48%,#d4b18a 100%)}
+.ph:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 8%,#fff 0%,transparent 62%),radial-gradient(circle at 14% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 87% 76%,#fff 0 1px,transparent 2px);opacity:.85}
+.dish-art{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 10px #57351f38);transform:scale(1.02)}
+.dish-art .steam{transform-origin:center;animation:steam 3.2s ease-in-out infinite}
+.dish-art .shine{animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:.22}50%{opacity:.55}}
 .dish-art .steam{transform-origin:center;animation:steam 3s ease-in-out infinite}
 .dish-art .steam:nth-child(2){animation-delay:.7s}
 @keyframes steam{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:.8;transform:translateY(-5px)}}
@@ -903,82 +906,105 @@ function dishPalette(title){
  return{food:"#a95e32",light:"#e9a75b",green:"#668b42",accent:"#d5b35b",kind:"stew"};
 }
 function dishIllustration(title){
- const p=dishPalette(title),seed=[...title].reduce((a,c)=>a+c.charCodeAt(0),0),id="dish"+seed;
- const pick=(a)=>a[Math.abs(seed)%a.length];
- const is=(re)=>re.test(title);
- const kind =
-  is(/زرشک.?پلو|باقالی.?پلو|عدس.?پلو|لوبیا.?پلو|مرصع.?پلو|شیرین.?پلو|سبزی.?پلو|کلم.?پلو|استانبولی|دمی|ته.?چین|چلو|پلو|هواری|امگشت|چکدرمه|باسترمه/) ? "rice" :
-  is(/کباب|جوجه|چنجه|شیشلیک|تنورچه|بریانی|دنده.?کباب|کباب.?ترش|کوبیده/) ? "grill" :
-  is(/ماهی|قلیه|میگو|هوور|اشپل|ماهی.?شکم|ماهی.?سرخ/) ? "fish" :
-  is(/آش|سوپ|اشکنه|قروت|ترخینه|کشک.?زرد|آبگوشت|دیزی|کله.?جوش/) ? "soup" :
-  is(/مرغ|اکبرجوجه|بوقلمون|بال.?مرغ|ران.?مرغ|مرغ.?شکم/) ? "chicken" :
-  is(/سالاد|بورانی|ماست|دوغ|دویماج|ماست.?و/) ? "cold" :
-  is(/نان|فتیر|کلانه|کماج|مالوگا|شیرمال|برنجک/) ? "bread" :
-  is(/حلوا|شیرین|باقلوا|فرنی|شله.?زرد|مسقطی|کاک|رنگینک|قطاب|نان.?برنجی|کلمپه|کلوچه|باسلوق/) ? "sweet" :
-  is(/دلمه/) ? "dolmeh" :
-  is(/کوکو|کتلت|شامی|فلافل|کوکوسبزی/) ? "patty" :
-  is(/میرزاقاسمی|کشک.?بادمجان|بادمجان|یتیمچه|حلیم.?بادمجان/) ? "eggplant" :
-  "stew";
- const gold="#f7d99b",cream="#fff7e8",dark="#58331f";
- const herb=(x,y,r,rot)=>'<g transform="translate('+x+' '+y+') rotate('+rot+')"><ellipse rx="'+r+'" ry="'+(r*.42)+'" fill="'+p.green+'"/><path d="M-'+(r*.7)+' 0L'+(r*.75)+' 0" stroke="#d8e7a4" stroke-width="1.5"/></g>';
- const garnish = Array.from({length:5+(seed%5)},(_,i)=>{
-  const x=83+((seed+i*37)%135),y=82+((seed*3+i*19)%58);
-  if(kind==="rice") return '<ellipse cx="'+x+'" cy="'+y+'" rx="4" ry="1.35" fill="'+pick([gold,"#fff4d4","#e9c36d","#f8e6b5"])+'" transform="rotate('+((seed+i*23)%70-35)+' '+x+' '+y+')"/>';
-  return '<circle cx="'+x+'" cy="'+y+'" r="'+(2+(i%3))+'" fill="'+pick([p.accent,p.green,"#e8c879","#a84332"])+'" stroke="#ffffff55" stroke-width="1"/>';
+ const p=dishPalette(title), seed=[...title].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const is=re=>re.test(title), pick=a=>a[Math.abs(seed)%a.length];
+ const kind=is(/ته.?چین|زرشک.?پلو|باقالی.?پلو|عدس.?پلو|لوبیا.?پلو|مرصع.?پلو|شیرین.?پلو|سبزی.?پلو|کلم.?پلو|استانبولی|دمی|چلو|پلو|هواری|امگشت|چکدرمه|باسترمه/)?"rice":
+  is(/کباب|جوجه|چنجه|شیشلیک|تنورچه|بریانی|دنده.?کباب|کوبیده/)?"grill":
+  is(/ماهی|قلیه|میگو|هوور|اشپل/)?"fish":
+  is(/آش|سوپ|اشکنه|قروت|ترخینه|کشک.?زرد|آبگوشت|دیزی|کله.?جوش/)?"soup":
+  is(/مرغ|اکبرجوجه|بوقلمون|بال.?مرغ|ران.?مرغ/)?"chicken":
+  is(/سالاد|بورانی|ماست|دوغ|دویماج/)?"cold":
+  is(/نان|فتیر|کلانه|کماج|مالوگا|شیرمال|برنجک/)?"bread":
+  is(/حلوا|شیرین|باقلوا|فرنی|شله.?زرد|مسقطی|کاک|رنگینک|قطاب|نان.?برنجی|کلمپه|کلوچه|باسلوق/)?"sweet":
+  is(/دلمه/)?"dolmeh":
+  is(/کوکو|کتلت|شامی|فلافل/)?"patty":
+  is(/میرزاقاسمی|کشک.?بادمجان|بادمجان|یتیمچه|حلیم.?بادمجان/)?"eggplant":"stew";
+ const gold="#f4d28a", cream="#fff6e5", dark="#60371f";
+ const herb=(x,y,r,rot)=>'<g transform="translate('+x+' '+y+') rotate('+rot+')"><ellipse rx="'+r+'" ry="'+(r*.42)+'" fill="'+p.green+'"/><path d="M-'+(r*.7)+' 0L'+(r*.75)+' 0" stroke="#d9e8a7" stroke-width="1.5"/></g>';
+ const dots=Array.from({length:5+(seed%4)},(_,i)=>{
+  const x=94+((seed+i*31)%114),y=92+((seed*3+i*17)%47);
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+(2+i%3)+'" fill="'+pick([p.accent,p.green,"#e8c879","#fff0c8"])+'" opacity=".95"/>';
  }).join("");
  let food="";
  if(kind==="rice"){
-  const dome=is(/ته.?چین/) ? '<path d="M70 128Q82 55 151 54Q220 55 232 128Q206 153 151 153Q96 153 70 128Z" fill="#e7ad45" stroke="#a66c2d" stroke-width="3"/><path d="M85 119Q104 77 151 75Q198 77 217 119" fill="none" stroke="#fff0b7" stroke-width="7"/>' :
-   '<path d="M65 128Q78 77 151 69Q224 77 237 128Q213 154 151 157Q89 154 65 128Z" fill="#f3d88e" stroke="#c79b54" stroke-width="3"/>';
-  food=dome+Array.from({length:90},(_,i)=>{const x=79+(seed*7+i*31)%144,y=83+(seed*5+i*17)%61;return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(i%4===0?4:3)+'" ry="1.5" fill="'+pick([gold,"#fff6d8","#eac66e","#f4dda1"])+'" transform="rotate('+((i*17+seed)%75-37)+' '+x+' '+y+')"/>';}).join("");
-  if(is(/زرشک/)) food+=Array.from({length:30},(_,i)=>'<ellipse cx="'+(91+(seed+i*29)%119)+'" cy="'+(88+(seed+i*13)%49)+'" rx="3" ry="2" fill="'+(i%2?"#b52f38":"#dc5147")+'"/>').join("");
-  if(is(/ته.?چین/)) food+='<path d="M92 124Q120 105 151 121Q183 104 210 124" stroke="#8c4c28" stroke-width="8" fill="none" stroke-linecap="round"/>';
-  if(is(/عدس/)) food+=Array.from({length:28},(_,i)=>'<ellipse cx="'+(91+(seed+i*23)%120)+'" cy="'+(91+(seed+i*11)%48)+'" rx="3.5" ry="2.3" fill="#8b5831"/>').join("");
-  if(is(/باقالی/)) food+=Array.from({length:22},(_,i)=>'<ellipse cx="'+(91+(seed+i*29)%120)+'" cy="'+(89+(seed+i*13)%49)+'" rx="5" ry="2.5" fill="#66934c" transform="rotate(35 '+(91+(seed+i*29)%120)+' '+(89+(seed+i*13)%49)+')"/>').join("");
+  const tahchin=is(/ته.?چین/), barberry=is(/زرشک/), lentil=is(/عدس/), bean=is(/باقالی|لوبیا/), jewel=is(/مرصع/);
+  food=tahchin
+   ? '<path d="M80 132Q83 70 160 66Q237 70 240 132Q215 159 160 160Q105 159 80 132Z" fill="#d89b3c" stroke="#a96829" stroke-width="4"/><path d="M91 125Q115 88 160 88Q205 88 229 125" fill="none" stroke="#ffe8a5" stroke-width="8"/>'
+   : '<path d="M70 133Q82 82 160 71Q238 82 250 133Q222 161 160 162Q98 161 70 133Z" fill="#f1d58f" stroke="#c49a55" stroke-width="3"/>';
+  food+=Array.from({length:64},(_,i)=>{const x=85+(seed*7+i*29)%150,y=85+(seed*5+i*13)%65;return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(i%4===0?4:3)+'" ry="1.6" fill="'+pick([gold,"#fff8df","#e8bd63","#f5e1ae"])+'" transform="rotate('+((i*17+seed)%75-37)+' '+x+' '+y+')"/>';}).join("");
+  if(barberry) food+=Array.from({length:26},(_,i)=>'<ellipse cx="'+(91+(seed+i*29)%135)+'" cy="'+(88+(seed+i*13)%55)+'" rx="3.5" ry="2.2" fill="'+(i%2?"#b52f38":"#e34e48")+'"/>').join("");
+  if(lentil) food+=Array.from({length:25},(_,i)=>'<ellipse cx="'+(90+(seed+i*23)%130)+'" cy="'+(91+(seed+i*11)%51)+'" rx="3.5" ry="2.4" fill="#8b5831"/>').join("");
+  if(bean) food+=Array.from({length:20},(_,i)=>'<ellipse cx="'+(92+(seed+i*29)%128)+'" cy="'+(89+(seed+i*13)%52)+'" rx="5" ry="2.7" fill="#67934c" transform="rotate(32 '+(92+(seed+i*29)%128)+' '+(89+(seed+i*13)%52)+')"/>').join("");
+  if(jewel) food+=Array.from({length:16},(_,i)=>'<circle cx="'+(96+(seed+i*27)%126)+'" cy="'+(92+(seed+i*11)%46)+'" r="4" fill="'+(i%2?"#c94b38":"#e5a83f")+'"/>').join("");
  }else if(kind==="grill"){
-  const skewers=Array.from({length:is(/کوبیده/) ? 2 : 3},(_,i)=>'<path d="M48 '+(87+i*28)+'L252 '+(68+i*28)+'" stroke="#9b7047" stroke-width="3" stroke-linecap="round"/>'+Array.from({length:5},(_,j)=>'<path d="M'+(75+j*31)+' '+(87+i*28-j*3)+'q8-13 18-3q7 12-5 18q-12 5-13-15Z" fill="'+pick(["#a94e28","#c56b37","#d78a4d"])+'" stroke="#71351f" stroke-width="2"/>').join("")).join("");
-  food='<ellipse cx="151" cy="145" rx="106" ry="27" fill="#fff5df" stroke="#d7c3a4" stroke-width="3"/>'+skewers;
-  if(is(/جوجه/)) food+='<path d="M82 116Q100 87 121 105Q137 124 117 139Q94 143 82 116ZM151 101Q171 77 190 99Q203 120 181 132Q157 128 151 101Z" fill="#e5b46d" stroke="#98552d" stroke-width="3"/>';
+  const kebab=is(/کوبیده|کباب.?ترش|چنجه/), joojeh=is(/جوجه/);
+  food='<ellipse cx="160" cy="145" rx="111" ry="29" fill="#fff6e6" stroke="#d8c6a9" stroke-width="3"/>';
+  if(joojeh){
+   food+='<g>'+Array.from({length:7},(_,i)=>'<path d="M'+(75+i*24)+' '+(103+(i%2)*15)+'q-7-17 8-22q16-2 17 14q-1 18-16 17Z" fill="'+pick(["#d9954e","#e8b66e","#c77b3c"])+'" stroke="#8d4a25" stroke-width="2.5"/>').join("")+'</g><path d="M67 87L245 119" stroke="#a8794b" stroke-width="3" stroke-linecap="round"/>';
+  }else{
+   food+=Array.from({length:kebab?2:3},(_,i)=>'<g transform="rotate(-7 160 '+(88+i*26)+')"><path d="M55 '+(87+i*28)+'L260 '+(87+i*28)+'" stroke="#a8794b" stroke-width="3" stroke-linecap="round"/><path d="M76 '+(87+i*28)+'q8-17 25-8q10 12-1 21q-15 8-24-13ZM117 '+(87+i*28)+'q8-17 25-8q10 12-1 21q-15 8-24-13ZM158 '+(87+i*28)+'q8-17 25-8q10 12-1 21q-15 8-24-13ZM199 '+(87+i*28)+'q8-17 25-8q10 12-1 21q-15 8-24-13Z" fill="#b85d30" stroke="#78391f" stroke-width="2"/></g>').join("");
+  }
+  if(is(/گوجه/)) food+='<path d="M91 145q-18-19 0-30q19-9 27 9q-1 22-27 21ZM205 144q-17-20 1-30q19-8 26 10q-2 20-27 20Z" fill="#d94a39"/>';
  }else if(kind==="fish"){
-  food='<path d="M70 113Q115 66 192 86Q220 94 235 114Q218 137 192 145Q115 163 70 119L48 145L51 91Z" fill="#b96b39" stroke="#713f2a" stroke-width="3"/><path d="M93 111Q142 83 205 105" stroke="#f4c27b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M115 127q35 13 68 0" stroke="#7d452d" stroke-width="3" fill="none"/><circle cx="207" cy="110" r="4" fill="#24170f"/><path d="M83 100q-8 13 0 25m18-38q-8 13 0 25m18-30q-8 13 0 25" stroke="#e9b879" stroke-width="2" fill="none"/>';
-  if(is(/قلیه/)) food+='<path d="M95 138Q126 115 151 136Q178 114 207 137" stroke="#477342" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  const stew=is(/قلیه/), shrimp=is(/میگو/);
+  if(shrimp){
+   food='<ellipse cx="160" cy="145" rx="108" ry="28" fill="#fff6e6" stroke="#d8c6a9" stroke-width="3"/>'+Array.from({length:5},(_,i)=>'<g transform="translate('+(88+i*35)+' '+(94+(i%2)*22)+') rotate('+(i%2?18:-18)+')"><path d="M0 0q18-20 32-2q8 12-7 19q-17 8-25-7" fill="#ef9860" stroke="#a94c2b" stroke-width="3"/><path d="M1 4l-10 12 13-2" fill="#e5a06b" stroke="#a94c2b" stroke-width="2"/></g>').join("");
+  }else{
+   food='<path d="M70 112Q111 65 193 84Q226 93 244 115Q222 139 193 146Q111 164 70 120L48 145L51 91Z" fill="'+(stew?"#a75b32":"#b96b39")+'" stroke="#713f2a" stroke-width="4"/><path d="M94 110Q145 82 210 106" stroke="#f4c27b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M118 128q35 13 68 0" stroke="#7d452d" stroke-width="3" fill="none"/><circle cx="211" cy="110" r="4" fill="#24170f"/><path d="M83 100q-8 13 0 25m18-38q-8 13 0 25m18-30q-8 13 0 25" stroke="#e9b879" stroke-width="2" fill="none"/>';
+   if(stew)food+='<path d="M88 138Q126 111 151 136Q178 114 211 137" stroke="#477342" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  }
  }else if(kind==="soup"||kind==="stew"){
-  const bowl=is(/آبگوشت|دیزی/) ? '<path d="M66 91Q151 71 236 91L222 148Q151 180 80 148Z" fill="url(#'+id+'bowl)" stroke="#874e2c" stroke-width="4"/><ellipse cx="151" cy="92" rx="85" ry="23" fill="#f4d39a" stroke="#874e2c" stroke-width="3"/>' :
-   '<path d="M57 105Q151 82 245 105L226 151Q151 180 76 151Z" fill="url(#'+id+'bowl)" stroke="#874e2c" stroke-width="4"/><ellipse cx="151" cy="105" rx="94" ry="27" fill="#f3d9a8" stroke="#fff0cf" stroke-width="3"/>';
-  food=bowl+'<ellipse cx="151" cy="105" rx="83" ry="19" fill="'+(is(/کشک|قروت|کله.?جوش/)?"#eee0bd":p.food)+'"/>'+garnish;
-  if(is(/آش|رشته|ترخینه/)) food+='<path d="M88 102q19-15 36 0t36 0t36 0t28 0" stroke="#f3e5bf" stroke-width="4" fill="none"/>';
-  if(is(/قورمه|قرمه|سبزی/)) food+='<path d="M91 111q24-18 44 0t42 0t35 0" stroke="#477344" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  const abgoosht=is(/آبگوشت|دیزی/), ash=is(/آش|رشته|ترخینه/), ghormeh=is(/قورمه|قرمه|سبزی/), fesenjan=is(/فسنجان/), gheimeh=is(/قیمه|قیمه.?نثار/);
+  food=abgoosht
+   ? '<path d="M76 91Q160 71 244 91L228 151Q160 180 92 151Z" fill="url(#bowl)" stroke="#874e2c" stroke-width="4"/><ellipse cx="160" cy="92" rx="84" ry="23" fill="#f4d39a" stroke="#874e2c" stroke-width="3"/>'
+   : '<path d="M63 105Q160 82 257 105L235 153Q160 181 85 153Z" fill="url(#bowl)" stroke="#874e2c" stroke-width="4"/><ellipse cx="160" cy="105" rx="97" ry="27" fill="#f3d9a8" stroke="#fff0cf" stroke-width="3"/>';
+  let liquid=abgoosht?"#c98b45":fesenjan?"#542f24":ghormeh?"#57733a":gheimeh?"#c87c35":p.food;
+  food+='<ellipse cx="160" cy="106" rx="84" ry="19" fill="'+liquid+'"/>';
+  if(ash)food+='<path d="M91 101q19-15 36 0t36 0t36 0t28 0" stroke="#f3e5bf" stroke-width="4" fill="none"/><path d="M117 94q15 16 28 0t30 0" stroke="#e8d1a2" stroke-width="3" fill="none"/>';
+  if(ghormeh)food+='<path d="M92 111q24-18 44 0t42 0t35 0" stroke="#477344" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  if(fesenjan)food+='<circle cx="132" cy="100" r="9" fill="#8d5a35"/><circle cx="178" cy="112" r="8" fill="#8d5a35"/><path d="M112 108q40-20 82 0" stroke="#b37a46" stroke-width="4" fill="none"/>';
+  if(gheimeh)food+='<path d="M112 91l9-13 7 15 11-16 8 17 12-14 8 16" stroke="#e7b45c" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  food+=dots;
  }else if(kind==="chicken"){
-  food='<ellipse cx="151" cy="143" rx="105" ry="27" fill="#fff5e3" stroke="#d8c6a9" stroke-width="3"/><path d="M91 119Q72 89 107 69Q142 50 173 76Q199 98 177 132Q147 157 113 139Z" fill="#c7773c" stroke="#814321" stroke-width="4"/><path d="M163 114Q174 91 199 98Q224 108 212 132Q193 151 171 136Z" fill="#d99650" stroke="#814321" stroke-width="3"/><path d="M103 88q23-19 47-3m29 24q17-13 28-4" stroke="#f7d08b" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  if(is(/اکبرجوجه/)) food+='<path d="M76 146q-9-18 5-23q14-3 17 15q-7 13-22 8ZM216 146q-8-17 5-23q13-3 16 14q-7 13-21 9Z" fill="#cf3e32"/>';
-  if(is(/شکم.?پر/)) food+='<path d="M125 94q25-13 43 7q-13 20-37 14q-16-7-6-21Z" fill="#7b4928"/>';
+  const whole=is(/اکبرجوجه|مرغ.?شکم.?پر/);
+  food='<ellipse cx="160" cy="148" rx="111" ry="27" fill="#fff6e5" stroke="#d8c6a9" stroke-width="3"/>';
+  if(whole) food+='<path d="M111 128Q72 105 93 79Q113 57 143 77Q168 58 194 79Q222 103 196 132Q161 160 111 128Z" fill="#c8793d" stroke="#814321" stroke-width="4"/><path d="M100 88q26-21 49-4m17 5q22-18 38 1" stroke="#f8d08b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M91 123l-18 19m128-16l18 17" stroke="#f0c28a" stroke-width="9" stroke-linecap="round"/>';
+  else food+='<path d="M92 119Q72 89 107 69Q142 50 173 76Q199 98 177 132Q147 157 113 139Z" fill="#c7773c" stroke="#814321" stroke-width="4"/><path d="M163 114Q174 91 199 98Q224 108 212 132Q193 151 171 136Z" fill="#d99650" stroke="#814321" stroke-width="3"/><path d="M103 88q23-19 47-3m29 24q17-13 28-4" stroke="#f7d08b" stroke-width="6" fill="none" stroke-linecap="round"/>';
  }else if(kind==="cold"){
-  food='<ellipse cx="151" cy="112" rx="93" ry="43" fill="#fff9e9" stroke="#d7c8ae" stroke-width="3"/><path d="M75 112Q105 76 145 94Q187 75 225 112Q197 149 151 132Q103 151 75 112Z" fill="'+(is(/ماست|دوغ|بورانی/)?"#f1ead8":"#d8dfb8")+'"/>'+garnish;
+  const salad=is(/سالاد/), borani=is(/بورانی/);
+  food='<ellipse cx="160" cy="114" rx="96" ry="44" fill="#fff9e9" stroke="#d7c8ae" stroke-width="3"/><path d="M78 112Q105 76 145 94Q187 75 242 112Q197 151 151 132Q103 151 78 112Z" fill="'+(salad?"#b9c98d":borani?"#c7cba0":"#f1ead8")+'"/>';
+  if(salad)food+='<circle cx="119" cy="106" r="10" fill="#d94c3e"/><circle cx="179" cy="118" r="11" fill="#d94c3e"/><path d="M142 90l15 13-13 12" stroke="#6b9148" stroke-width="8" fill="none"/>';
+  else food+='<path d="M104 110q22-18 42 0t43 0" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  food+=dots;
  }else if(kind==="bread"){
-  food='<path d="M61 127Q62 89 109 72Q164 53 207 83Q243 111 218 143Q190 164 126 158Q76 154 61 127Z" fill="#b96c2d" stroke="#81451f" stroke-width="4"/><path d="M82 118Q113 84 154 88Q191 87 211 115" fill="none" stroke="#f7d18a" stroke-width="8" stroke-linecap="round"/><path d="M105 139q39-15 80-5" fill="none" stroke="#8e4d24" stroke-width="4"/>';
-  if(is(/کلانه/)) food+='<path d="M91 111q28-20 54 0t49 0" stroke="#668b43" stroke-width="7" fill="none"/>';
+  const flat=is(/کلانه|فتیر|کماج/);
+  food=flat?'<path d="M65 131Q60 89 116 75Q176 54 220 86Q250 111 222 145Q184 167 119 158Q77 153 65 131Z" fill="#c17a36" stroke="#81451f" stroke-width="4"/><path d="M86 119Q119 87 160 91Q197 91 217 118" fill="none" stroke="#f7d18a" stroke-width="8" stroke-linecap="round"/>':'<path d="M79 140Q59 115 83 83Q110 57 161 67Q216 57 237 102Q250 138 209 153Q133 172 79 140Z" fill="#c17a36" stroke="#81451f" stroke-width="4"/><path d="M102 91q25-16 47-5m18 0q20-10 34 8" stroke="#f7d18a" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  if(is(/کلانه/))food+='<path d="M91 111q28-20 54 0t49 0" stroke="#668b43" stroke-width="8" fill="none"/>';
  }else if(kind==="sweet"){
-  const pieces=is(/باقلوا|قطاب|کلمپه|کلوچه|کاک|نان.?برنجی/) ? 3 : 2;
-  food=Array.from({length:pieces},(_,i)=>'<g transform="translate('+(82+i*58)+' '+(82+(i%2)*18)+') rotate('+(seed%25-12)+' 25 25)"><path d="M2 32L18 3L52 13L48 52L10 53Z" fill="'+pick(["#d99b42","#e8b967","#c77c36"])+'" stroke="#a66b2c" stroke-width="3"/><path d="M17 11l28 9M12 30l34 8" stroke="#fff0c1" stroke-width="4"/></g>').join("");
-  if(is(/شله.?زرد|فرنی|مسقطی/)) food='<ellipse cx="151" cy="118" rx="88" ry="39" fill="#f1c65d" stroke="#c18a35" stroke-width="4"/><path d="M85 115q28-30 65 0t66 0" fill="#ffe49a"/>'+Array.from({length:18},(_,i)=>'<circle cx="'+(99+(seed+i*23)%104)+'" cy="'+(100+(seed+i*11)%32)+'" r="2.5" fill="'+(i%2?"#9c382e":"#d7a54a")+'"/>').join("");
+  const pudding=is(/شله.?زرد|فرنی|مسقطی/), baklava=is(/باقلوا|قطاب|کلمپه|کلوچه|کاک|نان.?برنجی/);
+  if(pudding)food='<ellipse cx="160" cy="119" rx="90" ry="40" fill="#f1c65d" stroke="#c18a35" stroke-width="4"/><path d="M91 115q28-30 69 0t69 0" fill="#ffe49a"/>'+Array.from({length:16},(_,i)=>'<circle cx="'+(105+(seed+i*23)%110)+'" cy="'+(99+(seed+i*11)%35)+'" r="2.8" fill="'+(i%2?"#9c382e":"#d7a54a")+'"/>').join("");
+  else food=Array.from({length:baklava?4:3},(_,i)=>'<g transform="translate('+(76+i*49)+' '+(83+(i%2)*19)+') rotate('+(seed%20-10)+' 25 25)"><path d="M2 32L18 3L52 13L48 52L10 53Z" fill="'+pick(["#d99b42","#e8b967","#c77c36"])+'" stroke="#a66b2c" stroke-width="3"/><path d="M17 11l28 9M12 30l34 8" stroke="#fff0c1" stroke-width="4"/></g>').join("");
  }else if(kind==="dolmeh"){
-  food=Array.from({length:7},(_,i)=>'<g transform="translate('+(77+(i%4)*48)+' '+(83+Math.floor(i/4)*42)+') rotate('+(i*19+seed%20)+')"><path d="M0 15Q20-7 42 15Q22 42 0 15Z" fill="#4d8248" stroke="#315c34" stroke-width="2"/><path d="M5 15Q21 9 37 15" stroke="#c8d89a" stroke-width="3" fill="none"/></g>').join("");
+  food='<ellipse cx="160" cy="145" rx="111" ry="27" fill="#fff6e6" stroke="#d8c6a9" stroke-width="3"/>'+Array.from({length:7},(_,i)=>'<g transform="translate('+(78+(i%4)*48)+' '+(80+Math.floor(i/4)*42)+') rotate('+(i*19+seed%20)+')"><path d="M0 15Q20-7 42 15Q22 42 0 15Z" fill="#4d8248" stroke="#315c34" stroke-width="2"/><path d="M5 15Q21 9 37 15" stroke="#c8d89a" stroke-width="3" fill="none"/></g>').join("");
  }else if(kind==="patty"){
-  food=Array.from({length:3},(_,i)=>'<path d="M'+(70+i*60)+' '+(119-(i%2)*22)+'q-13-32 19-38q32 1 28 31q-9 24-36 17Z" fill="'+pick(["#a95b2e","#c47a3c","#d79a52"])+'" stroke="#754126" stroke-width="3"/><path d="M'+(78+i*60)+' '+(101-(i%2)*22)+'q15-13 31 0" stroke="#f0c27b" stroke-width="4" fill="none"/>').join("");
+  food='<ellipse cx="160" cy="148" rx="111" ry="27" fill="#fff6e6" stroke="#d8c6a9" stroke-width="3"/>'+Array.from({length:3},(_,i)=>'<path d="M'+(78+i*57)+' '+(120-(i%2)*20)+'q-13-32 19-38q32 1 28 31q-9 24-36 17Z" fill="'+pick(["#a95b2e","#c47a3c","#d79a52"])+'" stroke="#754126" stroke-width="3"/><path d="M'+(84+i*57)+' '+(102-(i%2)*20)+'q15-13 31 0" stroke="#f0c27b" stroke-width="4" fill="none"/>').join("");
  }else if(kind==="eggplant"){
-  food='<ellipse cx="151" cy="125" rx="89" ry="31" fill="#f4ead8" stroke="#d3c2a8" stroke-width="3"/><path d="M70 124Q92 86 130 106Q157 80 184 105Q217 94 232 124Q207 152 174 139Q128 158 70 124Z" fill="#8a6544"/><path d="M95 116q22-18 43-2t43 0" stroke="#e8d7b6" stroke-width="7" fill="none" stroke-linecap="round"/>'+garnish;
+  food='<ellipse cx="160" cy="125" rx="91" ry="32" fill="#f4ead8" stroke="#d3c2a8" stroke-width="3"/><path d="M72 124Q94 86 132 106Q159 80 186 105Q219 94 240 124Q210 152 176 139Q128 158 72 124Z" fill="#8a6544"/><path d="M96 116q22-18 43-2t43 0" stroke="#e8d7b6" stroke-width="7" fill="none" stroke-linecap="round"/>'+dots;
+ }else{
+  food='<ellipse cx="160" cy="145" rx="111" ry="28" fill="#fff6e6" stroke="#d8c6a9" stroke-width="3"/><path d="M72 124Q87 80 160 82Q233 80 248 124Q226 157 160 158Q94 157 72 124Z" fill="'+p.food+'" stroke="#874e2c" stroke-width="4"/>'+dots;
  }
- const plate='<ellipse cx="151" cy="166" rx="119" ry="28" fill="#4b2c1c" opacity=".14"/><ellipse cx="151" cy="145" rx="121" ry="39" fill="url(#'+id+'plate)" stroke="#fff9ed" stroke-width="4"/><ellipse cx="151" cy="139" rx="105" ry="30" fill="#fffaf0" stroke="#d8c6a9" stroke-width="2"/>';
- const herbs=herb(78,154,9,-35)+herb(222,151,8,35)+herb(91,77,7,18)+herb(211,78,8,-20);
- const steam=(kind==="soup"||kind==="stew")?'<g class="steam" fill="none" stroke="#fff8e9" stroke-width="4" stroke-linecap="round"><path d="M112 58q-10-13 1-24M151 53q-10-13 1-24M190 58q-10-13 1-24"/></g>':"";
- return '<svg class="dish-art" viewBox="0 0 300 210" role="img" aria-label="تصویر اختصاصی '+title+'" xmlns="http://www.w3.org/2000/svg"><defs>'+
- '<linearGradient id="'+id+'plate" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fffefa"/><stop offset=".48" stop-color="#f0e5d3"/><stop offset="1" stop-color="#c5a98b"/></linearGradient>'+
- '<linearGradient id="'+id+'bowl" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff0d7"/><stop offset=".35" stop-color="#d7a36c"/><stop offset="1" stop-color="#70402a"/></linearGradient>'+
- '<filter id="'+id+'shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
- '<radialGradient id="'+id+'glow"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+
- '<ellipse cx="151" cy="185" rx="106" ry="10" fill="#3c2115" opacity=".2"/>'+plate+'<g filter="url(#'+id+'shadow)">'+food+'</g>'+herbs+
- '<ellipse cx="113" cy="78" rx="54" ry="17" fill="url(#'+id+'glow)" opacity=".34"/>'+steam+'</svg>';
+ const plate='<ellipse cx="160" cy="183" rx="110" ry="11" fill="#4b2c1c" opacity=".18"/><ellipse cx="160" cy="148" rx="126" ry="42" fill="url(#plate)" stroke="#fffaf0" stroke-width="4"/><ellipse cx="160" cy="140" rx="108" ry="31" fill="#fffaf2" stroke="#d8c6a9" stroke-width="2"/>';
+ const garnish=herb(78,157,9,-35)+herb(240,155,8,35);
+ const steam=(kind==="soup"||kind==="stew")?'<g class="steam" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"><path d="M120 59q-10-13 1-24M160 53q-10-13 1-24M200 59q-10-13 1-24"/></g>':"";
+ return '<svg class="dish-art" viewBox="0 0 320 220" role="img" aria-label="نماد سه‌بعدی '+title+'" xmlns="http://www.w3.org/2000/svg"><defs>'+
+ '<linearGradient id="plate" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fffefa"/><stop offset=".48" stop-color="#f0e5d3"/><stop offset="1" stop-color="#c5a98b"/></linearGradient>'+
+ '<linearGradient id="bowl" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff0d7"/><stop offset=".35" stop-color="#d7a36c"/><stop offset="1" stop-color="#70402a"/></linearGradient>'+
+ '<radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+ '<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+ '<ellipse cx="160" cy="192" rx="106" ry="9" fill="#3c2115" opacity=".17"/>'+plate+'<g filter="url(#shadow)">'+food+'</g>'+garnish+
+ '<ellipse class="shine" cx="118" cy="77" rx="58" ry="18" fill="url(#glow)"/>'+steam+'</svg>';
 }
+
 function list(){
   const s = search.trim().toLowerCase();
   if(s){
