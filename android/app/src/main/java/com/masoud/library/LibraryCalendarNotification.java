@@ -47,6 +47,14 @@ public final class LibraryCalendarNotification {
   RemoteViews dateView=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
   dateView.setTextViewText(R.id.notification_calendar_weekday,title);
   dateView.setTextViewText(R.id.notification_calendar_gregorian,gregorian);
+  // Match notification text contrast to the phone's current light/dark appearance.
+  int nightMode = c.getResources().getConfiguration().uiMode
+          & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+  boolean darkMode = nightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+  int primaryText = darkMode ? android.graphics.Color.WHITE : 0xFF29211F;
+  int secondaryText = darkMode ? 0xFFE6E0DE : 0xFF5C514D;
+  dateView.setTextColor(R.id.notification_calendar_weekday, primaryText);
+  dateView.setTextColor(R.id.notification_calendar_gregorian, secondaryText);
 
   Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
   b.setSmallIcon(c.getApplicationInfo().icon)
