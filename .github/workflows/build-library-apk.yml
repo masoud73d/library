@@ -104,7 +104,10 @@ jobs:
           # Bundle cooking at the exact path used by openBook() for Android offline tools.
           mkdir -p "$ROOT/tools/ashpazi"
           cp ashpazi/index.html "$ROOT/tools/ashpazi/index.html"
+          mkdir -p "$ROOT/tools/ashpazi/images"
+          cp -R ashpazi/images/dishes "$ROOT/tools/ashpazi/images/dishes"
           test -s "$ROOT/tools/ashpazi/index.html"
+          test -s "$ROOT/tools/ashpazi/images/dishes/ghormeh-sabzi.svg"
           declare -A TOOL_REFS=(
             [jadval-tanavobi]=d2929cecf15f7491422e09b0fbc6590b0d24b733
             [darooshenas]=b9cc0f03abd5a31cd758fb3718add3218d9a7041
