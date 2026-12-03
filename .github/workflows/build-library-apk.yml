@@ -10,9 +10,15 @@ on:
 permissions:
   contents: write
 
+# Keep only one APK build active; a newer push cancels an older stuck build.
+concurrency:
+  group: library-apk-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -26,8 +32,11 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        timeout-minutes: 8
         with:
           gradle-version: '8.9'
+          # Avoid a stalled cache restore/save from blocking APK builds.
+          cache-disabled: true
 
       - name: Check AndroidManifest XML
         run: |
