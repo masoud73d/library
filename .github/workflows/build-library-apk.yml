@@ -120,7 +120,7 @@ jobs:
           declare -A TOOL_REFS=(
             [jadval-tanavobi]=d2929cecf15f7491422e09b0fbc6590b0d24b733
             [darooshenas]=b9cc0f03abd5a31cd758fb3718add3218d9a7041
-            [taghvim]=4a5a9a4845c2169750e8c8faf9d6ca4448fb7dc7
+            [taghvim]=1fef326fb1efd5196d9e9d31b7c924d71ecac5a4
             [etela-ate-system-]=5b8275117388c683f9ed6dbed8e880852bcb4405
             [azmayeshgah]=23fa13ef2cd4b6141b9cc7123c7eca3b71ba209f
             [ghoree-keshi]=12de1141e48c5e96247b8d8367895f7c852e4712
@@ -144,6 +144,7 @@ jobs:
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
             [darooshenas]=darooshenas
+            [taghvim]=taghvim
             [etela-ate-system-]=etela-ate-system-
             [azmayeshgah]=azmayeshgah
             [ghoree-keshi]=ghoree-keshi
@@ -289,6 +290,9 @@ jobs:
           echo "All 19 tool entry points verified."
           test -s "$ROOT/tools/fasle-yab/cities.json"
           test -s "$ROOT/tools/taghvim/index.html"
+          grep -Fq 'id="notification-toggle"' "$ROOT/tools/taghvim/index.html"
+          grep -Fq 'Premium Android home-screen calendar widget header' "$ROOT/tools/taghvim/index.html"
+          grep -Fq 'window.refreshCalendarNotificationToggle=refreshCalendarNotificationToggle' "$ROOT/tools/taghvim/index.html"
           test -s "$ROOT/tools/etela-ate-system-/devices.json"
           test -s "$ROOT/vendor/tailwind.js"
           test -s "$ROOT/vendor/three.min.js"
