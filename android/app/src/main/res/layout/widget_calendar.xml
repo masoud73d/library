@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
     android:background="@drawable/widget_calendar_background"
-    android:padding="15dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,16 +13,6 @@
         android:orientation="vertical"
         android:gravity="top"
         android:layoutDirection="rtl">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="تقویم شمسی"
-            android:textColor="#DDEBFF"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textDirection="rtl"
-            android:gravity="right" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,7 +28,7 @@
                 android:layout_height="wrap_content"
                 android:text="۱"
                 android:textColor="#FFFFFF"
-                android:textSize="44sp"
+                android:textSize="40sp"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
                 android:textDirection="rtl" />
@@ -47,7 +37,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginEnd="12dp"
+                android:layout_marginEnd="10dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
                 android:layoutDirection="rtl">
@@ -83,31 +73,22 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:layoutDirection="rtl">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1.15"
                 android:orientation="vertical"
-                android:gravity="right"
-                android:paddingStart="10dp"
-                android:paddingEnd="12dp"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
+                android:gravity="center"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
                 android:background="@drawable/widget_clock_chip">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ساعت محلی"
-                    android:textColor="#A9DDF5"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.04"
-                    android:gravity="right" />
 
                 <TextView
                     android:id="@+id/widget_clock"
@@ -116,20 +97,20 @@
                     android:text="00:00"
                     android:textLocale="en-US"
                     android:textColor="#FFFFFF"
-                    android:textSize="34sp"
+                    android:textSize="30sp"
                     android:textStyle="bold"
                     android:fontFamily="sans-serif-condensed"
-                    android:letterSpacing="0.035"
+                    android:letterSpacing="0.02"
                     android:includeFontPadding="false"
-                    android:gravity="right"
+                    android:gravity="center"
                     android:contentDescription="ساعت و دقیقه" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="1dp"
-                android:layout_height="34dp"
-                android:layout_marginStart="11dp"
-                android:layout_marginEnd="11dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="7dp"
+                android:layout_marginEnd="7dp"
                 android:background="#55B9DDF5" />
 
             <TextView
@@ -140,8 +121,10 @@
                 android:text="۳ دسامبر ۲۰۲۶"
                 android:textColor="#B9D0E8"
                 android:textSize="10sp"
+                android:maxLines="2"
+                android:includeFontPadding="false"
                 android:textDirection="rtl"
-                android:gravity="right" />
+                android:gravity="right|center_vertical" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>
