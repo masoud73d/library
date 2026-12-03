@@ -23,6 +23,11 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         for(int id:ids)updateOne(context,manager,id);
     }
 
+    @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int appWidgetId,android.os.Bundle newOptions){
+        super.onAppWidgetOptionsChanged(context,manager,appWidgetId,newOptions);
+        updateOne(context,manager,appWidgetId);
+    }
+
     @Override public void onEnabled(Context context){ scheduleMinuteUpdates(context); }
 
     @Override public void onDisabled(Context context){
