@@ -1,44 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_calendar_root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:layoutDirection="rtl" android:background="@drawable/widget_calendar_background" android:padding="15dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical" android:gravity="top" android:layoutDirection="rtl">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="تقویم شمسی" android:textColor="#DDEBFF" android:textSize="12sp"
-            android:textStyle="bold" android:textDirection="rtl" android:gravity="right" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-            android:gravity="center_vertical" android:orientation="horizontal" android:layoutDirection="rtl">
-            <TextView android:id="@+id/widget_day" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="۱" android:textColor="#FFFFFF" android:textSize="44sp" android:textStyle="bold"
-                android:includeFontPadding="false" android:textDirection="rtl" />
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:layout_marginEnd="12dp" android:orientation="vertical" android:gravity="center_vertical" android:layoutDirection="rtl">
-                <TextView android:id="@+id/widget_weekday" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="شنبه" android:textColor="#D6E8FF" android:textSize="14sp" android:textStyle="bold" android:textDirection="rtl" android:gravity="right" />
-                <TextView android:id="@+id/widget_month_year" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="فروردین ۱۴۰۵" android:textColor="#AFC9E8" android:textSize="12sp" android:textDirection="rtl" android:gravity="right" />
+    android:id="@+id/widget_calendar_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@drawable/widget_calendar_background"
+    android:padding="15dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="top"
+        android:layoutDirection="rtl">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تقویم شمسی"
+            android:textColor="#DDEBFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textDirection="rtl"
+            android:gravity="right" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl">
+
+            <TextView
+                android:id="@+id/widget_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="۱"
+                android:textColor="#FFFFFF"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:textDirection="rtl" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="12dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:layoutDirection="rtl">
+
+                <TextView
+                    android:id="@+id/widget_weekday"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="شنبه"
+                    android:textColor="#D6E8FF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textDirection="rtl"
+                    android:gravity="right" />
+
+                <TextView
+                    android:id="@+id/widget_month_year"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="فروردین ۱۴۰۵"
+                    android:textColor="#AFC9E8"
+                    android:textSize="12sp"
+                    android:textDirection="rtl"
+                    android:gravity="right" />
             </LinearLayout>
         </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="1dp" android:background="#33FFFFFF" />
-        <TextView android:id="@+id/widget_gregorian" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="5dp" android:text="۳ دسامبر ۲۰۲۶" android:textColor="#9DB9D9"
-            android:textSize="10sp" android:textDirection="rtl" android:gravity="right" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:orientation="vertical" android:layoutDirection="rtl"
-            android:background="#1EFFFFFF" android:padding="8dp">
-            <TextView android:id="@+id/widget_weather_city" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="آب‌وهوا" android:textColor="#DDEBFF" android:textSize="10sp" android:textStyle="bold" android:textDirection="rtl" android:gravity="right"/>
-            <TextView android:id="@+id/widget_weather_main" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" android:text="برای نمایش هوا، بخش آب‌وهوا را باز کن" android:textColor="#FFFFFF"
-                android:textSize="13sp" android:textStyle="bold" android:textDirection="rtl" android:gravity="right"/>
-            <TextView android:id="@+id/widget_weather_details" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" android:text="و یک‌بار «مکان من» را انتخاب کن" android:textColor="#BBD0E8"
-                android:textSize="9sp" android:textDirection="rtl" android:gravity="right"/>
-        </LinearLayout>
-        <TextView android:id="@+id/widget_weather_refresh" android:layout_width="wrap_content" android:layout_height="28dp"
-            android:layout_gravity="start" android:layout_marginTop="6dp" android:paddingStart="10dp" android:paddingEnd="10dp"
-            android:gravity="center" android:text="↻  به‌روزرسانی" android:textColor="#DCEEFF"
-            android:textSize="10sp" android:background="#22FFFFFF" android:clickable="true" android:focusable="true"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#33FFFFFF" />
+
+        <TextView
+            android:id="@+id/widget_gregorian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="۳ دسامبر ۲۰۲۶"
+            android:textColor="#9DB9D9"
+            android:textSize="10sp"
+            android:textDirection="rtl"
+            android:gravity="right" />
     </LinearLayout>
 </FrameLayout>

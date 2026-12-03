@@ -8,13 +8,16 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.widget.RemoteViews;
 import java.util.Calendar;
 
 public final class LibraryCalendarNotification {
  private static final String PREFS="library_calendar_notification", ENABLED="enabled", CHANNEL="library_persian_date";
  static final int NOTIFICATION_ID=43901;
  private static final int ALARM_REQUEST=43902;
+ // Explicit RTL embedding keeps leading day/year digits in Persian date strings
+ // from being reordered by Android's notification text renderer.
+ private static final String RTL_START="\u202B";
+ private static final String RTL_END="\u202C";
  private static final String RLM="\u200F";
  private static final String[] MONTHS={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};
  private static final String[] GREGORIAN_MONTHS={"ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"};
@@ -34,22 +37,24 @@ public final class LibraryCalendarNotification {
   NotificationManager n=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(n==null)return;
   if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel(CHANNEL,"تاریخ شمسی در نوار اعلان‌ها",NotificationManager.IMPORTANCE_LOW);ch.setDescription("نمایش دائمی تاریخ روز به تقویم شمسی");ch.setShowBadge(false);n.createNotificationChannel(ch);}
   Calendar now=Calendar.getInstance();int[] d=toPersian(now.get(Calendar.YEAR),now.get(Calendar.MONTH)+1,now.get(Calendar.DAY_OF_MONTH));
-  String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);String gregorianDate=digits(now.get(Calendar.DAY_OF_MONTH)+" "+GREGORIAN_MONTHS[now.get(Calendar.MONTH)]+" "+now.get(Calendar.YEAR));String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
-  String title=RLM+weekday+"  ·  "+date+RLM;
+  String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);
+  String gregorianDate=digits(now.get(Calendar.DAY_OF_MONTH)+" "+GREGORIAN_MONTHS[now.get(Calendar.MONTH)]+" "+now.get(Calendar.YEAR));
+  String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
+  String title=rtl(weekday+"  ·  "+date);
+  String gregorian=rtl(gregorianDate);
   Intent open=new Intent(c,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTIFICATION_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
   Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
-  b.setSmallIcon(c.getApplicationInfo().icon).setContentTitle(title).setContentText("تقویم شمسی کتابخانه")
+  b.setSmallIcon(c.getApplicationInfo().icon)
+   .setContentTitle(title)
+   .setContentText(gregorian)
    .setContentIntent(pi).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
    .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC);
-  // Use Android's standard notification template. Custom RemoteViews can be
-  // suppressed or rendered inconsistently by OEM notification shade implementations.
-  // Keep the Persian date in the title and the Gregorian date in the expanded text.
-  String expanded=title+"\n"+RLM+gregorianDate+RLM;
-  b.setContentText(RLM+gregorianDate+RLM)
-   .setStyle(new Notification.BigTextStyle().bigText(expanded));
+  // Keep the system notification template, but explicitly embed every date line RTL.
+  b.setStyle(new Notification.BigTextStyle().bigText(title+"\n"+gregorian));
   n.notify(NOTIFICATION_ID,b.build());
  }
+ private static String rtl(String value){return RTL_START+RLM+value+RLM+RTL_END;}
  static void scheduleNext(Context c){
   if(!isEnabled(c))return;AlarmManager a=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);if(a==null)return;
   Calendar next=Calendar.getInstance();next.add(Calendar.DAY_OF_YEAR,1);next.set(Calendar.HOUR_OF_DAY,0);next.set(Calendar.MINUTE,2);next.set(Calendar.SECOND,0);next.set(Calendar.MILLISECOND,0);
