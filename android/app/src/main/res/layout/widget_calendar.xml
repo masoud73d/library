@@ -11,24 +11,26 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:gravity="top"
+        android:gravity="center"
         android:layoutDirection="rtl">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_weight="1.05"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:layoutDirection="rtl">
+            android:layoutDirection="rtl"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp">
 
             <TextView
                 android:id="@+id/widget_day"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="۱"
+                android:text="۱۲"
                 android:textColor="#FFFFFF"
-                android:textSize="40sp"
+                android:textSize="42sp"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
                 android:textDirection="rtl" />
@@ -37,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginEnd="10dp"
+                android:layout_marginEnd="9dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
                 android:layoutDirection="rtl">
@@ -46,10 +48,11 @@
                     android:id="@+id/widget_weekday"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="شنبه"
-                    android:textColor="#D6E8FF"
-                    android:textSize="14sp"
+                    android:text="پنجشنبه"
+                    android:textColor="#E2EEFC"
+                    android:textSize="17sp"
                     android:textStyle="bold"
+                    android:includeFontPadding="false"
                     android:textDirection="rtl"
                     android:gravity="right" />
 
@@ -57,74 +60,63 @@
                     android:id="@+id/widget_month_year"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="فروردین ۱۴۰۵"
-                    android:textColor="#AFC9E8"
-                    android:textSize="12sp"
+                    android:layout_marginTop="3dp"
+                    android:text="آذر ۱۴۰۵"
+                    android:textColor="#C5D9F0"
+                    android:textSize="15sp"
+                    android:includeFontPadding="false"
                     android:textDirection="rtl"
                     android:gravity="right" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
+            android:id="@+id/widget_gregorian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:layout_marginBottom="7dp"
+            android:text="۳ دسامبر ۲۰۲۶"
+            android:textColor="#B9D0E8"
+            android:textSize="12sp"
+            android:includeFontPadding="false"
+            android:textDirection="rtl"
+            android:gravity="center" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#33FFFFFF" />
+            android:background="#44FFFFFF" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layoutDirection="rtl">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.15"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"
-                android:background="@drawable/widget_clock_chip">
-
-                <TextView
-                    android:id="@+id/widget_clock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="00:00"
-                    android:textLocale="en-US"
-                    android:textColor="#FFFFFF"
-                    android:textSize="30sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif-condensed"
-                    android:letterSpacing="0.02"
-                    android:includeFontPadding="false"
-                    android:gravity="center"
-                    android:contentDescription="ساعت و دقیقه" />
-            </LinearLayout>
+            android:layout_height="0dp"
+            android:layout_weight="1.2"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/widget_clock_chip"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
-                android:layout_width="1dp"
-                android:layout_height="30dp"
-                android:layout_marginStart="7dp"
-                android:layout_marginEnd="7dp"
-                android:background="#55B9DDF5" />
-
-            <TextView
-                android:id="@+id/widget_gregorian"
-                android:layout_width="0dp"
+                android:id="@+id/widget_clock"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="۳ دسامبر ۲۰۲۶"
-                android:textColor="#B9D0E8"
-                android:textSize="10sp"
-                android:maxLines="2"
+                android:text="19:24"
+                android:textLocale="en-US"
+                android:textColor="#FFFFFF"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-condensed"
+                android:letterSpacing="0"
                 android:includeFontPadding="false"
-                android:textDirection="rtl"
-                android:gravity="right|center_vertical" />
+                android:gravity="center"
+                android:textDirection="ltr"
+                android:singleLine="true"
+                android:contentDescription="ساعت و دقیقه" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>
