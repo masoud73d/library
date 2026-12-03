@@ -906,6 +906,19 @@ function dishPalette(title){
  return{food:"#a95e32",light:"#e9a75b",green:"#668b42",accent:"#d5b35b",kind:"stew"};
 }
 function dishIllustration(title){
+ const assetRules=[
+  [/کوبیده|چلو.?کباب/, "chelo-kebab-koobideh"],
+  [/قورمه.?سبزی|قرمه.?سبزی/, "ghormeh-sabzi"],
+  [/فسنجان/, "fesenjan"],
+  [/ته.?چین/, "tahchin"],
+  [/باقالی.?پلو/, "baghali-polo"],
+  [/دلمه/, "dolmeh"],
+  [/آش.?رشته/, "ash-reshteh"],
+  [/میرزا.?قاسمی/, "mirza-ghasemi"]
+ ];
+ const asset=assetRules.find(([re])=>re.test(title));
+ if(asset) return '<img class="dish-art" src="images/dishes/'+asset[1]+'.svg" alt="'+title+'" loading="lazy" decoding="async">';
+
  const p=dishPalette(title), seed=[...title].reduce((a,c)=>a+c.charCodeAt(0),0);
  const is=re=>re.test(title), pick=a=>a[Math.abs(seed)%a.length];
  const kind=is(/ته.?چین|زرشک.?پلو|باقالی.?پلو|عدس.?پلو|لوبیا.?پلو|مرصع.?پلو|شیرین.?پلو|سبزی.?پلو|کلم.?پلو|استانبولی|دمی|چلو|پلو|هواری|امگشت|چکدرمه|باسترمه/)?"rice":
