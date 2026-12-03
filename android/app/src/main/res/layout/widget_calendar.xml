@@ -76,10 +76,12 @@
             android:singleLine="true" />
     </LinearLayout>
 
-    <View
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#668BC8F5" />
+        android:background="#668BC8F5"
+        android:text=""
+        android:importantForAccessibility="no" />
 
     <FrameLayout
         android:layout_width="match_parent"
