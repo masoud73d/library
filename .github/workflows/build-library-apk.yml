@@ -400,3 +400,5 @@ jobs:
 
 # Publish the verified second-page exit confirmation fix.
 # Publish the corrected Android calendar bundle and notification control [publish-apk].
+
+# Publish the Modern Glass UI secret-language translator update in the Android app [publish-apk].
