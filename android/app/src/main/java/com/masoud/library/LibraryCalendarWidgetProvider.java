@@ -55,6 +55,7 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         Intent launch=new Intent(context,MainActivity.class);
         PendingIntent click=PendingIntent.getActivity(context,43903,launch,PendingIntent.FLAG_UPDATE_CURRENT|(android.os.Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
         v.setOnClickPendingIntent(R.id.widget_calendar_root,click);
+        v.setOnClickPendingIntent(R.id.widget_weather_refresh,click);
         manager.updateAppWidget(id,v);
     }
     private int[] toPersian(int gy,int gm,int gd){
