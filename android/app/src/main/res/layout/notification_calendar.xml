@@ -2,14 +2,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
     android:layoutDirection="rtl" android:gravity="right|center_vertical"
-    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+    android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="9dp" android:paddingBottom="9dp">
     <TextView android:id="@+id/notification_calendar_weekday" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="پنجشنبه" android:textDirection="rtl" android:gravity="right" android:textAlignment="viewEnd"
-        android:textColor="#202124" android:textSize="14sp" android:textStyle="bold" />
-    <TextView android:id="@+id/notification_calendar_date" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="2dp" android:text="۱۲ آذر ۱۴۰۵" android:textDirection="rtl" android:gravity="right"
-        android:textAlignment="viewEnd" android:textColor="#3C4043" android:textSize="16sp" />
-    <TextView android:id="@+id/notification_calendar_gregorian" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="3dp" android:text="۱۴ آوریل ۲۰۲۶" android:textDirection="rtl" android:gravity="right"
-        android:textAlignment="viewEnd" android:textColor="#687078" android:textSize="13sp" />
+        android:textColor="#202124" android:textSize="13sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:orientation="horizontal" android:layoutDirection="rtl"
+        android:gravity="center_vertical">
+        <TextView android:id="@+id/notification_calendar_date" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="۱۲ آذر ۱۴۰۵" android:textDirection="rtl"
+            android:gravity="right|center_vertical" android:textAlignment="viewEnd"
+            android:textColor="#30343A" android:textSize="14sp" android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:id="@+id/notification_calendar_gregorian" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="۱۴ آوریل ۲۰۲۶" android:textDirection="rtl"
+            android:gravity="left|center_vertical" android:textAlignment="viewStart"
+            android:textColor="#687078" android:textSize="12sp" android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
 </LinearLayout>
