@@ -74,6 +74,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Rebuild the persistent calendar notification using the current system appearance.
+        LibraryCalendarNotification.refresh(this);
         Intent launchIntent = getIntent();
         pendingOpenWeatherFromWidget = launchIntent != null
                 && "com.masoud.library.action.OPEN_WEATHER_FROM_WIDGET".equals(launchIntent.getAction());
