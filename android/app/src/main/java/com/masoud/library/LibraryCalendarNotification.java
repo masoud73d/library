@@ -8,14 +8,13 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.widget.RemoteViews;
 import java.util.Calendar;
 
 public final class LibraryCalendarNotification {
  private static final String PREFS="library_calendar_notification", ENABLED="enabled", CHANNEL="library_persian_date";
  static final int NOTIFICATION_ID=43901;
  private static final int ALARM_REQUEST=43902;
- // Explicit RTL embedding keeps leading day/year digits in Persian date strings
- // from being reordered by Android's notification text renderer.
  private static final String RTL_START="\u202B";
  private static final String RTL_END="\u202C";
  private static final String RLM="\u200F";
@@ -44,14 +43,20 @@ public final class LibraryCalendarNotification {
   String gregorian=rtl(gregorianDate);
   Intent open=new Intent(c,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTIFICATION_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
+
+  RemoteViews dateView=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
+  dateView.setTextViewText(R.id.notification_calendar_weekday,title);
+  dateView.setTextViewText(R.id.notification_calendar_gregorian,gregorian);
+
   Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
   b.setSmallIcon(c.getApplicationInfo().icon)
    .setContentTitle(title)
    .setContentText(gregorian)
    .setContentIntent(pi).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
-   .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC);
-  // Keep the system notification template, but explicitly embed every date line RTL.
-  b.setStyle(new Notification.BigTextStyle().bigText(title+"\n"+gregorian));
+   .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC)
+   .setCustomContentView(dateView)
+   .setCustomBigContentView(dateView);
+  if(Build.VERSION.SDK_INT>=24)b.setStyle(new Notification.DecoratedCustomViewStyle());
   n.notify(NOTIFICATION_ID,b.build());
  }
  private static String rtl(String value){return RTL_START+RLM+value+RLM+RTL_END;}
