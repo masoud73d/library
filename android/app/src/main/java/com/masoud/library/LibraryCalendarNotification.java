@@ -8,6 +8,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.widget.RemoteViews;
 import java.util.Calendar;
 
 public final class LibraryCalendarNotification {
@@ -15,8 +16,6 @@ public final class LibraryCalendarNotification {
  static final int NOTIFICATION_ID=43901;
  private static final int ALARM_REQUEST=43902;
  private static final String RLM="\u200F";
- private static final String FSI="\u2068";
- private static final String PDI="\u2069";
  private static final String[] MONTHS={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};
  private static final String[] WEEKDAYS={"یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"};
  private LibraryCalendarNotification(){}
@@ -34,24 +33,26 @@ public final class LibraryCalendarNotification {
   NotificationManager n=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(n==null)return;
   if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel(CHANNEL,"تاریخ شمسی در نوار اعلان‌ها",NotificationManager.IMPORTANCE_LOW);ch.setDescription("نمایش دائمی تاریخ روز به تقویم شمسی");ch.setShowBadge(false);n.createNotificationChannel(ch);}
   Calendar now=Calendar.getInstance();int[] d=toPersian(now.get(Calendar.YEAR),now.get(Calendar.MONTH)+1,now.get(Calendar.DAY_OF_MONTH));
-  String line=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);
-  String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
-  String title=RLM+FSI+weekday+PDI+"  ·  "+RLM+FSI+line+PDI+RLM;
-  String detail=RLM+FSI+weekday+"، "+line+PDI+RLM;
+  String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
+  String title=RLM+weekday+"  ·  "+date+RLM;
   Intent open=new Intent(c,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTIFICATION_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
   Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
   b.setSmallIcon(c.getApplicationInfo().icon).setContentTitle(title).setContentText("تقویم شمسی کتابخانه")
-   .setStyle(new Notification.BigTextStyle().bigText(detail)).setContentIntent(pi).setOngoing(true)
-   .setOnlyAlertOnce(true).setShowWhen(false).setCategory(Notification.CATEGORY_STATUS)
-   .setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC);
+   .setContentIntent(pi).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
+   .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC);
+  if(Build.VERSION.SDK_INT>=24){
+   RemoteViews custom=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
+   custom.setTextViewText(R.id.notification_calendar_weekday,weekday);
+   custom.setTextViewText(R.id.notification_calendar_date,date);
+   b.setCustomContentView(custom);b.setCustomBigContentView(custom);
+  } else { b.setStyle(new Notification.BigTextStyle().bigText(title)); }
   n.notify(NOTIFICATION_ID,b.build());
  }
  static void scheduleNext(Context c){
   if(!isEnabled(c))return;AlarmManager a=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);if(a==null)return;
   Calendar next=Calendar.getInstance();next.add(Calendar.DAY_OF_YEAR,1);next.set(Calendar.HOUR_OF_DAY,0);next.set(Calendar.MINUTE,2);next.set(Calendar.SECOND,0);next.set(Calendar.MILLISECOND,0);
-  if(Build.VERSION.SDK_INT>=23)a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),alarmIntent(c));
-  else a.set(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),alarmIntent(c));
+  if(Build.VERSION.SDK_INT>=23)a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),alarmIntent(c));else a.set(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),alarmIntent(c));
  }
  private static PendingIntent alarmIntent(Context c){
   Intent i=new Intent(c,LibraryCalendarNotificationReceiver.class);

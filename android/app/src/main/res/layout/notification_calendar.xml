@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:layoutDirection="rtl" android:gravity="right|center_vertical"
+    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+    <TextView android:id="@+id/notification_calendar_weekday" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="پنجشنبه" android:textDirection="rtl" android:gravity="right" android:textAlignment="viewEnd"
+        android:textColor="#202124" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:id="@+id/notification_calendar_date" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:text="۱۲ آذر ۱۴۰۵" android:textDirection="rtl" android:gravity="right"
+        android:textAlignment="viewEnd" android:textColor="#3C4043" android:textSize="16sp" />
+</LinearLayout>
