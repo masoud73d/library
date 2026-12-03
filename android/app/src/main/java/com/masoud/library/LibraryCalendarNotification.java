@@ -42,13 +42,12 @@ public final class LibraryCalendarNotification {
   b.setSmallIcon(c.getApplicationInfo().icon).setContentTitle(title).setContentText("تقویم شمسی کتابخانه")
    .setContentIntent(pi).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
    .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC);
-  if(Build.VERSION.SDK_INT>=24){
-   RemoteViews custom=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
-   custom.setTextViewText(R.id.notification_calendar_weekday,weekday);
-   custom.setTextViewText(R.id.notification_calendar_date,date);
-   custom.setTextViewText(R.id.notification_calendar_gregorian,gregorianDate);
-   b.setCustomContentView(custom);b.setCustomBigContentView(custom);
-  } else { b.setStyle(new Notification.BigTextStyle().bigText(title)); }
+  // Use Android's standard notification template. Custom RemoteViews can be
+  // suppressed or rendered inconsistently by OEM notification shade implementations.
+  // Keep the Persian date in the title and the Gregorian date in the expanded text.
+  String expanded=title+"\n"+RLM+gregorianDate+RLM;
+  b.setContentText(RLM+gregorianDate+RLM)
+   .setStyle(new Notification.BigTextStyle().bigText(expanded));
   n.notify(NOTIFICATION_ID,b.build());
  }
  static void scheduleNext(Context c){
