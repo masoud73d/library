@@ -8,8 +8,6 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.view.Gravity;
-import android.view.View;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 
@@ -17,8 +15,9 @@ public final class LibraryCalendarNotification {
  private static final String PREFS="library_calendar_notification", ENABLED="enabled", CHANNEL="library_persian_date";
  static final int NOTIFICATION_ID=43901;
  private static final int ALARM_REQUEST=43902;
- private static final String RLI="\u2067";
- private static final String PDI="\u2069";
+ private static final String RTL_START="\u202B";
+ private static final String RTL_END="\u202C";
+ private static final String RLM="\u200F";
  private static final String[] MONTHS={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};
  private static final String[] GREGORIAN_MONTHS={"ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"};
  private static final String[] WEEKDAYS={"یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"};
@@ -40,38 +39,27 @@ public final class LibraryCalendarNotification {
   String date=digits(d[2]+" "+MONTHS[d[1]-1]+" "+d[0]);
   String gregorianDate=digits(now.get(Calendar.DAY_OF_MONTH)+" "+GREGORIAN_MONTHS[now.get(Calendar.MONTH)]+" "+now.get(Calendar.YEAR));
   String weekday=WEEKDAYS[now.get(Calendar.DAY_OF_WEEK)-1];
-
-  String persian=rtl(weekday+"  ·  "+date);
+  String title=rtl(weekday+"  ·  "+date);
   String gregorian=rtl(gregorianDate);
   Intent open=new Intent(c,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTIFICATION_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
 
   RemoteViews dateView=new RemoteViews(c.getPackageName(),R.layout.notification_calendar);
-  dateView.setTextViewText(R.id.notification_calendar_weekday,persian);
+  dateView.setTextViewText(R.id.notification_calendar_weekday,title);
   dateView.setTextViewText(R.id.notification_calendar_gregorian,gregorian);
-  forceRtl(dateView,R.id.notification_calendar_root);
-  forceRtlText(dateView,R.id.notification_calendar_weekday);
-  forceRtlText(dateView,R.id.notification_calendar_gregorian);
 
   Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
   b.setSmallIcon(c.getApplicationInfo().icon)
+   .setContentTitle(title)
+   .setContentText(gregorian)
    .setContentIntent(pi).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
    .setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setVisibility(Notification.VISIBILITY_PUBLIC)
    .setCustomContentView(dateView)
    .setCustomBigContentView(dateView);
+  if(Build.VERSION.SDK_INT>=24)b.setStyle(new Notification.DecoratedCustomViewStyle());
   n.notify(NOTIFICATION_ID,b.build());
  }
- private static void forceRtl(RemoteViews v,int id){
-  v.setInt(id,"setLayoutDirection",View.LAYOUT_DIRECTION_RTL);
-  v.setInt(id,"setGravity",Gravity.RIGHT|Gravity.CENTER_VERTICAL);
- }
- private static void forceRtlText(RemoteViews v,int id){
-  v.setInt(id,"setLayoutDirection",View.LAYOUT_DIRECTION_RTL);
-  v.setInt(id,"setTextDirection",View.TEXT_DIRECTION_RTL);
-  v.setInt(id,"setTextAlignment",View.TEXT_ALIGNMENT_GRAVITY);
-  v.setInt(id,"setGravity",Gravity.RIGHT|Gravity.CENTER_VERTICAL);
- }
- private static String rtl(String value){return RLI+value+PDI;}
+ private static String rtl(String value){return RTL_START+RLM+value+RLM+RTL_END;}
  static void scheduleNext(Context c){
   if(!isEnabled(c))return;AlarmManager a=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);if(a==null)return;
   Calendar next=Calendar.getInstance();next.add(Calendar.DAY_OF_YEAR,1);next.set(Calendar.HOUR_OF_DAY,0);next.set(Calendar.MINUTE,2);next.set(Calendar.SECOND,0);next.set(Calendar.MILLISECOND,0);
