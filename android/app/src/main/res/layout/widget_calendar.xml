@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="12dp"
+    android:background="#24140F">
+    <TextView
+        android:id="@+id/widget_weekday"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="روز هفته"
+        android:textColor="#D8B477"
+        android:textSize="13sp" />
+    <TextView
+        android:id="@+id/widget_day"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="۱"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="36sp" />
+    <TextView
+        android:id="@+id/widget_month_year"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ماه ۱۴۰۵"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/widget_gregorian"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="تقویم کتابخانه"
+        android:textColor="#B9A99D"
+        android:textSize="10sp" />
+</LinearLayout>
