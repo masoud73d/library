@@ -3,7 +3,7 @@
     android:id="@+id/widget_calendar_root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:layoutDirection="rtl" android:background="@drawable/widget_calendar_background" android:padding="15dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical" android:gravity="center_vertical" android:layoutDirection="rtl">
+        android:orientation="vertical" android:gravity="top" android:layoutDirection="rtl">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="تقویم شمسی" android:textColor="#DDEBFF" android:textSize="12sp"
             android:textStyle="bold" android:textDirection="rtl" android:gravity="right" />

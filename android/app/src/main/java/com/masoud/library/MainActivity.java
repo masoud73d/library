@@ -64,6 +64,7 @@ public class MainActivity extends Activity {
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1002;
     private static final int CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE = 1005;
     private boolean pendingCalendarNotificationEnable = false;
+    private boolean pendingOpenWeatherFromWidget = false;
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
 
@@ -73,6 +74,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Intent launchIntent = getIntent();
+        pendingOpenWeatherFromWidget = launchIntent != null
+                && "com.masoud.library.action.OPEN_WEATHER_FROM_WIDGET".equals(launchIntent.getAction());
 
         Window window = getWindow();
 
@@ -220,6 +224,10 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 if (isLibraryWebsiteUrl(url)) offlineFallbackLoaded = false;
                 if (view == webView) trustedLocalPageLoaded = isTrustedLocalOrigin(url);
+                if (view == webView && pendingOpenWeatherFromWidget && isTrustedLocalOrigin(url)) {
+                    pendingOpenWeatherFromWidget = false;
+                    view.evaluateJavascript("if(typeof openBook==='function'){openBook(15);}", null);
+                }
                 if (view == webView && isTrustedLocalOrigin(url)) {
                     view.evaluateJavascript("(function(){\nif(window.__libraryToolAboutFilterInstalled)return;\nwindow.__libraryToolAboutFilterInstalled=true;\nvar about=/دربارهمن|aboutme|aboutthedeveloper|aboutdeveloper/i;\nfunction normalizeAboutText(value){return String(value||'').replace(/[\\s‌]+/g,'').toLowerCase();}\nfunction hideMatches(doc){\n if(!doc||!doc.documentElement)return;\n try{\n  doc.querySelectorAll('button,a,[role=\"button\"],input[type=\"button\"],input[type=\"submit\"],[onclick]').forEach(function(el){\n   if(el.dataset.libraryAboutHidden)return;\n   var label=normalizeAboutText([el.innerText,el.textContent,el.getAttribute('aria-label'),el.getAttribute('title'),el.value].filter(Boolean).join(' '));\n   if(about.test(label)){\n    el.dataset.libraryAboutHidden='1';\n    el.style.setProperty('display','none','important');\n    el.setAttribute('aria-hidden','true');\n   }\n  });\n  doc.querySelectorAll('dialog,[role=\"dialog\"],[aria-modal=\"true\"],.modal,.modal-overlay').forEach(function(el){\n   if(el.dataset.libraryAboutHidden)return;\n   var label=normalizeAboutText((el.innerText||el.textContent||'').slice(0,1200));\n   if(about.test(label)){\n    el.dataset.libraryAboutHidden='1';\n    el.style.setProperty('display','none','important');\n    el.setAttribute('aria-hidden','true');\n   }\n  });\n  doc.querySelectorAll('iframe').forEach(function(frame){\n   if(frame.dataset.libraryAboutFilterBound)return;\n   frame.dataset.libraryAboutFilterBound='1';\n   frame.addEventListener('load',function(){try{hideMatches(frame.contentDocument);}catch(e){}});\n   try{if(frame.contentDocument)hideMatches(frame.contentDocument);}catch(e){}\n  });\n  if(!doc.documentElement.dataset.libraryAboutObserver){\n   doc.documentElement.dataset.libraryAboutObserver='1';\n   var aboutScanQueued=false;new MutationObserver(function(){if(aboutScanQueued)return;aboutScanQueued=true;setTimeout(function(){aboutScanQueued=false;hideMatches(doc);},300);}).observe(doc.documentElement,{childList:true,subtree:true});\n  }\n }catch(e){}\n}\nfunction scanFrames(){\n document.querySelectorAll('iframe').forEach(function(frame){\n  if(!frame.dataset.libraryAboutFilterBound){\n   frame.dataset.libraryAboutFilterBound='1';\n   frame.addEventListener('load',function(){try{if(frame.contentDocument)hideMatches(frame.contentDocument);}catch(e){}});\n  }\n  try{if(frame.contentDocument)hideMatches(frame.contentDocument);}catch(e){}\n });\n}\nscanFrames();\nvar frameScanQueued=false;new MutationObserver(function(){if(frameScanQueued)return;frameScanQueued=true;setTimeout(function(){frameScanQueued=false;scanFrames();},300);}).observe(document.documentElement,{childList:true,subtree:true});\n})();", null);
                 }
@@ -1229,6 +1237,19 @@ public class MainActivity extends Activity {
                 else finish();
             }
         );
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null && "com.masoud.library.action.OPEN_WEATHER_FROM_WIDGET".equals(intent.getAction())) {
+            pendingOpenWeatherFromWidget = true;
+            if (webView != null && trustedLocalPageLoaded) {
+                pendingOpenWeatherFromWidget = false;
+                webView.evaluateJavascript("if(typeof openBook==='function'){openBook(15);}", null);
+            }
+        }
     }
 
     @Override

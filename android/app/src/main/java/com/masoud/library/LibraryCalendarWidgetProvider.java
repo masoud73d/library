@@ -53,9 +53,14 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
             v.setTextViewText(R.id.widget_weather_details,"و یک‌بار «مکان من» را انتخاب کن");
         }
         Intent launch=new Intent(context,MainActivity.class);
-        PendingIntent click=PendingIntent.getActivity(context,43903,launch,PendingIntent.FLAG_UPDATE_CURRENT|(android.os.Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
-        v.setOnClickPendingIntent(R.id.widget_calendar_root,click);
-        v.setOnClickPendingIntent(R.id.widget_weather_refresh,click);
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent openLibrary=PendingIntent.getActivity(context,43903,launch,PendingIntent.FLAG_UPDATE_CURRENT|(android.os.Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
+        Intent refreshWeather=new Intent(context,MainActivity.class);
+        refreshWeather.setAction("com.masoud.library.action.OPEN_WEATHER_FROM_WIDGET");
+        refreshWeather.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent refresh=PendingIntent.getActivity(context,43904,refreshWeather,PendingIntent.FLAG_UPDATE_CURRENT|(android.os.Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
+        v.setOnClickPendingIntent(R.id.widget_calendar_root,openLibrary);
+        v.setOnClickPendingIntent(R.id.widget_weather_refresh,refresh);
         manager.updateAppWidget(id,v);
     }
     private int[] toPersian(int gy,int gm,int gd){
