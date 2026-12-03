@@ -80,15 +80,69 @@
             android:layout_height="1dp"
             android:background="#33FFFFFF" />
 
-        <TextView
-            android:id="@+id/widget_gregorian"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="۳ دسامبر ۲۰۲۶"
-            android:textColor="#9DB9D9"
-            android:textSize="10sp"
-            android:textDirection="rtl"
-            android:gravity="right" />
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="right"
+                android:paddingStart="10dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:background="@drawable/widget_clock_chip">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ساعت محلی"
+                    android:textColor="#A9DDF5"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04"
+                    android:gravity="right" />
+
+                <TextClock
+                    android:id="@+id/widget_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format24Hour="HH:mm"
+                    android:format12Hour="hh:mm"
+                    android:textLocale="en-US"
+                    android:textColor="#FFFFFF"
+                    android:textSize="34sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-condensed"
+                    android:letterSpacing="0.035"
+                    android:includeFontPadding="false"
+                    android:gravity="right"
+                    android:contentDescription="ساعت و دقیقه" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="11dp"
+                android:layout_marginEnd="11dp"
+                android:background="#55B9DDF5" />
+
+            <TextView
+                android:id="@+id/widget_gregorian"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="۳ دسامبر ۲۰۲۶"
+                android:textColor="#B9D0E8"
+                android:textSize="10sp"
+                android:textDirection="rtl"
+                android:gravity="right" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>
