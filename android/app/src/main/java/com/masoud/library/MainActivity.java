@@ -1134,7 +1134,10 @@ public class MainActivity extends Activity {
             if (pendingCalendarNotificationEnable && granted) LibraryCalendarNotification.enable(MainActivity.this);
             pendingCalendarNotificationEnable = false;
             if (webView != null) webView.post(() -> webView.evaluateJavascript(
-                    "if(window.refreshCalendarNotificationToggle)window.refreshCalendarNotificationToggle();", null));
+                    "(function(){try{if(window.refreshCalendarNotificationToggle)window.refreshCalendarNotificationToggle();"
+                    + "var frame=document.getElementById('appFrame');"
+                    + "if(frame&&frame.contentWindow&&frame.contentWindow.refreshCalendarNotificationToggle)"
+                    + "frame.contentWindow.refreshCalendarNotificationToggle();}catch(e){}})();", null));
             return;
         }
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
