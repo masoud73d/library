@@ -50,6 +50,18 @@ li .dot{margin-top:6px}
 li small{color:var(--hol);font-weight:600}
 li i{font-style:normal;min-width:2.2em;color:var(--mu)}
 .note{color:var(--mu);font-size:.8rem}
+.notify-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ln);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 11%,var(--sf)),var(--sf));box-shadow:0 6px 20px rgba(20,35,58,.07)}
+.notify-icon{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pr) 16%,transparent);color:var(--pr);font-size:21px}
+.notify-copy{min-width:0;flex:1}.notify-copy strong{display:block;font-size:.94rem}
+.notify-copy small{display:block;color:var(--mu);font-size:.76rem;line-height:1.55}
+.notify-switch{position:relative;width:48px;height:28px;flex:none}
+.notify-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.notify-switch span{position:absolute;inset:0;border-radius:30px;background:var(--ln);transition:background .22s}
+.notify-switch span:before{content:"";position:absolute;width:22px;height:22px;top:3px;right:3px;border-radius:50%;background:white;box-shadow:0 1px 4px #0003;transition:transform .22s}
+.notify-switch input:checked+span{background:var(--pr)}
+.notify-switch input:checked+span:before{transform:translateX(-20px)}
+.notify-switch input:focus-visible+span{outline:2px solid var(--pr);outline-offset:3px}
+.notify-status{font-size:.74rem;color:var(--mu);margin:0 4px}
 @media(max-width:520px){.day{min-height:56px}.mi{font-size:.6rem}body{padding:8px}}
 body{padding:8px;font-size:14px;line-height:1.5}
 .app{gap:6px}
@@ -90,6 +102,14 @@ details[open]~.note{display:block}
 <button id="today" class="pri">امروز</button>
 </div>
 </header>
+<section class="notify-card" aria-label="نمایش تاریخ در نوار اعلان‌ها">
+ <div class="notify-icon" aria-hidden="true">▦</div>
+ <div class="notify-copy"><strong>تاریخ در نوار اعلان‌ها</strong><small>نمایش دائمی روز، ماه و سال شمسی در بالای گوشی</small></div>
+ <label class="notify-switch" aria-label="فعال‌سازی نمایش تاریخ در نوار اعلان‌ها">
+  <input id="notificationToggle" type="checkbox" role="switch"><span></span>
+ </label>
+</section>
+<p class="notify-status" id="notificationStatus" aria-live="polite">این گزینه فقط در نسخه اندروید کتابخانه فعال می‌شود.</p>
 <div class="chips" id="chips">
 <label><input type="checkbox" data-t="n" checked><span class="dot" style="background:var(--n)"></span>ملی و ایرانی</label>
 <label><input type="checkbox" data-t="r" checked><span class="dot" style="background:var(--r)"></span>مذهبی</label>
@@ -277,6 +297,23 @@ $('#ys').onchange=e=>{const v=+e.target.value;if(v>=1300&&v<=1500){vy=v;render()
 $('#off').onchange=e=>{off=+e.target.value;render()};
 $('#chips').addEventListener('change',e=>{if(e.target.dataset.t){flt[e.target.dataset.t]=e.target.checked?1:0;render()}});
 $('#g').onclick=e=>{const b=e.target.closest('.day[data-i]');if(b){sel=new Date(startOf(vy,vm).getTime()+b.dataset.i*864e5);render()}};
+function syncCalendarNotificationToggle(){
+ const toggle=$('#notificationToggle'),status=$('#notificationStatus');if(!toggle||!status)return;
+ if(!window.AndroidApp||typeof AndroidApp.isCalendarDateNotificationEnabled!=='function'){
+  toggle.disabled=true;status.textContent='نمایش اعلان تاریخ فقط در اپ اندروید کتابخانه در دسترس است.';return;
+ }
+ toggle.disabled=false;
+ try{toggle.checked=!!AndroidApp.isCalendarDateNotificationEnabled();status.textContent=toggle.checked?'تاریخ شمسی در نوار اعلان‌ها فعال است.':'نمایش تاریخ در نوار اعلان‌ها خاموش است.';}catch(e){toggle.disabled=true;status.textContent='امکان بررسی تنظیم اعلان وجود ندارد.';}
+}
+window.refreshCalendarNotificationToggle=syncCalendarNotificationToggle;
+$('#notificationToggle').addEventListener('change',function(){
+ const enabled=this.checked,status=$('#notificationStatus');
+ try{const applied=AndroidApp.setCalendarDateNotificationEnabled(enabled);
+  if(!applied&&enabled)status.textContent='اجازه نمایش اعلان را در پنجره اندروید تأیید کنید.';
+  else status.textContent=enabled?'تاریخ شمسی در نوار اعلان‌ها فعال شد.':'اعلان تاریخ خاموش شد.';
+ }catch(e){this.checked=!enabled;status.textContent='تغییر تنظیم اعلان انجام نشد.';}
+});
+syncCalendarNotificationToggle();
 render();
 </script>
 </body>

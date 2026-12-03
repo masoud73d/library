@@ -14,6 +14,7 @@ public class LibraryBootReceiver extends BroadcastReceiver {
                 || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             LibraryAlarmScheduler.restoreAll(context);
+            LibraryCalendarNotification.restore(context);
         }
     }
 }

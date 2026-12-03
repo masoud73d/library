@@ -62,6 +62,8 @@ public class MainActivity extends Activity {
     private PermissionRequest pendingCameraPermissionRequest;
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 1003;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1002;
+    private static final int CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE = 1005;
+    private boolean pendingCalendarNotificationEnable = false;
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
 
@@ -671,6 +673,32 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean isCalendarDateNotificationEnabled() {
+            if (!isTrustedLibraryPageLoaded()) return false;
+            return LibraryCalendarNotification.isEnabled(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public boolean setCalendarDateNotificationEnabled(boolean enabled) {
+            if (!isTrustedLibraryPageLoaded()) return false;
+            if (!enabled) {
+                pendingCalendarNotificationEnable = false;
+                LibraryCalendarNotification.disable(MainActivity.this);
+                return true;
+            }
+            if (Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                pendingCalendarNotificationEnable = true;
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE);
+                return false;
+            }
+            LibraryCalendarNotification.enable(MainActivity.this);
+            return true;
+        }
+
+        @JavascriptInterface
         public String getBackgroundCapabilities() {
             if (!isTrustedLibraryPageLoaded()) return "{}";
             try {
@@ -1063,6 +1091,15 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE) {
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            if (pendingCalendarNotificationEnable && granted) LibraryCalendarNotification.enable(MainActivity.this);
+            pendingCalendarNotificationEnable = false;
+            if (webView != null) webView.post(() -> webView.evaluateJavascript(
+                    "if(window.refreshCalendarNotificationToggle)window.refreshCalendarNotificationToggle();", null));
+            return;
+        }
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
             PermissionRequest cameraRequest = pendingCameraPermissionRequest;
             pendingCameraPermissionRequest = null;

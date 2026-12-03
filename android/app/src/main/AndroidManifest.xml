@@ -46,6 +46,11 @@
         </receiver>
 
         <receiver
+            android:name=".LibraryCalendarNotificationReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
             android:name=".LibraryCalendarWidgetProvider"
             android:label="تقویم کتابخانه"
             android:enabled="true"
