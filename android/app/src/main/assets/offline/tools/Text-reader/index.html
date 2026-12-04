@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1425">
 <title>انتخاب متن از روی عکس | OCR</title>
 <style>
 :root{
@@ -129,7 +130,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
   --glass-shadow:0 18px 48px rgba(0,0,0,.28);
 }
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+html{min-height:100%;background:#0b1425;scroll-behavior:smooth}
 body{
   min-height:100vh;margin:0;padding:0 0 max(28px,env(safe-area-inset-bottom));
   color:var(--text);font-family:Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
@@ -141,7 +142,7 @@ body{
   background-attachment:fixed;
 }
 header{
-  position:relative;margin:16px auto 18px;width:min(950px,calc(100% - 24px));
+  position:relative;margin:0 auto 18px;width:min(950px,calc(100% - 24px));
   padding:25px 18px 23px;text-align:center;overflow:hidden;
   border:1px solid rgba(195,216,255,.18);border-radius:28px;
   background:linear-gradient(135deg,rgba(57,88,143,.34),rgba(25,39,68,.55));
@@ -231,7 +232,7 @@ footer{padding:17px 12px;color:#8092af;text-align:center;font-size:11px}
   box-shadow:0 18px 45px #0007;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)
 }
 @media(max-width:500px){
-  header{margin-top:10px;padding:21px 14px;border-radius:23px}
+  header{margin-top:0;padding:21px 14px;border-radius:0 0 23px 23px}
   main{width:calc(100% - 18px)}
   .panel{padding:15px;border-radius:21px}
   .toolbar{gap:8px}
