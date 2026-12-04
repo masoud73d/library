@@ -242,6 +242,24 @@ footer{padding:17px 12px;color:#8092af;text-align:center;font-size:11px}
 
 
 /* [publish-apk] انتشار نسخه با قالب جدید؛ بدون تغییر در OCR یا منطق برنامه */
+
+/* Draggable page scrollbar */
+#pageScrollTrack{
+  position:fixed;z-index:20;top:10px;right:4px;bottom:10px;width:18px;
+  display:flex;justify-content:center;align-items:flex-start;
+  border-radius:99px;background:rgba(130,155,195,.10);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+#pageScrollThumb{
+  position:absolute;top:0;width:7px;min-height:36px;border-radius:99px;
+  background:linear-gradient(180deg,#c3d8ff,#8caeff 55%,#a99cff);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 0 12px rgba(145,178,255,.48);
+  cursor:grab;touch-action:none;
+}
+#pageScrollThumb:active{cursor:grabbing;width:9px}
+@media(prefers-reduced-motion:no-preference){#pageScrollThumb{transition:height .08s ease}}
+
 </style>
 </head>
 <body>
@@ -305,6 +323,7 @@ footer{padding:17px 12px;color:#8092af;text-align:center;font-size:11px}
   Developer: Masoud delavar<br>
   Email: masoud0098d@gmail.com
 </div>
+<div id="pageScrollTrack" aria-label="اسکرول صفحه" role="scrollbar" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pageScrollThumb"></div></div>
 
 <script>
 (() => {
@@ -714,6 +733,60 @@ footer{padding:17px 12px;color:#8092af;text-align:center;font-size:11px}
     const reason = event.reason;
     message("خطای موتور تشخیص متن: " + (reason && reason.message ? reason.message : String(reason)), "error");
   });
+
+  // Custom draggable scrollbar for the entire page (works with touch and mouse).
+  const scrollTrack = $("pageScrollTrack");
+  const scrollThumb = $("pageScrollThumb");
+  let scrollDragging = false;
+  let scrollGrabOffset = 0;
+
+  function updatePageScrollbar() {
+    const trackHeight = scrollTrack.clientHeight;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const thumbHeight = Math.min(trackHeight, Math.max(36,
+      trackHeight * window.innerHeight / Math.max(document.documentElement.scrollHeight, window.innerHeight)));
+    const travel = Math.max(0, trackHeight - thumbHeight);
+    const ratio = maxScroll ? window.scrollY / maxScroll : 0;
+    scrollThumb.style.height = thumbHeight + "px";
+    scrollThumb.style.transform = "translateY(" + (travel * ratio) + "px)";
+    scrollTrack.style.display = maxScroll > 2 ? "flex" : "none";
+    scrollTrack.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+  }
+
+  function scrollFromPointer(clientY, grabOffset) {
+    const rect = scrollTrack.getBoundingClientRect();
+    const trackHeight = rect.height;
+    const thumbHeight = scrollThumb.offsetHeight;
+    const travel = Math.max(1, trackHeight - thumbHeight);
+    const offset = Math.max(0, Math.min(travel, clientY - rect.top - grabOffset));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo(0, maxScroll * offset / travel);
+  }
+
+  scrollThumb.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    scrollDragging = true;
+    scrollGrabOffset = event.clientY - scrollThumb.getBoundingClientRect().top;
+    try { scrollThumb.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  scrollThumb.addEventListener("pointermove", event => {
+    if (scrollDragging) scrollFromPointer(event.clientY, scrollGrabOffset);
+  });
+  const stopPageScrollDrag = () => { scrollDragging = false; };
+  scrollThumb.addEventListener("pointerup", stopPageScrollDrag);
+  scrollThumb.addEventListener("pointercancel", stopPageScrollDrag);
+  scrollTrack.addEventListener("pointerdown", event => {
+    if (event.target === scrollThumb) return;
+    const thumbRect = scrollThumb.getBoundingClientRect();
+    scrollFromPointer(event.clientY, scrollThumb.offsetHeight / 2);
+  });
+  window.addEventListener("scroll", updatePageScrollbar, {passive:true});
+  window.addEventListener("resize", updatePageScrollbar);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updatePageScrollbar).observe(document.documentElement);
+  }
+  updatePageScrollbar();
+
   buttons();
 })();
 </script>
