@@ -202,6 +202,34 @@ jobs:
           curl -fLsS "$THREE_BASE/examples/jsm/utils/BufferGeometryUtils.js" -o "$ROOT/vendor/three/examples/jsm/utils/BufferGeometryUtils.js"
           curl -fLsS "$THREE_BASE/examples/jsm/controls/OrbitControls.js" -o "$ROOT/vendor/three/examples/jsm/controls/OrbitControls.js"
           curl -fLsS "$THREE_BASE/examples/jsm/libs/meshopt_decoder.module.js" -o "$ROOT/vendor/three/examples/jsm/libs/meshopt_decoder.module.js"
+          # Bundle the anatomy model and catalog locally: the 7.6 MB GLB must not depend on
+          # a device's access to a third-party CDN. Pin the upstream CC BY 4.0 source revision.
+          ANATOMY_SOURCE="https://raw.githubusercontent.com/MervinR07/open-anatomy-3d/c050aa7b1bc56ceed668199b01ea017341928d7b/packages/open-anatomy-3d"
+          mkdir -p "$ROOT/tools/human-anatomy/models"
+          curl -fLsS "$ANATOMY_SOURCE/catalog.json" -o "$ROOT/tools/human-anatomy/catalog.json"
+          curl -fLsS "$ANATOMY_SOURCE/models/anatomy-male.glb" -o "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
+          test "$(wc -c < "$ROOT/tools/human-anatomy/catalog.json")" -eq 23585
+          test "$(wc -c < "$ROOT/tools/human-anatomy/models/anatomy-male.glb")" -eq 7614076
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          catalog = Path("android/app/src/main/assets/offline/tools/human-anatomy/catalog.json")
+          model = Path("android/app/src/main/assets/offline/tools/human-anatomy/models/anatomy-male.glb")
+          json.loads(catalog.read_text(encoding="utf-8"))
+          data = model.read_bytes()
+          if len(data) < 20 or data[:4] != b"glTF":
+              raise SystemExit("Anatomy model is not a valid GLB file")
+          version, total_length = struct.unpack_from("<II", data, 4)
+          if version != 2 or total_length != len(data):
+              raise SystemExit(f"Invalid GLB header: version={version}, declared={total_length}, actual={len(data)}")
+          json_length, json_type = struct.unpack_from("<II", data, 12)
+          if json_type != 0x4E4F534A or 20 + json_length > len(data):
+              raise SystemExit("GLB JSON chunk is missing or malformed")
+          gltf = json.loads(data[20:20 + json_length].decode("utf-8").rstrip(" \\0"))
+          if "EXT_meshopt_compression" not in gltf.get("extensionsUsed", []):
+              raise SystemExit("Expected Meshopt-compressed anatomy model; decoder must be bundled")
+          print(f"Verified anatomy catalog and GLB v{version}: {len(data):,} bytes")
+          PY
           mkdir -p "$ROOT/tools/cosmos/textures"
           for texture in sun mercury venus_atmosphere earth_daymap moon mars jupiter saturn uranus neptune; do
             curl -fLsS "https://cdn.solarsystemscope.com/textures/download/2k_${texture}.jpg" -o "$ROOT/tools/cosmos/textures/2k_${texture}.jpg"
@@ -213,6 +241,8 @@ jobs:
           s = anatomy.read_text(encoding="utf-8")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/")
+          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json")
+          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb")
           anatomy.write_text(s, encoding="utf-8")
           cosmos = Path("android/app/src/main/assets/offline/tools/cosmos/index.html")
           s = cosmos.read_text(encoding="utf-8")
@@ -347,8 +377,10 @@ jobs:
           test -s "$ROOT/tools/cosmos/textures/2k_neptune.jpg"
           grep -Fq '"three": "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js"' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"three/addons/": "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
+          test -s "$ROOT/tools/human-anatomy/catalog.json"
+          test -s "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
+          grep -Fq 'https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"./textures/2k_earth_daymap.jpg"' "$ROOT/tools/cosmos/index.html"
           test -s "$ROOT/vendor/tailwind.js"
           test -s "$ROOT/vendor/three.min.js"
