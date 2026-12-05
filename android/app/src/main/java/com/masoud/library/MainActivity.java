@@ -1223,6 +1223,13 @@ public class MainActivity extends Activity {
         public void cancelUpdateDownload() {
             if (!isTrustedLibraryPageLoaded()) return;
             updateDownloadCancelled = true;
+            if ("ready".equals(updateDownloadStatus) && downloadedUpdateFile != null) {
+                try { downloadedUpdateFile.delete(); } catch (Exception ignored) { }
+                downloadedUpdateFile = null;
+                updateDownloadStatus = "cancelled";
+                updateDownloadProgress = 0;
+                updateDownloadMessage = "فرایند به‌روزرسانی لغو شد.";
+            }
         }
 
         @JavascriptInterface
