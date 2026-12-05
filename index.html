@@ -1492,7 +1492,7 @@ function openBook(index) {
   const book = books[index];
   if (!book) return;
   activeUrl = book.url;
-  // کتاب‌های آفلاین صفحه دوم در APK از بسته داخلی assets/offline بارگذاری می‌شوند. [publish-apk]
+  // کتاب‌های آفلاین صفحه دوم در APK از بسته داخلی assets/offline بارگذاری می‌شوند. [publish-apk] مسیر محلی برای هشت کتاب صفحه دوم فعال است.
   // آشپزی در وب و اندروید دقیقاً از یک منبع رسمی در GitHub Pages باز می‌شود.
   // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
