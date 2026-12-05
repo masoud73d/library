@@ -305,6 +305,27 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   margin:0;font-size:10px;line-height:1.05;max-height:2.1em;
   transform:none;overflow-wrap:normal;word-break:keep-all;
 }
+/* اطلس جامع کیهان: نماد شیشه‌ای سه‌بعدی بالای عنوان، کاملاً در محدوده جلد */
+.second-library-book.cosmos-book{left:27.1%;top:29.2%;width:13.2%;height:8.7%;gap:0;padding:0;justify-content:flex-start}
+.second-library-book.cosmos-book .book-emblem{
+  position:absolute;top:2px;left:50%;transform:translateX(-50%);
+  width:32px;height:32px;flex:0 0 32px;margin:0;
+  display:grid;place-items:center;border:1px solid rgba(186,230,253,.86);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(186,230,253,.42),rgba(14,165,233,.22) 48%,rgba(91,70,210,.34));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.62),inset 0 -5px 12px rgba(56,189,248,.2),0 4px 12px rgba(2,6,23,.32);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);filter:none;
+}
+.second-library-book.cosmos-book .cosmos-icon{display:block;width:82%;height:82%;filter:drop-shadow(0 1px 2px rgba(2,6,23,.25))}
+.second-library-book.cosmos-book .book-title{
+  position:absolute;top:42px;left:1px;width:calc(100% - 2px);max-width:100%;
+  margin:0;font-size:9.5px;line-height:1.08;max-height:2.16em;
+  transform:none;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+  .second-library-book.cosmos-book .book-emblem{top:2px;width:28px;height:28px;border-radius:9px}
+  .second-library-book.cosmos-book .book-title{top:38px;font-size:8.8px}
+}
 @media(max-width:380px){
   .second-library-book.anatomy .book-emblem{top:2px;width:28px;height:28px;border-radius:9px}
   .second-library-book.anatomy .book-title{top:38px;font-size:9.5px}
@@ -935,6 +956,18 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
         </svg>
       </span>
       <span class="book-title">اطلس آناتومی</span></button>
+    <button class="second-library-book cosmos-book" type="button" aria-label="اطلس جامع کیهان" onclick="openBook(25)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="cosmos-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="cosmosGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f7ff" stop-opacity=".95"/><stop offset=".48" stop-color="#65c8ff" stop-opacity=".62"/><stop offset="1" stop-color="#8b75ff" stop-opacity=".78"/></linearGradient><radialGradient id="cosmosPlanet" cx="30%" cy="25%"><stop offset="0" stop-color="#fff5c2"/><stop offset=".42" stop-color="#58c9ef"/><stop offset="1" stop-color="#3731a5"/></radialGradient></defs>
+          <circle cx="32" cy="32" r="13.5" fill="url(#cosmosPlanet)" stroke="#e0f7ff" stroke-width="1.5"/>
+          <path d="M7 33C15 14 48 10 57 29c-8 19-40 25-50 4Z" fill="none" stroke="url(#cosmosGlass)" stroke-width="3.8"/>
+          <path d="M11 24c12-12 33-14 43-3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="17" cy="21" r="2.2" fill="#fff3b0"/><circle cx="49" cy="43" r="1.8" fill="#c7f5ff"/>
+          <path d="M26 21c3-3 8-3 11 0" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="book-title">اطلس جامع کیهان</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1086,7 +1119,8 @@ const books = [
   { name: "ایران‌شناسی", url: "https://masoud73d.github.io/iran-shenasi/" },
   { name: "آشپزی ایرانی", url: "https://masoud73d.github.io/library/ashpazi/index.html" },
   { name: "دانشنامه جانوران", url: "https://masoud73d.github.io/janevar-shenasi/" },
-  { name: "اطلس آناتومی", url: "https://masoud73d.github.io/human-anatomy/" }
+  { name: "اطلس آناتومی", url: "https://masoud73d.github.io/human-anatomy/" },
+  { name: "اطلس جامع کیهان", url: "https://masoud73d.github.io/cosmos/" }
 ];
 
 let activeUrl = "";
