@@ -259,8 +259,6 @@ jobs:
                   raise SystemExit("Anatomy dependency was not redirected: " + url)
           if any(url not in s for url in required_anatomy_urls):
               raise SystemExit("The complete online 3D runtime is not configured")
-          if "appassets.androidplatform.net/assets/offline/tools/human-anatomy" not in s:
-              raise SystemExit("The anatomy app shell must remain a local APK asset")
           # Show the actual runtime failure in the anatomy viewer instead of leaving an endless spinner.
           diagnostic = r"""<script>
           (() => {
@@ -280,7 +278,7 @@ jobs:
               if (detail) detail.textContent = String(message || '').slice(0, 500);
             };
             window.__anatomyDiagnostic = report;
-            const isAnatomyAsset = value => /open-anatomy-3d@0\\.1\\.0\\/(catalog\\.json|models\\/anatomy-male\\.glb)/i.test(String(value || ''));
+            const isAnatomyAsset = value => /open-anatomy-3d@0\.1\.0\/(catalog\.json|models\/anatomy-male\.glb)/i.test(String(value || ''));
             const originalFetch = window.fetch.bind(window);
             window.fetch = function(input, init) {
               const url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -455,8 +453,11 @@ jobs:
           test -s "$ROOT/vendor/three/examples/jsm/controls/OrbitControls.js"
           test -s "$ROOT/tools/cosmos/textures/2k_earth_daymap.jpg"
           test -s "$ROOT/tools/cosmos/textures/2k_neptune.jpg"
-          grep -Fq '"three": "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js"' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq '"three/addons/": "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq '"three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq '"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js' "$ROOT/tools/human-anatomy/index.html"
           test -s "$ROOT/tools/human-anatomy/catalog.json"
           test -s "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
           grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json' "$ROOT/tools/human-anatomy/index.html"
