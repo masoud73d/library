@@ -140,6 +140,10 @@ jobs:
             [attari]=35fc26cd68709e9a5906618d537d6e06b278a072
             [daneshnameye-moein]=86f5ae7d0f3217295d92afe6b7ed5996146c62a5
             [iran-shenasi]=fb914901e7b332c5b23e2c8374b188322a3e87b5
+            [janevar-shenasi]=b8d1526be6b493c893f4fbad7d1e675fc0d1227c
+            [human-anatomy]=71d228b4bc7db4128e6fc3080197ac6a050f316b
+            [cosmos]=d83e267688595b2e5e347571a38f00f8ee5d8640
+            [tarikh]=4c5d44ef6ba0087b5a85b62ae7ff887f342d1a02
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -164,6 +168,10 @@ jobs:
             [attari]=attari
             [daneshnameye-moein]=daneshnameye-moein
             [iran-shenasi]=iran-shenasi
+            [janevar-shenasi]=janevar-shenasi
+            [human-anatomy]=human-anatomy
+            [cosmos]=cosmos
+            [tarikh]=tarikh
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -182,6 +190,40 @@ jobs:
               test -s "$ROOT/tools/$slug/LICENSE-MOEIN-DATA.txt"
             fi
           done
+          # Bundle page-two books and their runtime assets for fully local Android loading.
+          mkdir -p "$ROOT/vendor/three/build" "$ROOT/vendor/three/examples/jsm/loaders" "$ROOT/vendor/three/examples/jsm/controls" "$ROOT/vendor/three/examples/jsm/libs"
+          THREE_BASE="https://cdn.jsdelivr.net/npm/three@0.180.0"
+          curl -fLsS "$THREE_BASE/build/three.module.js" -o "$ROOT/vendor/three/build/three.module.js"
+          curl -fLsS "$THREE_BASE/examples/jsm/loaders/GLTFLoader.js" -o "$ROOT/vendor/three/examples/jsm/loaders/GLTFLoader.js"
+          curl -fLsS "$THREE_BASE/examples/jsm/controls/OrbitControls.js" -o "$ROOT/vendor/three/examples/jsm/controls/OrbitControls.js"
+          curl -fLsS "$THREE_BASE/examples/jsm/libs/meshopt_decoder.module.js" -o "$ROOT/vendor/three/examples/jsm/libs/meshopt_decoder.module.js"
+          mkdir -p "$ROOT/tools/human-anatomy/models" "$ROOT/tools/cosmos/textures"
+          curl -fLsS "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json" -o "$ROOT/tools/human-anatomy/catalog.json"
+          curl -fLsS "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb" -o "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
+          for texture in sun mercury venus_atmosphere earth_daymap moon mars jupiter saturn uranus neptune; do
+            curl -fLsS "https://cdn.solarsystemscope.com/textures/download/2k_${texture}.jpg" -o "$ROOT/tools/cosmos/textures/2k_${texture}.jpg"
+            test -s "$ROOT/tools/cosmos/textures/2k_${texture}.jpg"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          anatomy = Path("android/app/src/main/assets/offline/tools/human-anatomy/index.html")
+          s = anatomy.read_text(encoding="utf-8")
+          s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "../../vendor/three/build/three.module.js")
+          s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "../../vendor/three/examples/jsm/")
+          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json", "./catalog.json")
+          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb", "./models/anatomy-male.glb")
+          anatomy.write_text(s, encoding="utf-8")
+          cosmos = Path("android/app/src/main/assets/offline/tools/cosmos/index.html")
+          s = cosmos.read_text(encoding="utf-8")
+          for texture in ("sun","mercury","venus_atmosphere","earth_daymap","moon","mars","jupiter","saturn","uranus","neptune"):
+              s = s.replace("https://cdn.solarsystemscope.com/textures/download/2k_" + texture + ".jpg", "./textures/2k_" + texture + ".jpg")
+          s = s.replace("https://cdn.tailwindcss.com", "../../vendor/tailwind.js")
+          cosmos.write_text(s, encoding="utf-8")
+          PY
+          # Iran studies and herbal atlas use locally bundled Tailwind/Font Awesome; remote photos in herbal entries remain optional.
+          sed -i 's#https://cdn.tailwindcss.com#../../vendor/tailwind.js#g' "$ROOT/tools/iran-shenasi/index.html"
+          echo "Second-page offline assets staged."
+
           # Ensure the packaged Moein dictionary is the corrected standalone offline dataset.
           grep -Fq 'فهرست فعلی فقط از مدخل‌های موجود ساخته می‌شود' "$ROOT/tools/daneshnameye-moein/index.html" || {
             echo "::error::The packaged Moein dictionary is not the verified standalone dataset."
