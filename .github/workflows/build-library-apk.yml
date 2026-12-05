@@ -258,7 +258,7 @@ jobs:
           if "cdn.jsdelivr.net/npm/open-anatomy-3d" in s or "cdn.jsdelivr.net/npm/three@" in s:
               raise SystemExit("Unbundled anatomy CDN URL remains in packaged HTML")
           # Show the actual runtime failure in the anatomy viewer instead of leaving an endless spinner.
-          diagnostic = r\'''<script>
+          diagnostic = r"""<script>
           (() => {
             const host = document.getElementById('anatomy-three-canvas');
             const note = host && host.querySelector('.model-loading-note');
@@ -303,7 +303,7 @@ jobs:
             if (!gl) report('WebGL در این محیط فعال نیست', 'مرورگر داخلی نتوانست WebGL را ایجاد کند.');
             else report('محیط سه‌بعدی آماده است', 'WebGL فعال است؛ در انتظار بارگذاری مدل.');
           })();
-          </script>\'''
+          </script>"""
           marker = '<script type="module">'
           if marker not in s:
               raise SystemExit("Anatomy module script marker not found")
