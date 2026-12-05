@@ -202,9 +202,7 @@ jobs:
           curl -fLsS "$THREE_BASE/examples/jsm/utils/BufferGeometryUtils.js" -o "$ROOT/vendor/three/examples/jsm/utils/BufferGeometryUtils.js"
           curl -fLsS "$THREE_BASE/examples/jsm/controls/OrbitControls.js" -o "$ROOT/vendor/three/examples/jsm/controls/OrbitControls.js"
           curl -fLsS "$THREE_BASE/examples/jsm/libs/meshopt_decoder.module.js" -o "$ROOT/vendor/three/examples/jsm/libs/meshopt_decoder.module.js"
-          mkdir -p "$ROOT/tools/human-anatomy/models" "$ROOT/tools/cosmos/textures"
-          curl -fLsS "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json" -o "$ROOT/tools/human-anatomy/catalog.json"
-          curl -fLsS "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb" -o "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
+          mkdir -p "$ROOT/tools/cosmos/textures"
           for texture in sun mercury venus_atmosphere earth_daymap moon mars jupiter saturn uranus neptune; do
             curl -fLsS "https://cdn.solarsystemscope.com/textures/download/2k_${texture}.jpg" -o "$ROOT/tools/cosmos/textures/2k_${texture}.jpg"
             test -s "$ROOT/tools/cosmos/textures/2k_${texture}.jpg"
@@ -215,8 +213,6 @@ jobs:
           s = anatomy.read_text(encoding="utf-8")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/")
-          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json")
-          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb")
           anatomy.write_text(s, encoding="utf-8")
           cosmos = Path("android/app/src/main/assets/offline/tools/cosmos/index.html")
           s = cosmos.read_text(encoding="utf-8")
@@ -347,13 +343,12 @@ jobs:
           test -s "$ROOT/vendor/three/examples/jsm/utils/BufferGeometryUtils.js"
           grep -Fq "from '../utils/BufferGeometryUtils.js'" "$ROOT/vendor/three/examples/jsm/loaders/GLTFLoader.js"
           test -s "$ROOT/vendor/three/examples/jsm/controls/OrbitControls.js"
-          test -s "$ROOT/tools/human-anatomy/catalog.json"
-          test -s "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
           test -s "$ROOT/tools/cosmos/textures/2k_earth_daymap.jpg"
           test -s "$ROOT/tools/cosmos/textures/2k_neptune.jpg"
           grep -Fq '"three": "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js"' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"three/addons/": "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq 'https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"./textures/2k_earth_daymap.jpg"' "$ROOT/tools/cosmos/index.html"
           test -s "$ROOT/vendor/tailwind.js"
           test -s "$ROOT/vendor/three.min.js"
