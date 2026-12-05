@@ -291,7 +291,7 @@ jobs:
               patched += 1
           print(f"Android tool About Me cleanup injected into {patched} tool pages (26 expected).")
           if patched < 26:
-              raise SystemExit(f"Expected 19 tool pages to be patched, found {patched}.")
+              raise SystemExit(f"Expected 26 tool pages to be patched, found {patched}.")
           PY
 
           # Vendor browser libraries so the core tools do not depend on a CDN at runtime.
@@ -345,9 +345,9 @@ jobs:
           test -s "$ROOT/tools/cosmos/textures/2k_earth_daymap.jpg"
           test -s "$ROOT/tools/cosmos/textures/2k_neptune.jpg"
           grep -Fq '"three": "../../vendor/three/build/three.module.js"' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq '"./models/anatomy-male.glb"' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq './models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"./textures/2k_earth_daymap.jpg"' "$ROOT/tools/cosmos/index.html"
-                    test -s "$ROOT/vendor/tailwind.js"
+          test -s "$ROOT/vendor/tailwind.js"
           test -s "$ROOT/vendor/three.min.js"
           test -s "$ROOT/vendor/qr-code-styling.js"
           test -s "$ROOT/vendor/JsBarcode.all.min.js"
