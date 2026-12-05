@@ -241,22 +241,24 @@ jobs:
           s = anatomy.read_text(encoding="utf-8")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js")
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/")
-          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json")
-          s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb")
+          # Keep anatomy catalog online; Three.js remains bundled locally.
+          # Keep anatomy GLB online; Three.js remains bundled locally.
           # Fail the build if any anatomy dependency was not redirected into the APK.
           required_anatomy_urls = (
               "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js",
               "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/loaders/GLTFLoader.js",
               "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/controls/OrbitControls.js",
               "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
-              "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json",
-              "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb",
+              "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json",
+              "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb",
           )
           for url in required_anatomy_urls:
               if url not in s:
                   raise SystemExit("Anatomy dependency was not redirected: " + url)
-          if "cdn.jsdelivr.net/npm/open-anatomy-3d" in s or "cdn.jsdelivr.net/npm/three@" in s:
-              raise SystemExit("Unbundled anatomy CDN URL remains in packaged HTML")
+          if "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json" not in s or "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb" not in s:
+              raise SystemExit("Online anatomy catalog/model URLs are missing")
+          if "cdn.jsdelivr.net/npm/three@" in s:
+              raise SystemExit("Three.js must remain bundled locally")
           # Show the actual runtime failure in the anatomy viewer instead of leaving an endless spinner.
           diagnostic = r"""<script>
           (() => {
@@ -455,8 +457,8 @@ jobs:
           grep -Fq '"three/addons/": "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/' "$ROOT/tools/human-anatomy/index.html"
           test -s "$ROOT/tools/human-anatomy/catalog.json"
           test -s "$ROOT/tools/human-anatomy/models/anatomy-male.glb"
-          grep -Fq 'https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json' "$ROOT/tools/human-anatomy/index.html"
-          grep -Fq 'https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json' "$ROOT/tools/human-anatomy/index.html"
+          grep -Fq 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb' "$ROOT/tools/human-anatomy/index.html"
           grep -Fq '"./textures/2k_earth_daymap.jpg"' "$ROOT/tools/cosmos/index.html"
           test -s "$ROOT/vendor/tailwind.js"
           test -s "$ROOT/vendor/three.min.js"
