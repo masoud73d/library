@@ -481,10 +481,7 @@ public class MainActivity extends Activity {
             String path = uri.getPath();
             return "https".equalsIgnoreCase(uri.getScheme())
                     && "masoud73d.github.io".equalsIgnoreCase(uri.getHost())
-                    && path != null && (
-                            path.equals("/library") || path.startsWith("/library/")
-                            || path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")
-                    );
+                    && path != null && (path.equals("/library") || path.startsWith("/library/"));
         } catch (Exception ignored) { return false; }
     }
 
