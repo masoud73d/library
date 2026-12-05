@@ -364,7 +364,6 @@ jobs:
               re.compile(r"https?://cdnjs\.cloudflare\.com/ajax/libs/three\.js/r128/three\.min\.js"),
               re.compile(r"https?://cdn\.tailwindcss\.com"),
               re.compile(r"https?://cdn\.jsdelivr\.net/npm/three@0\.180\.0"),
-              re.compile(r"https?://cdn\.jsdelivr\.net/npm/open-anatomy-3d"),
               re.compile(r"https?://cdn\.solarsystemscope\.com/textures/"),
               re.compile(r"https?://cdn\.jsdelivr\.net/npm/(?:qr-code-styling|jsbarcode)"),
               re.compile(r"https?://unpkg\.com/@zxing"),
