@@ -306,26 +306,28 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   transform:none;overflow-wrap:normal;word-break:keep-all;
 }
 /* اطلس جامع کیهان: نماد شیشه‌ای سه‌بعدی بالای عنوان، کاملاً در محدوده جلد */
-.second-library-book.cosmos-book{left:27.1%;top:26.4%;width:13.2%;height:11.5%;gap:0;padding:0;justify-content:flex-start}
+/* اطلس جامع کیهان: هم‌سبک جلدهای مصور کتابخانه، نماد خوانا و عنوان دوخطی */
+.second-library-book.cosmos-book{left:27.1%;top:29.2%;width:13.2%;height:8.7%;gap:0;padding:0;justify-content:flex-start}
 .second-library-book.cosmos-book .book-emblem{
-  position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:28px;height:28px;flex:0 0 28px;margin:0;
-  display:grid;place-items:center;border:1px solid rgba(186,230,253,.9);
-  border-radius:10px;
-  background:linear-gradient(145deg,rgba(205,245,255,.5),rgba(14,165,233,.25) 48%,rgba(91,70,210,.38));
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.68),inset 0 -5px 12px rgba(56,189,248,.22),0 3px 9px rgba(2,6,23,.3);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);filter:none;
+  position:absolute;top:2px;left:50%;transform:translateX(-50%);
+  width:31px;height:31px;flex:0 0 31px;margin:0;
+  display:grid;place-items:center;border:0;border-radius:0;background:transparent;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none;
 }
-.second-library-book.cosmos-book .cosmos-icon{display:block;width:86%;height:86%;filter:drop-shadow(0 1px 2px rgba(2,6,23,.25))}
+.second-library-book.cosmos-book .cosmos-icon{
+  display:block;width:100%;height:100%;
+  filter:drop-shadow(0 1px 1px rgba(20,8,2,.75));
+}
 .second-library-book.cosmos-book .book-title{
-  position:absolute;top:31px;left:1px;width:calc(100% - 2px);max-width:100%;
-  margin:0;font-size:10px;font-weight:900;line-height:1.12;max-height:3.36em;
+  position:absolute;top:39px;left:1px;width:calc(100% - 2px);max-width:100%;
+  margin:0;padding:0;font-size:10.5px;font-weight:800;line-height:1.12;max-height:2.24em;
   text-align:center;letter-spacing:0;white-space:normal;
-  transform:none;overflow-wrap:normal;word-break:keep-all;
+  transform:none;overflow:hidden;text-overflow:clip;overflow-wrap:normal;word-break:keep-all;
+  color:#fff8df;text-shadow:0 1px 2px #160a06,0 0 4px #160a06!important;
 }
 @media(max-width:380px){
-  .second-library-book.cosmos-book .book-emblem{top:0;width:26px;height:26px;border-radius:9px}
-  .second-library-book.cosmos-book .book-title{top:29px;font-size:9.2px;line-height:1.1;max-height:3.3em}
+  .second-library-book.cosmos-book .book-emblem{top:2px;width:28px;height:28px}
+  .second-library-book.cosmos-book .book-title{top:36px;font-size:9.6px;line-height:1.1;max-height:2.2em}
 }
 @media(max-width:380px){
   .second-library-book.anatomy .book-emblem{top:2px;width:28px;height:28px;border-radius:9px}
@@ -960,15 +962,16 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
     <button class="second-library-book cosmos-book" type="button" aria-label="اطلس جامع کیهان" onclick="openBook(25)">
       <span class="book-emblem" aria-hidden="true">
         <svg class="cosmos-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="cosmosGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f7ff" stop-opacity=".95"/><stop offset=".48" stop-color="#65c8ff" stop-opacity=".62"/><stop offset="1" stop-color="#8b75ff" stop-opacity=".78"/></linearGradient><radialGradient id="cosmosPlanet" cx="30%" cy="25%"><stop offset="0" stop-color="#fff5c2"/><stop offset=".42" stop-color="#58c9ef"/><stop offset="1" stop-color="#3731a5"/></radialGradient></defs>
-          <circle cx="32" cy="32" r="13.5" fill="url(#cosmosPlanet)" stroke="#e0f7ff" stroke-width="1.5"/>
-          <path d="M7 33C15 14 48 10 57 29c-8 19-40 25-50 4Z" fill="none" stroke="url(#cosmosGlass)" stroke-width="3.8"/>
-          <path d="M11 24c12-12 33-14 43-3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="17" cy="21" r="2.2" fill="#fff3b0"/><circle cx="49" cy="43" r="1.8" fill="#c7f5ff"/>
-          <path d="M26 21c3-3 8-3 11 0" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="25" fill="#162b67" stroke="#f5d477" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="17" fill="#246fc0" stroke="#bceeff" stroke-width="1.8"/>
+          <path d="M18 27q7-8 13-2l-3 7-8 2-4-3zm16 8 8-5 5 4-4 8-8 2-4-5z" fill="#59bd83" stroke="#b5f0c7" stroke-width="1"/>
+          <path d="M5 34C15 13 48 9 59 29c-9 22-41 27-54 5Z" fill="none" stroke="#f2d27b" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M10 28C22 13 43 12 54 24" fill="none" stroke="#fff3c2" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="12" cy="13" r="3" fill="#ffdb72" stroke="#fff4c4" stroke-width="1"/>
+          <path d="M48 9l2.2 4.2 4.6.7-3.3 3.2.8 4.6-4.3-2.2-4.1 2.2.8-4.6-3.4-3.2 4.6-.7z" fill="#f8e08a"/>
         </svg>
       </span>
-      <span class="book-title">اطلس<br>جامع<br>کیهان</span></button>
+      <span class="book-title">اطلس جامع<br>کیهان</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
