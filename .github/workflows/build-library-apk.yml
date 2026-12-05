@@ -243,6 +243,82 @@ jobs:
           s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/")
           s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json")
           s = s.replace("https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb", "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb")
+          # Fail the build if any anatomy dependency was not redirected into the APK.
+          required_anatomy_urls = (
+              "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js",
+              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/controls/OrbitControls.js",
+              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
+              "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/catalog.json",
+              "https://appassets.androidplatform.net/assets/offline/tools/human-anatomy/models/anatomy-male.glb",
+          )
+          for url in required_anatomy_urls:
+              if url not in s:
+                  raise SystemExit("Anatomy dependency was not redirected: " + url)
+          if "cdn.jsdelivr.net/npm/open-anatomy-3d" in s or "cdn.jsdelivr.net/npm/three@" in s:
+              raise SystemExit("Unbundled anatomy CDN URL remains in packaged HTML")
+          # Show the actual runtime failure in the anatomy viewer instead of leaving an endless spinner.
+          diagnostic = r\'''<script>
+          (() => {
+            const host = document.getElementById('anatomy-three-canvas');
+            const note = host && host.querySelector('.model-loading-note');
+            if (!host || !note) return;
+            note.style.zIndex = '8';
+            note.style.padding = '18px';
+            note.style.textAlign = 'center';
+            note.style.background = 'rgba(255,255,255,.92)';
+            note.style.lineHeight = '1.8';
+            note.innerHTML = '<div><strong id="anatomy-diag-title">در حال آماده‌سازی مدل سه‌بعدی…</strong><div id="anatomy-diag-detail" style="font-size:11px;font-weight:500;direction:ltr;overflow-wrap:anywhere;margin-top:8px"></div></div>';
+            const title = document.getElementById('anatomy-diag-title');
+            const detail = document.getElementById('anatomy-diag-detail');
+            const report = (label, message) => {
+              if (title) title.textContent = label;
+              if (detail) detail.textContent = String(message || '').slice(0, 500);
+            };
+            window.__anatomyDiagnostic = report;
+            const isAnatomyAsset = value => /human-anatomy\/(catalog\.json|models\/anatomy-male\.glb)/i.test(String(value || ''));
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function(input, init) {
+              const url = typeof input === 'string' ? input : (input && input.url) || '';
+              const tracked = isAnatomyAsset(url);
+              if (tracked) report('درخواست فایل آناتومی', url);
+              return originalFetch(input, init).then(response => {
+                if (tracked) report(response.ok ? 'پاسخ فایل دریافت شد' : 'خطای دریافت فایل', response.status + ' ' + response.statusText + ' — ' + url);
+                return response;
+              }).catch(error => {
+                if (tracked) report('خطای شبکه در دریافت فایل', error && error.message ? error.message : error);
+                throw error;
+              });
+            };
+            window.addEventListener('error', event => {
+              const message = [event.message || 'خطای بارگذاری منبع', event.filename || '', event.lineno ? ':' + event.lineno : ''].join(' ');
+              report('خطای اجرای آناتومی', message);
+            }, true);
+            window.addEventListener('unhandledrejection', event => {
+              const reason = event.reason && (event.reason.stack || event.reason.message) || event.reason || 'Promise rejected';
+              report('خطای داخلی آناتومی', reason);
+            });
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+            if (!gl) report('WebGL در این محیط فعال نیست', 'مرورگر داخلی نتوانست WebGL را ایجاد کند.');
+            else report('محیط سه‌بعدی آماده است', 'WebGL فعال است؛ در انتظار بارگذاری مدل.');
+          })();
+          </script>\'''
+          marker = '<script type="module">'
+          if marker not in s:
+              raise SystemExit("Anatomy module script marker not found")
+          if 'window.__anatomyDiagnostic' not in s:
+              s = s.replace(marker, diagnostic + "\\n    " + marker, 1)
+          s = s.replace(
+              "if (note && progress.total) note.textContent = 'در حال بارگذاری مدل سه‌بعدی… ' + Math.round(progress.loaded / progress.total * 100) + '٪';",
+              "if (note && progress.total) { const message = Math.round(progress.loaded / progress.total * 100) + '٪'; if (window.__anatomyDiagnostic) window.__anatomyDiagnostic('در حال دریافت مدل سه‌بعدی', message); else note.textContent = 'در حال بارگذاری مدل سه‌بعدی… ' + message; }"
+          )
+          s = s.replace(
+              "if (note) note.textContent = 'بارگذاری مدل انجام نشد؛ اتصال اینترنت را بررسی کنید.';\\n                    console.error('Anatomy model load failed', error);",
+              "if (note) note.textContent = 'بارگذاری مدل انجام نشد؛ خطا: ' + (error && error.message ? error.message : String(error));\\n                    if (window.__anatomyDiagnostic) window.__anatomyDiagnostic('بارگذاری مدل ناموفق بود', error && error.message ? error.message : String(error));\\n                    console.error('Anatomy model load failed', error);"
+          )
+          if 'window.__anatomyDiagnostic' not in s:
+              raise SystemExit("Anatomy runtime diagnostic injection failed")
           anatomy.write_text(s, encoding="utf-8")
           cosmos = Path("android/app/src/main/assets/offline/tools/cosmos/index.html")
           s = cosmos.read_text(encoding="utf-8")
