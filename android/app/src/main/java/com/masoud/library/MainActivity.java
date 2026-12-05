@@ -14,6 +14,12 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.InputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import androidx.core.content.FileProvider;
 import android.os.Bundle;
 import android.os.Build;
 import android.os.Message;
@@ -65,6 +71,12 @@ public class MainActivity extends Activity {
     private static final int CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE = 1005;
     private boolean pendingCalendarNotificationEnable = false;
     private boolean pendingOpenWeatherFromWidget = false;
+    private final ExecutorService updateDownloadExecutor = Executors.newSingleThreadExecutor();
+    private volatile boolean updateDownloadCancelled = false;
+    private volatile String updateDownloadStatus = "idle";
+    private volatile String updateDownloadMessage = "";
+    private volatile int updateDownloadProgress = 0;
+    private volatile File downloadedUpdateFile = null;
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
 
@@ -1107,6 +1119,137 @@ public class MainActivity extends Activity {
                 }
             }
             return best == null ? "" : best.toString();
+        }
+
+        @JavascriptInterface
+        public boolean startUpdateDownload(String downloadUrl, String version) {
+            if (!isTrustedLibraryPageLoaded()) return false;
+            if (downloadUrl == null || !downloadUrl.startsWith(
+                    "https://github.com/masoud73d/library/releases/download/")
+                    || version == null || !version.matches("[0-9]+(\\.[0-9]+)*")) return false;
+            synchronized (MainActivity.this) {
+                if ("downloading".equals(updateDownloadStatus)) return true;
+                updateDownloadCancelled = false;
+                updateDownloadProgress = 0;
+                updateDownloadStatus = "downloading";
+                updateDownloadMessage = "در حال اتصال به سرور دانلود…";
+                downloadedUpdateFile = null;
+            }
+            updateDownloadExecutor.execute(() -> {
+                HttpURLConnection connection = null;
+                File outputFile = null;
+                try {
+                    File directory = new File(getFilesDir(), "updates");
+                    if (!directory.exists() && !directory.mkdirs()) {
+                        throw new java.io.IOException("Cannot create update directory");
+                    }
+                    outputFile = new File(directory, "library-" + version + ".apk.part");
+                    connection = (HttpURLConnection) new URL(downloadUrl).openConnection();
+                    connection.setInstanceFollowRedirects(true);
+                    connection.setConnectTimeout(15000);
+                    connection.setReadTimeout(30000);
+                    connection.setUseCaches(false);
+                    connection.setRequestProperty("User-Agent", "Library-Android-Updater");
+                    connection.setRequestProperty("Accept", "application/vnd.android.package-archive");
+                    int response = connection.getResponseCode();
+                    if (response != HttpURLConnection.HTTP_OK) {
+                        throw new java.io.IOException("Download HTTP " + response);
+                    }
+                    long total = connection.getContentLengthLong();
+                    long received = 0;
+                    byte[] buffer = new byte[64 * 1024];
+                    try (InputStream input = connection.getInputStream();
+                         FileOutputStream output = new FileOutputStream(outputFile)) {
+                        int count;
+                        while ((count = input.read(buffer)) != -1) {
+                            if (updateDownloadCancelled) throw new InterruptedException("cancelled");
+                            output.write(buffer, 0, count);
+                            received += count;
+                            updateDownloadProgress = total > 0
+                                    ? (int) Math.min(99, (received * 100L) / total) : 0;
+                            updateDownloadMessage = total > 0
+                                    ? "در حال دریافت فایل به‌روزرسانی…"
+                                    : "در حال دریافت فایل به‌روزرسانی…";
+                        }
+                        output.flush();
+                    }
+                    if (updateDownloadCancelled) throw new InterruptedException("cancelled");
+                    if (outputFile.length() < 100_000) {
+                        throw new java.io.IOException("Downloaded APK is too small");
+                    }
+                    File finalFile = new File(directory, "library-" + version + ".apk");
+                    if (finalFile.exists() && !finalFile.delete()) {
+                        throw new java.io.IOException("Cannot replace old APK");
+                    }
+                    if (!outputFile.renameTo(finalFile)) {
+                        throw new java.io.IOException("Cannot finalize APK");
+                    }
+                    downloadedUpdateFile = finalFile;
+                    updateDownloadProgress = 100;
+                    updateDownloadStatus = "ready";
+                    updateDownloadMessage = "دانلود کامل شد؛ برای نصب روی دکمه نصب بزن.";
+                } catch (InterruptedException cancelled) {
+                    if (outputFile != null && outputFile.exists()) outputFile.delete();
+                    updateDownloadStatus = "cancelled";
+                    updateDownloadProgress = 0;
+                    updateDownloadMessage = "دانلود لغو شد.";
+                } catch (Exception error) {
+                    if (outputFile != null && outputFile.exists()) outputFile.delete();
+                    updateDownloadStatus = "error";
+                    updateDownloadMessage = "دانلود انجام نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کن.";
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+            });
+            return true;
+        }
+
+        @JavascriptInterface
+        public String getUpdateDownloadStatus() {
+            if (!isTrustedLibraryPageLoaded()) return "{}";
+            try {
+                JSONObject status = new JSONObject();
+                status.put("status", updateDownloadStatus);
+                status.put("progress", updateDownloadProgress);
+                status.put("message", updateDownloadMessage);
+                status.put("ready", downloadedUpdateFile != null && downloadedUpdateFile.isFile());
+                return status.toString();
+            } catch (Exception ignored) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void cancelUpdateDownload() {
+            if (!isTrustedLibraryPageLoaded()) return;
+            updateDownloadCancelled = true;
+        }
+
+        @JavascriptInterface
+        public String installDownloadedUpdate() {
+            if (!isTrustedLibraryPageLoaded()) return "ERROR";
+            File apk = downloadedUpdateFile;
+            if (apk == null || !apk.isFile() || apk.length() < 100_000) return "ERROR";
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                        && !getPackageManager().canRequestPackageInstalls()) {
+                    Intent settings = new Intent(
+                            android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + getPackageName()));
+                    settings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(settings);
+                    return "PERMISSION";
+                }
+                Uri apkUri = FileProvider.getUriForFile(
+                        MainActivity.this, getPackageName() + ".fileprovider", apk);
+                Intent install = new Intent(Intent.ACTION_VIEW);
+                install.setDataAndType(apkUri, "application/vnd.android.package-archive");
+                install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(install);
+                return "OK";
+            } catch (Exception error) {
+                return "ERROR";
+            }
         }
 
         @JavascriptInterface
