@@ -670,6 +670,16 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   background: linear-gradient(145deg,#80552c,#4c2d18);
 }
 .update-download[hidden] { display: none; }
+.update-banner-download{font:inherit;cursor:pointer}
+.update-transfer{margin:18px auto 0;padding:16px 14px;max-width:420px;border:1px solid rgba(211,166,99,.55);border-radius:16px;background:linear-gradient(145deg,rgba(87,54,29,.82),rgba(31,18,12,.94));box-shadow:inset 0 1px 0 #ffffff12}
+.update-transfer[hidden]{display:none}
+.update-transfer-title{font-size:13px;font-weight:bold;color:#ffe4b2}
+.update-progress-track{height:9px;margin:14px 0 8px;border-radius:20px;overflow:hidden;background:#1a100b;border:1px solid #8e693e}
+.update-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a56a31,#f4d18c);transition:width .2s ease}
+.update-transfer-meta{font-size:11px;color:#d9bd91;direction:rtl}
+.update-transfer-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.update-cancel{padding:9px 18px;border:1px solid #987044;border-radius:9px;color:#f5dfbd;background:#332014;font:inherit;font-size:12px}
+
 
 /* درباره من */
 .about-content {
@@ -886,7 +896,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
         <span class="update-banner-title" id="bannerTitle">نسخه جدید منتشر شد!</span>
         <span class="update-banner-version" id="bannerVersion"></span>
       </div>
-      <a class="update-banner-download" id="bannerDownload" href="#" target="_blank" rel="noopener noreferrer">⬇ دانلود نسخه جدید</a>
+      <button class="update-banner-download" id="bannerDownload" type="button" onclick="beginUpdateDownload()">⬇ دانلود نسخه جدید</button>
       <button class="update-banner-close" type="button" aria-label="بستن اعلان" onclick="document.getElementById('updateBanner').hidden=true">×</button>
     </section>
 
@@ -1054,7 +1064,16 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
       <div id="updateStatus">در حال بررسی نسخه‌های جدید...</div>
       <div class="update-version" id="updateVersion" hidden></div>
       <div class="update-notes" id="updateNotes" hidden></div>
-      <a class="update-download" id="updateDownload" href="#" target="_blank" rel="noopener noreferrer" hidden>دانلود نسخه جدید</a>
+      <button class="update-download" id="updateDownload" type="button" onclick="beginUpdateDownload()" hidden>دانلود نسخه جدید</button>
+      <section class="update-transfer" id="updateTransfer" hidden aria-live="polite">
+        <div class="update-transfer-title" id="transferTitle">آماده‌سازی دانلود…</div>
+        <div class="update-progress-track"><span id="transferProgress"></span></div>
+        <div class="update-transfer-meta" id="transferMeta">۰٪</div>
+        <div class="update-transfer-actions">
+          <button type="button" class="update-download" id="transferInstall" onclick="installDownloadedUpdate()" hidden>نصب به‌روزرسانی</button>
+          <button type="button" class="update-cancel" id="transferCancel" onclick="cancelUpdateDownload()">لغو دانلود</button>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -1340,7 +1359,8 @@ async function checkUpdateBanner() {
 
     if (info.published === true && validUrl && needsUpdate) {
       version.textContent = "نسخه " + info.version;
-      download.href = info.downloadUrl;
+      download.dataset.downloadUrl = info.downloadUrl;
+      download.dataset.version = info.version;
       banner.hidden = false;
     } else {
       banner.hidden = true;
@@ -1591,7 +1611,7 @@ async function loadUpdateInfo() {
   version.hidden = true;
   notes.hidden = true;
   download.hidden = true;
-  download.removeAttribute("href");
+  download.dataset.downloadUrl = ""; download.dataset.version = "";
 
   try {
     const info = await fetchUpdateInfo();
@@ -1616,7 +1636,8 @@ async function loadUpdateInfo() {
         notes.hidden = false;
       }
 
-      download.href = info.downloadUrl;
+      download.dataset.downloadUrl = info.downloadUrl;
+      download.dataset.version = info.version;
       download.hidden = false;
     } else if (installedVersion && info.version &&
                !isNewerVersion(info.version, installedVersion)) {
@@ -1628,6 +1649,68 @@ async function loadUpdateInfo() {
     status.textContent = "بررسی به‌روزرسانی ممکن نشد. لطفاً بعداً دوباره تلاش کنید.";
   }
 }
+
+/* دانلود داخلی APK و نمایش نوار پیشرفت */
+let updatePollTimer=null;
+function updateTransferUi(state){
+ const panel=document.getElementById("updateTransfer"),title=document.getElementById("transferTitle");
+ const bar=document.getElementById("transferProgress"),meta=document.getElementById("transferMeta");
+ const install=document.getElementById("transferInstall"),cancel=document.getElementById("transferCancel");
+ if(!panel)return;
+ panel.hidden=false;
+ const percent=Math.max(0,Math.min(100,Number(state.progress)||0));
+ bar.style.width=percent+"%";meta.textContent=percent.toLocaleString("fa-IR")+"٪";
+ title.textContent=state.message||"در حال دریافت فایل به‌روزرسانی…";
+ install.hidden=state.status!=="ready";
+ cancel.hidden=state.status==="ready"||state.status==="error"||state.status==="cancelled";
+}
+function pollUpdateDownload(){
+ if(!window.AndroidApp||typeof AndroidApp.getUpdateDownloadStatus!=="function")return;
+ try{
+  const state=JSON.parse(AndroidApp.getUpdateDownloadStatus()||"{}");
+  updateTransferUi(state);
+  if(state.status==="ready"||state.status==="error"||state.status==="cancelled"){
+   if(updatePollTimer){clearInterval(updatePollTimer);updatePollTimer=null;}
+  }
+ }catch(e){}
+}
+function beginUpdateDownload(){
+ const banner=document.getElementById("bannerDownload"),modal=document.getElementById("updateDownload");
+ const url=(modal&&!modal.hidden&&modal.dataset.downloadUrl)||(banner&&banner.dataset.downloadUrl)||"";
+ const version=(modal&&!modal.hidden&&modal.dataset.version)||(banner&&banner.dataset.version)||"";
+ if(!url){document.getElementById("updateStatus").textContent="نشانی دانلود معتبر در دسترس نیست.";return;}
+ document.getElementById("updateOverlay").classList.add("show");
+ document.body.style.overflow="hidden";
+ const panel=document.getElementById("updateTransfer");panel.hidden=false;
+ updateTransferUi({status:"downloading",progress:0,message:"در حال آماده‌سازی دانلود داخلی…"});
+ if(window.AndroidApp&&typeof AndroidApp.startUpdateDownload==="function"){
+  const ok=AndroidApp.startUpdateDownload(url,version);
+  if(!ok){updateTransferUi({status:"error",progress:0,message:"شروع دانلود ممکن نشد. اتصال اینترنت را بررسی کنید."});return;}
+  if(updatePollTimer)clearInterval(updatePollTimer);
+  updatePollTimer=setInterval(pollUpdateDownload,350);pollUpdateDownload();
+ }else{
+  window.open(url,"_blank","noopener,noreferrer");
+  updateTransferUi({status:"error",progress:0,message:"دانلودر داخلی فقط در نسخه اندروید در دسترس است."});
+ }
+}
+function cancelUpdateDownload(){
+ try{if(window.AndroidApp&&AndroidApp.cancelUpdateDownload)AndroidApp.cancelUpdateDownload();}catch(e){}
+ if(updatePollTimer){clearInterval(updatePollTimer);updatePollTimer=null;}
+ updateTransferUi({status:"cancelled",progress:0,message:"دانلود لغو شد."});
+}
+function installDownloadedUpdate(){
+ try{
+  const result=window.AndroidApp.installDownloadedUpdate();
+  if(result==="PERMISSION"){
+   updateTransferUi({status:"ready",progress:100,message:"برای نصب، اجازه نصب برنامه از داخل کتابخانه را در تنظیمات اندروید فعال کن و دوباره نصب را بزن."});
+  }else if(result==="OK"){
+   updateTransferUi({status:"ready",progress:100,message:"در حال باز کردن نصب‌کننده اندروید…"});
+  }else{
+   updateTransferUi({status:"error",progress:100,message:"فایل آماده نصب پیدا نشد یا باز کردن نصب‌کننده ممکن نشد."});
+  }
+ }catch(e){updateTransferUi({status:"error",progress:100,message:"اجرای نصب‌کننده ممکن نشد."});}
+}
+window.addEventListener("focus",()=>{if(document.getElementById("updateTransfer")&&!document.getElementById("updateTransfer").hidden)pollUpdateDownload();});
 
 /* درباره من */
 function showAbout() {
