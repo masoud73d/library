@@ -305,18 +305,16 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   margin:0;font-size:10px;line-height:1.05;max-height:2.1em;
   transform:none;overflow-wrap:normal;word-break:keep-all;
 }
-/* اطلس جامع کیهان: اندازه‌گیری مجدد کادر جلد و چیدمان داخلی هم‌مقیاس با جلدهای کتابخانه */
+/* اطلس جامع کیهان: نماد در بالای جلد و عنوان خوانا در محدوده واقعی جلد */
 .second-library-book.cosmos-book{
-  left:26.275%;top:29.2%;width:14.85%;height:8.7%;
-  box-sizing:border-box;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:2px;
-  padding:1px 2px;overflow:hidden;contain:paint;
+  left:26.275%;top:29.2%;width:14.85%;height:10.2%;
+  box-sizing:border-box;display:block;
+  padding:0;overflow:hidden;contain:paint;
 }
 .second-library-book.cosmos-book .book-emblem{
-  position:static;inset:auto;transform:none;
-  display:block;width:27px;height:27px;min-height:27px;
-  flex:0 0 27px;margin:0 auto;
-  border:0;border-radius:0;background:transparent;
+  position:absolute;top:3px;left:50%;transform:translateX(-50%);
+  display:block;width:29px;height:29px;min-height:29px;
+  margin:0;border:0;border-radius:0;background:transparent;
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none;
 }
 .second-library-book.cosmos-book .cosmos-icon{
@@ -324,17 +322,22 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   filter:drop-shadow(0 1px 1px rgba(20,8,2,.75));
 }
 .second-library-book.cosmos-book .book-title{
-  display:block;position:static;inset:auto;transform:none;
-  width:100%;max-width:100%;height:auto;max-height:none;
-  flex:0 1 auto;margin:0;padding:0;
-  font-size:clamp(10px,2.8vw,11.5px);font-weight:900;line-height:1.12;
+  display:block;position:absolute;top:35px;left:2px;
+  width:calc(100% - 4px);max-width:100%;
+  height:auto;max-height:calc(100% - 38px);
+  margin:0;padding:0;
+  font-size:clamp(11px,3vw,12px);font-weight:900;line-height:1.16;
   text-align:center;letter-spacing:0;white-space:normal;
-  overflow:hidden;text-overflow:clip;overflow-wrap:normal;word-break:keep-all;
+  transform:none;overflow:hidden;text-overflow:clip;
+  overflow-wrap:normal;word-break:keep-all;
   color:#fff8df;text-shadow:0 1px 2px #160a06,0 0 4px #160a06!important;
 }
 @media(max-width:380px){
-  .second-library-book.cosmos-book .book-emblem{width:24px;height:24px;min-height:24px;flex-basis:24px}
-  .second-library-book.cosmos-book .book-title{font-size:10px;line-height:1.1}
+  .second-library-book.cosmos-book .book-emblem{top:2px;width:26px;height:26px}
+  .second-library-book.cosmos-book .book-title{
+    top:32px;font-size:10.5px;line-height:1.14;
+    max-height:calc(100% - 35px);
+  }
 }
 @media(max-width:380px){
   .second-library-book.anatomy .book-emblem{top:2px;width:28px;height:28px;border-radius:9px}
