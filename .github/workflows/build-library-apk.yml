@@ -77,6 +77,8 @@ jobs:
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
           grep -q 'if (window.AndroidApp && index >= 0 && index < 27)' index.html
+          grep -Fq 'localTools[index] !== "human-anatomy"' index.html
+          grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
           grep -q 'child.__libraryHandleAndroidBack' "$JAVA"
           grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
