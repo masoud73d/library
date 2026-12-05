@@ -77,8 +77,8 @@ jobs:
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
           grep -q 'if (window.AndroidApp && index >= 0 && index < 27)' index.html
-          grep -Fq 'localTools[index] !== "human-anatomy"' index.html
-          grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
+          grep -Fq 'localTools[index] + "/index.html"' index.html
+          ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
           grep -q 'child.__libraryHandleAndroidBack' "$JAVA"
           grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
@@ -241,26 +241,26 @@ jobs:
           from pathlib import Path
           anatomy = Path("android/app/src/main/assets/offline/tools/human-anatomy/index.html")
           s = anatomy.read_text(encoding="utf-8")
-          s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js")
-          s = s.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/")
+          # Keep the anatomy interface local, but load its complete 3D runtime from the CDN.
+          # The model, catalog, Three.js core and addons are all part of the online 3D view.
           # Keep anatomy catalog online; Three.js remains bundled locally.
           # Keep anatomy GLB online; Three.js remains bundled locally.
           # Fail the build if any anatomy dependency was not redirected into the APK.
           required_anatomy_urls = (
-              "https://appassets.androidplatform.net/assets/offline/vendor/three/build/three.module.js",
-              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/loaders/GLTFLoader.js",
-              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/controls/OrbitControls.js",
-              "https://appassets.androidplatform.net/assets/offline/vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
+              "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+              "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js",
+              "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js",
+              "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js",
               "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json",
               "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb",
           )
           for url in required_anatomy_urls:
               if url not in s:
                   raise SystemExit("Anatomy dependency was not redirected: " + url)
-          if "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json" not in s or "https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb" not in s:
-              raise SystemExit("Online anatomy catalog/model URLs are missing")
-          if "cdn.jsdelivr.net/npm/three@" in s:
-              raise SystemExit("Three.js must remain bundled locally")
+          if any(url not in s for url in required_anatomy_urls):
+              raise SystemExit("The complete online 3D runtime is not configured")
+          if "appassets.androidplatform.net/assets/offline/tools/human-anatomy" not in s:
+              raise SystemExit("The anatomy app shell must remain a local APK asset")
           # Show the actual runtime failure in the anatomy viewer instead of leaving an endless spinner.
           diagnostic = r"""<script>
           (() => {
@@ -280,7 +280,7 @@ jobs:
               if (detail) detail.textContent = String(message || '').slice(0, 500);
             };
             window.__anatomyDiagnostic = report;
-            const isAnatomyAsset = value => /human-anatomy\/(catalog\.json|models\/anatomy-male\.glb)/i.test(String(value || ''));
+            const isAnatomyAsset = value => /open-anatomy-3d@0\\.1\\.0\\/(catalog\\.json|models\\/anatomy-male\\.glb)/i.test(String(value || ''));
             const originalFetch = window.fetch.bind(window);
             window.fetch = function(input, init) {
               const url = typeof input === 'string' ? input : (input && input.url) || '';
