@@ -1662,7 +1662,7 @@ function updateTransferUi(state){
  bar.style.width=percent+"%";meta.textContent=percent.toLocaleString("fa-IR")+"٪";
  title.textContent=state.message||"در حال دریافت فایل به‌روزرسانی…";
  install.hidden=state.status!=="ready";
- cancel.hidden=state.status==="ready"||state.status==="error"||state.status==="cancelled";
+ cancel.hidden=state.status==="error"||state.status==="cancelled";cancel.textContent=state.status==="ready"?"لغو نصب":"لغو دانلود";
 }
 function pollUpdateDownload(){
  if(!window.AndroidApp||typeof AndroidApp.getUpdateDownloadStatus!=="function")return;
@@ -1696,7 +1696,7 @@ function beginUpdateDownload(){
 function cancelUpdateDownload(){
  try{if(window.AndroidApp&&AndroidApp.cancelUpdateDownload)AndroidApp.cancelUpdateDownload();}catch(e){}
  if(updatePollTimer){clearInterval(updatePollTimer);updatePollTimer=null;}
- updateTransferUi({status:"cancelled",progress:0,message:"دانلود لغو شد."});
+ updateTransferUi({status:"cancelled",progress:0,message:"فرایند به‌روزرسانی لغو شد."});
 }
 function installDownloadedUpdate(){
  try{
