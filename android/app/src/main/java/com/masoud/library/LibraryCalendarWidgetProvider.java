@@ -39,7 +39,6 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         AppWidgetManager manager=AppWidgetManager.getInstance(context);
         int[] ids=manager.getAppWidgetIds(new ComponentName(context,LibraryCalendarWidgetProvider.class));
         if(ids!=null&&ids.length>0){
-            scheduleMinuteUpdates(context);
             new LibraryCalendarWidgetProvider().onUpdate(context,manager,ids);
         }
     }
@@ -58,7 +57,27 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         if(alarm==null)return;
         long now=System.currentTimeMillis();
         long next=(now/60000L+1L)*60000L;
-        alarm.setInexactRepeating(AlarmManager.RTC,next,60000L,clockAlarmIntent(context));
+        PendingIntent operation=clockAlarmIntent(context);
+        try{
+            if(android.os.Build.VERSION.SDK_INT>=31){
+                if(alarm.canScheduleExactAlarms()){
+                    alarm.setExact(AlarmManager.RTC,next,operation);
+                }else{
+                    // Exact-alarm access is user-controlled on Android 12+.
+                    // Keep the widget updating as closely as the system permits until access is granted.
+                    alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
+                }
+            }else{
+                alarm.setExact(AlarmManager.RTC,next,operation);
+            }
+        }catch(SecurityException denied){
+            // A settings change can revoke exact-alarm access between the check and scheduling.
+            if(android.os.Build.VERSION.SDK_INT>=23){
+                alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
+            }else{
+                alarm.set(AlarmManager.RTC,next,operation);
+            }
+        }
     }
 
     private static PendingIntent clockAlarmIntent(Context context){
