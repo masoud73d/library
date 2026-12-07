@@ -245,6 +245,18 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 if (isLibraryWebsiteUrl(url)) offlineFallbackLoaded = false;
                 if (view == webView) trustedLocalPageLoaded = isTrustedLocalOrigin(url);
+                // The page's inline startup check can run before WebView calls onPageFinished,
+                // when the native bridge intentionally rejects requests from an unverified page.
+                // Re-run the updater only after the trusted origin has been recorded.
+                if (view == webView && isTrustedLocalOrigin(url)) {
+                    view.postDelayed(() -> {
+                        if (view == webView && isTrustedLibraryPageLoaded()) {
+                            view.evaluateJavascript(
+                                    "(function(){if(typeof checkUpdateBanner==='function'){checkUpdateBanner();}})();",
+                                    null);
+                        }
+                    }, 700);
+                }
                 if (view == webView && pendingOpenWeatherFromWidget && isTrustedLocalOrigin(url)) {
                     pendingOpenWeatherFromWidget = false;
                     view.evaluateJavascript("if(typeof openBook==='function'){openBook(15);}", null);
