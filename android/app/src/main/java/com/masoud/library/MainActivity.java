@@ -17,6 +17,11 @@ import java.io.InputStreamReader;
 import java.io.InputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.security.MessageDigest;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import androidx.core.content.FileProvider;
@@ -212,6 +217,8 @@ public class MainActivity extends Activity {
 
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                android.webkit.WebResourceResponse animalAsset = interceptPersistentAnimalAsset(request);
+                if (animalAsset != null) return animalAsset;
                 return assetLoader.shouldInterceptRequest(request.getUrl());
             }
 
@@ -415,6 +422,88 @@ public class MainActivity extends Activity {
 
         offlineFallbackLoaded = true;
         webView.loadUrl("https://appassets.androidplatform.net/assets/offline/index.html");
+    }
+
+    // Persist the animal 3D runtime and GLB files independently of WebView's
+    // evictable HTTP cache. The first successful download needs connectivity;
+    // later launches can serve the exact same assets without VPN or internet.
+    private android.webkit.WebResourceResponse interceptPersistentAnimalAsset(WebResourceRequest request) {
+        if (request == null || !"GET".equalsIgnoreCase(request.getMethod())) return null;
+        Uri uri = request.getUrl();
+        if (uri == null || !"https".equalsIgnoreCase(uri.getScheme())) return null;
+
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        boolean modelRuntime = "cdn.jsdelivr.net".equals(host)
+                && "/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js".equals(path);
+        boolean animalModel = "cdn.mint.gg".equals(host)
+                && path.matches("/owned-artifacts/[a-fA-F0-9]{64}");
+        if (!modelRuntime && !animalModel) return null;
+
+        File cacheDir = new File(getFilesDir(), "animal-model-cache");
+        if (!cacheDir.exists() && !cacheDir.mkdirs()) return null;
+        File cachedFile = new File(cacheDir, sha256(uri.toString()));
+        if (cachedFile.isFile() && cachedFile.length() > 0) {
+            return animalAssetResponse(cachedFile, modelRuntime);
+        }
+
+        File tempFile = new File(cacheDir, cachedFile.getName() + ".part");
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(uri.toString()).openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(18000);
+            connection.setReadTimeout(90000);
+            connection.setInstanceFollowRedirects(true);
+            connection.setRequestProperty("Accept-Encoding", "identity");
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+            int status = connection.getResponseCode();
+            if (status < 200 || status >= 300) return null;
+
+            try (InputStream input = connection.getInputStream();
+                 FileOutputStream output = new FileOutputStream(tempFile)) {
+                byte[] buffer = new byte[32768];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.getFD().sync();
+            }
+            if (!tempFile.isFile() || tempFile.length() == 0) return null;
+            if (!tempFile.renameTo(cachedFile)) {
+                if (cachedFile.exists()) cachedFile.delete();
+                if (!tempFile.renameTo(cachedFile)) return null;
+            }
+            return animalAssetResponse(cachedFile, modelRuntime);
+        } catch (Exception ignored) {
+            // Let WebView attempt its normal request if no persistent copy exists.
+            return null;
+        } finally {
+            if (tempFile.exists()) tempFile.delete();
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private android.webkit.WebResourceResponse animalAssetResponse(File file, boolean modelRuntime) {
+        try {
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", "*");
+            headers.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+            headers.put("Cache-Control", "public, max-age=31536000, immutable");
+            headers.put("Content-Length", String.valueOf(file.length()));
+            String mime = modelRuntime ? "application/javascript" : "model/gltf-binary";
+            String encoding = modelRuntime ? "UTF-8" : null;
+            return new android.webkit.WebResourceResponse(
+                    mime, encoding, 200, "OK", headers, new FileInputStream(file));
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private String sha256(String value) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256")
+                .digest(value.getBytes(StandardCharsets.UTF_8));
+        StringBuilder result = new StringBuilder(digest.length * 2);
+        for (byte item : digest) result.append(String.format(Locale.ROOT, "%02x", item & 0xff));
+        return result.toString();
     }
 
     private void invalidateWebViewCacheAfterAppUpdate() {
