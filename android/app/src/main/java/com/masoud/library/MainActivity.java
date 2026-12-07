@@ -430,15 +430,43 @@ public class MainActivity extends Activity {
     private android.webkit.WebResourceResponse interceptPersistentAnimalAsset(WebResourceRequest request) {
         if (request == null || !"GET".equalsIgnoreCase(request.getMethod())) return null;
         Uri uri = request.getUrl();
-        if (uri == null || !"https".equalsIgnoreCase(uri.getScheme())) return null;
+        if (uri == null) return null;
 
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
         String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
         String path = uri.getPath() == null ? "" : uri.getPath();
-        boolean modelRuntime = "cdn.jsdelivr.net".equals(host)
-                && "/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js".equals(path);
-        boolean animalModel = "cdn.mint.gg".equals(host)
-                && path.matches("/owned-artifacts/[a-fA-F0-9]{64}");
-        if (!modelRuntime && !animalModel) return null;
+        String sourceUrl = null;
+        boolean modelRuntime = false;
+
+        // Animal Encyclopedia is bundled with the offline library shell. Its
+        // large GLB files and viewer runtime are fetched from GitHub Pages once,
+        // then kept in app-private storage (not WebView's evictable HTTP cache).
+        String offlineAnimalPrefix = "/assets/offline/tools/janevar-shenasi/";
+        if ("https".equals(scheme)
+                && "appassets.androidplatform.net".equals(host)
+                && path.startsWith(offlineAnimalPrefix)) {
+            String relative = path.substring(offlineAnimalPrefix.length());
+            boolean localRuntime = "vendor/model-viewer.min.js".equals(relative);
+            boolean localModel = relative.matches("models/[a-fA-F0-9]{64}\\.glb");
+            if (localRuntime || localModel) {
+                sourceUrl = "https://masoud73d.github.io/janevar-shenasi/" + relative;
+                modelRuntime = localRuntime;
+            }
+        }
+
+        // Backward compatibility for previously published animal pages that
+        // still reference the original CDN URLs.
+        if (sourceUrl == null && "https".equals(scheme)) {
+            if ("cdn.jsdelivr.net".equals(host)
+                    && "/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js".equals(path)) {
+                sourceUrl = uri.toString();
+                modelRuntime = true;
+            } else if ("cdn.mint.gg".equals(host)
+                    && path.matches("/owned-artifacts/[a-fA-F0-9]{62,64}")) {
+                sourceUrl = uri.toString();
+            }
+        }
+        if (sourceUrl == null) return null;
 
         File cacheDir = new File(getFilesDir(), "animal-model-cache");
         if (!cacheDir.exists() && !cacheDir.mkdirs()) return null;
@@ -446,15 +474,15 @@ public class MainActivity extends Activity {
         File cachedFile = null;
         File tempFile = null;
         try {
-            cachedFile = new File(cacheDir, sha256(uri.toString()));
+            cachedFile = new File(cacheDir, sha256(sourceUrl));
             if (cachedFile.isFile() && cachedFile.length() > 0) {
                 return animalAssetResponse(cachedFile, modelRuntime);
             }
             tempFile = new File(cacheDir, cachedFile.getName() + ".part");
-            connection = (HttpURLConnection) new URL(uri.toString()).openConnection();
+            connection = (HttpURLConnection) new URL(sourceUrl).openConnection();
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(18000);
-            connection.setReadTimeout(90000);
+            connection.setReadTimeout(120000);
             connection.setInstanceFollowRedirects(true);
             connection.setRequestProperty("Accept-Encoding", "identity");
             connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
@@ -475,7 +503,7 @@ public class MainActivity extends Activity {
             }
             return animalAssetResponse(cachedFile, modelRuntime);
         } catch (Exception ignored) {
-            // Let WebView attempt its normal request if no persistent copy exists.
+            // If not cached yet and the network fetch fails, WebView may retry.
             return null;
         } finally {
             if (tempFile != null && tempFile.exists()) tempFile.delete();
