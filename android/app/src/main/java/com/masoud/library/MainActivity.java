@@ -1192,6 +1192,8 @@ public class MainActivity extends Activity {
             String cleanQuery = query == null ? "" : query.trim();
             if (cleanQuery.isEmpty() || cleanQuery.length() > 180) return "";
             String[] hosts = new String[] {
+                    "https://www.bing.com/search?q=",
+                    "https://www.google.com/search?q=",
                     "https://html.duckduckgo.com/html/?q=",
                     "https://lite.duckduckgo.com/lite/?q="
             };
@@ -1220,7 +1222,10 @@ public class MainActivity extends Activity {
                         }
                     }
                     String html = body.toString();
-                    if (html.contains("result__a") || html.contains("result-link")) return html;
+                    // Accept known result containers from Bing, Google and DuckDuckGo.
+                    if (html.contains("result__a") || html.contains("result-link")
+                            || html.contains("b_algo") || html.contains("MjjYud")
+                            || html.contains("VwiC3b")) return html;
                 } catch (Exception ignored) {
                     // Try DuckDuckGo's lightweight HTML endpoint next.
                 } finally {
