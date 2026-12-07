@@ -76,7 +76,7 @@ jobs:
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
-          grep -q 'if (window.AndroidApp && index >= 0 && index < 27)' index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 28)' index.html
           grep -Fq 'localTools[index] + "/index.html"' index.html
           ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
@@ -149,6 +149,7 @@ jobs:
             [human-anatomy]=71d228b4bc7db4128e6fc3080197ac6a050f316b
             [cosmos]=d83e267688595b2e5e347571a38f00f8ee5d8640
             [tarikh]=4c5d44ef6ba0087b5a85b62ae7ff887f342d1a02
+            [sang-shenasi]=d4f958022b4a1754f2ec11c5cd20e71a90148e2e
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -177,6 +178,7 @@ jobs:
             [human-anatomy]=human-anatomy
             [cosmos]=cosmos
             [tarikh]=tarikh
+            [sang-shenasi]=sang-shenasi
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -398,9 +400,9 @@ jobs:
                   content += "\n" + script
               file.write_text(content, encoding="utf-8")
               patched += 1
-          print(f"Android tool About Me cleanup injected into {patched} tool pages (26 expected).")
-          if patched < 26:
-              raise SystemExit(f"Expected 26 tool pages to be patched, found {patched}.")
+          print(f"Android tool About Me cleanup injected into {patched} tool pages (28 expected).")
+          if patched < 28:
+              raise SystemExit(f"Expected 28 tool pages to be patched, found {patched}.")
           PY
 
           # Vendor browser libraries so the core tools do not depend on a CDN at runtime.
@@ -438,9 +440,12 @@ jobs:
           for slug in "${!TOOLS[@]}"; do
             test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing tool entry point: $slug"; exit 1; }
           done
-          echo "All 26 tool entry points verified."
+          echo "All 27 tool entry points verified."
           test -s "$ROOT/tools/fasle-yab/cities.json"
           test -s "$ROOT/tools/taghvim/index.html"
+          test -s "$ROOT/tools/sang-shenasi/index.html"
+          grep -Fq "const CATALOG_PAGE_SIZE = 20;" "$ROOT/tools/sang-shenasi/index.html"
+          grep -Fq "function closeSpecimenModal(fromPopState = false)" "$ROOT/tools/sang-shenasi/index.html"
           grep -Fq 'id="notification-toggle"' "$ROOT/tools/taghvim/index.html"
           grep -Fq ':root[data-theme="dark"] .day b,:root[data-theme="dark"] .day .mi,:root[data-theme="dark"] .day .mi span{color:#fff!important;opacity:1}' "$ROOT/tools/taghvim/index.html"
           grep -Fq 'Premium Android home-screen calendar widget header' "$ROOT/tools/taghvim/index.html"
