@@ -1185,6 +1185,51 @@ public class MainActivity extends Activity {
             return "";
         }
 
+        // Fetch DuckDuckGo's HTML search results natively; WebView fetch is blocked by CORS.
+        @JavascriptInterface
+        public String searchDuckDuckGoHtml(String query) {
+            if (!isTrustedLibraryPageLoaded()) return "";
+            String cleanQuery = query == null ? "" : query.trim();
+            if (cleanQuery.isEmpty() || cleanQuery.length() > 180) return "";
+            String[] hosts = new String[] {
+                    "https://html.duckduckgo.com/html/?q=",
+                    "https://lite.duckduckgo.com/lite/?q="
+            };
+            for (String endpoint : hosts) {
+                HttpURLConnection connection = null;
+                try {
+                    String encoded = java.net.URLEncoder.encode(cleanQuery, "UTF-8");
+                    connection = (HttpURLConnection) new URL(endpoint + encoded).openConnection();
+                    connection.setRequestMethod("GET");
+                    connection.setInstanceFollowRedirects(true);
+                    connection.setConnectTimeout(7000);
+                    connection.setReadTimeout(9000);
+                    connection.setUseCaches(false);
+                    connection.setRequestProperty("User-Agent",
+                            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36");
+                    connection.setRequestProperty("Accept", "text/html,application/xhtml+xml");
+                    connection.setRequestProperty("Accept-Language", "fa-IR,fa;q=0.9,en-US;q=0.8,en;q=0.7");
+                    int status = connection.getResponseCode();
+                    if (status != HttpURLConnection.HTTP_OK) continue;
+                    StringBuilder body = new StringBuilder();
+                    try (BufferedReader reader = new BufferedReader(
+                            new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = reader.readLine()) != null && body.length() < 1_500_000) {
+                            body.append(line).append('\n');
+                        }
+                    }
+                    String html = body.toString();
+                    if (html.contains("result__a") || html.contains("result-link")) return html;
+                } catch (Exception ignored) {
+                    // Try DuckDuckGo's lightweight HTML endpoint next.
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+            }
+            return "";
+        }
+
         @JavascriptInterface
         public boolean isNetworkAvailable() {
             return isTrustedLibraryPageLoaded() && MainActivity.this.isNetworkAvailable();
