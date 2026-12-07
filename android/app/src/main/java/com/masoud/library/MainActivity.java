@@ -442,14 +442,15 @@ public class MainActivity extends Activity {
 
         File cacheDir = new File(getFilesDir(), "animal-model-cache");
         if (!cacheDir.exists() && !cacheDir.mkdirs()) return null;
-        File cachedFile = new File(cacheDir, sha256(uri.toString()));
-        if (cachedFile.isFile() && cachedFile.length() > 0) {
-            return animalAssetResponse(cachedFile, modelRuntime);
-        }
-
-        File tempFile = new File(cacheDir, cachedFile.getName() + ".part");
         HttpURLConnection connection = null;
+        File cachedFile = null;
+        File tempFile = null;
         try {
+            cachedFile = new File(cacheDir, sha256(uri.toString()));
+            if (cachedFile.isFile() && cachedFile.length() > 0) {
+                return animalAssetResponse(cachedFile, modelRuntime);
+            }
+            tempFile = new File(cacheDir, cachedFile.getName() + ".part");
             connection = (HttpURLConnection) new URL(uri.toString()).openConnection();
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(18000);
@@ -477,7 +478,7 @@ public class MainActivity extends Activity {
             // Let WebView attempt its normal request if no persistent copy exists.
             return null;
         } finally {
-            if (tempFile.exists()) tempFile.delete();
+            if (tempFile != null && tempFile.exists()) tempFile.delete();
             if (connection != null) connection.disconnect();
         }
     }
