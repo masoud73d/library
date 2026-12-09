@@ -630,6 +630,16 @@ input[type=color]{
  }
 }
 
+
+/* HARMONY_RESULTS_RENDER_FIX */
+.harmony-strip{display:flex;gap:6px;min-height:64px;height:64px}
+.harmony-strip .harmony-swatch{display:block;flex:1;min-width:0;min-height:64px;height:64px;border:1px solid rgba(0,0,0,.12);border-radius:9px;cursor:pointer}
+.harmony-labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px;margin-top:8px}
+.harmony-color-label{min-width:0;padding:5px 3px;border:1px solid var(--line);border-radius:8px;background:#f8f7fc;color:#29243c;text-align:center;cursor:pointer}
+.harmony-color-label b{display:block;font-size:10px;overflow-wrap:anywhere}
+.harmony-color-label small{display:block;margin-top:3px;font-size:9px;color:#625d70}
+#harmonyGrid:empty::after{content:'برای نمایش هارمونی، یک رنگ انتخاب کن.';display:block;padding:18px;text-align:center;color:var(--muted)}
+
 </style>
 
 <style id="library-unified-dropdown-theme">
@@ -982,6 +992,7 @@ function showPage(name){
   const nav=document.querySelector('[data-page="'+name+'"]');
   if(nav) nav.classList.add('active');
 
+  if(name==='harmony') buildHarmonies();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1121,45 +1132,47 @@ function setupMixer(){
 }
 
 function buildHarmonies(){
-  const base=$('harmonyColor').value;
+  const picker=$('harmonyColor');
+  const grid=$('harmonyGrid');
+  if(!picker||!grid) return;
+  const base=(picker.value||'#5B56E8').toUpperCase();
   const {h,s,l}=hexToHsl(base);
-
+  const wrapHue=value=>((value%360)+360)%360;
+  const make=(hue,light=l,sat=s)=>hslToHex(wrapHue(hue),sat,light);
   const sets=[
-    {title:'رنگ مکمل',desc:'دو رنگ روبه‌روی هم در چرخه رنگ',hues:[h,h+180]},
-    {title:'رنگ‌های مشابه',desc:'رنگ‌های نزدیک به هم و هماهنگ',hues:[h-30,h,h+30]},
-    {title:'سه‌گانه',desc:'سه رنگ با فاصله برابر',hues:[h,h+120,h+240]},
-    {title:'چهارگانه',desc:'چهار رنگ با تنوع بیشتر',hues:[h,h+90,h+180,h+270]},
-    {title:'تک‌رنگ',desc:'روشنایی‌های متفاوت از یک رنگ',mono:true},
-    {title:'مکمل نزدیک',desc:'رنگ پایه با دو همسایه مکمل',hues:[h,h+150,h+210]}
+    {title:'رنگ مکمل',desc:'رنگ پایه در کنار رنگ روبه‌روی آن',colors:[base,make(h+180)]},
+    {title:'رنگ‌های مشابه',desc:'سه رنگ نزدیک و هماهنگ در چرخه رنگ',colors:[make(h-30),base,make(h+30)]},
+    {title:'سه‌گانه',desc:'سه رنگ با فاصله ۱۲۰ درجه',colors:[base,make(h+120),make(h+240)]},
+    {title:'چهارگانه',desc:'چهار رنگ با فاصله ۹۰ درجه',colors:[base,make(h+90),make(h+180),make(h+270)]},
+    {title:'تک‌رنگ',desc:'روشنایی‌های متفاوت از همان رنگ پایه',colors:[
+      make(h,Math.max(12,l-30)),make(h,Math.max(20,l-15)),base,
+      make(h,Math.min(85,l+15)),make(h,Math.min(95,l+30))
+    ]},
+    {title:'مکمل نزدیک',desc:'رنگ پایه همراه دو همسایه رنگ مکمل',colors:[base,make(h+150),make(h+210)]}
   ];
-
-  $('harmonyGrid').innerHTML=sets.map(set=>{
-    const colors=set.mono
-      ?[
-        hslToHex(h,s,Math.max(12,l-30)),
-        hslToHex(h,s,Math.max(20,l-15)),
-        hslToHex(h,s,l),
-        hslToHex(h,s,Math.min(85,l+15)),
-        hslToHex(h,s,Math.min(95,l+30))
-      ]
-      :set.hues.map((hue,i)=>
-        hslToHex(hue,s,Math.max(20,Math.min(80,l+(i%2?8:-8))))
-      );
-
+  grid.innerHTML=sets.map(set=>{
+    const swatches=set.colors.map(color=>{
+      const name=describeColor(color).fa;
+      return `<button type="button" class="harmony-swatch" title="${name} — ${color}" aria-label="کپی ${name} ${color}" style="background:${color}" onclick="copyText('${color}')"></button>`;
+    }).join('');
+    const labels=set.colors.map(color=>{
+      const name=describeColor(color).fa;
+      return `<button type="button" class="harmony-color-label" onclick="copyText('${color}')"><b>${name}</b><small dir="ltr">${color}</small></button>`;
+    }).join('');
     return `
       <div class="harmony-card">
         <h3>${set.title}</h3>
         <p>${set.desc}</p>
-        <div class="harmony-strip">
-          ${colors.map(c=>`<button title="${c}" style="background:${c}" onclick="copyText('${c}')"></button>`).join('')}
-        </div>
-        <button class="copy-btn" style="margin-top:10px" onclick="copyText('${colors.join(', ')}')">کپی کدهای رنگ</button>
+        <div class="harmony-strip">${swatches}</div>
+        <div class="harmony-labels">${labels}</div>
+        <button type="button" class="copy-btn" style="margin-top:10px" onclick="copyText('${set.colors.join(', ')}')">کپی کدهای رنگ</button>
       </div>
     `;
   }).join('');
 }
-
 $('harmonyColor').addEventListener('input',buildHarmonies);
+$('harmonyColor').addEventListener('change',buildHarmonies);
+buildHarmonies();
 
 const hueFamilies=[
   {key:'red',fa:'قرمز',en:'red',min:345,max:360},{key:'red',fa:'قرمز',en:'red',min:0,max:12},
