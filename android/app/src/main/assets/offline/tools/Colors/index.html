@@ -518,7 +518,6 @@ input[type=color]{
 .library-en{display:block;color:#8a829e;font-size:10px;direction:ltr;text-align:left;overflow-wrap:anywhere;min-height:16px}
 .catalog-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted)}
 .catalog-pagination button:disabled{opacity:.4;cursor:not-allowed}
-.selected-color[hidden]{display:none!important}
 .selected-color{display:grid;grid-template-columns:100px minmax(0,1fr) 110px;gap:14px;align-items:center;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .selected-swatch{height:112px;border-radius:12px;border:1px solid #0001}
 .selected-info{min-width:0}
@@ -534,15 +533,102 @@ input[type=color]{
 @media(max-width:520px){.selected-color{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}.selected-swatch{height:86px}.complement-box{grid-column:1/-1;flex-direction:row;justify-content:center}.complement-swatch{width:45px;height:36px}.selected-info>strong{font-size:13px}.selected-codes{font-size:9px}}
 
 
-/* MASOUD_COLOR_STUDIO_CONTRAST_FIX_V3 */
+/* MASOUD_COLOR_STUDIO_CONTRAST_FIX_V3
+   Keep navigation glyphs distinct from their light icon tiles.
+   Keep quick-action descriptions readable over gradient cards. */
 .nav-list .nav-btn{color:#fff!important}
-.nav-list .nav-btn .nav-icon{color:#6546c9!important;background:#fff!important;border:1px solid rgba(64,42,130,.12)!important;box-shadow:0 2px 8px rgba(32,18,80,.12)!important;opacity:1!important;-webkit-text-fill-color:#6546c9!important}
-.nav-list .nav-btn.active .nav-icon{color:#6546c9!important;background:#fff!important}
-.mini-stats .stat-action{color:#fff!important;background:linear-gradient(110deg,#7957ed,#c94fa7)!important;border:1px solid rgba(255,255,255,.3)!important;text-shadow:0 1px 2px rgba(35,18,75,.22)}
-.mini-stats .stat-action .stat-icon{display:inline-grid;place-items:center;width:46px;height:46px;margin:0 auto 9px;border-radius:14px;background:rgba(255,255,255,.97)!important;color:#6546c9!important;text-shadow:none!important}
-.mini-stats .stat-action strong{color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px rgba(35,18,75,.25)}
-.mini-stats .stat-action span{display:block;color:#fff!important;opacity:1!important;font-weight:600!important;text-shadow:0 1px 2px rgba(35,18,75,.28)}
-@media(max-width:600px){.nav-list .nav-btn{color:#fff!important}.nav-list .nav-btn .nav-icon{color:#6546c9!important;-webkit-text-fill-color:#6546c9!important}.mini-stats .stat-action{min-height:145px;padding:12px 8px!important}.mini-stats .stat-action span{font-size:11px!important;line-height:1.7}}
+.nav-list .nav-btn .nav-icon{
+  color:#6546c9!important;
+  background:#fff!important;
+  border:1px solid rgba(64,42,130,.12)!important;
+  box-shadow:0 2px 8px rgba(32,18,80,.12)!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#6546c9!important;
+}
+.nav-list .nav-btn.active .nav-icon{
+  color:#6546c9!important;
+  background:#fff!important;
+}
+.mini-stats .stat-action{
+  color:#fff!important;
+  background:linear-gradient(110deg,#7957ed,#c94fa7)!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+  text-shadow:0 1px 2px rgba(35,18,75,.22);
+}
+.mini-stats .stat-action .stat-icon{
+  display:inline-grid;
+  place-items:center;
+  width:46px;height:46px;
+  margin:0 auto 9px;
+  border-radius:14px;
+  background:rgba(255,255,255,.97)!important;
+  color:#6546c9!important;
+  text-shadow:none!important;
+}
+.mini-stats .stat-action strong{
+  color:#fff!important;
+  font-weight:800!important;
+  text-shadow:0 1px 2px rgba(35,18,75,.25);
+}
+.mini-stats .stat-action span{
+  display:block;
+  color:#fff!important;
+  opacity:1!important;
+  font-weight:600!important;
+  text-shadow:0 1px 2px rgba(35,18,75,.28);
+}
+@media(max-width:600px){
+  .nav-list .nav-btn{color:#fff!important}
+  .nav-list .nav-btn .nav-icon{color:#6546c9!important;-webkit-text-fill-color:#6546c9!important}
+  .mini-stats .stat-action{min-height:145px;padding:12px 8px!important}
+  .mini-stats .stat-action span{font-size:11px!important;line-height:1.7}
+}
+
+
+/* MASOUD_COLOR_STUDIO_NAV_GRAPHIC_ICONS_V4 */
+@media(max-width:700px){
+ .nav-list .nav-btn{
+   min-width:82px!important;
+   min-height:91px!important;
+   padding:9px 8px 8px!important;
+   gap:7px!important;
+   border-radius:17px!important;
+   background:linear-gradient(135deg,#7957ed 0%,#a653cf 55%,#d45da8 100%)!important;
+   color:#fff!important;
+   box-shadow:0 6px 15px rgba(111,75,190,.18)!important;
+   border:1px solid rgba(255,255,255,.32)!important;
+   font-weight:750!important;
+   font-size:10px!important;
+   white-space:normal!important;
+   line-height:1.55!important;
+ }
+ .nav-list .nav-btn.active{
+   background:linear-gradient(135deg,#6744dc 0%,#9848c9 55%,#c94d9d 100%)!important;
+   color:#fff!important;
+   box-shadow:0 8px 19px rgba(105,65,190,.3),inset 0 1px 0 rgba(255,255,255,.35)!important;
+   outline:2px solid rgba(255,255,255,.75)!important;
+   outline-offset:-3px!important;
+ }
+ .nav-list .nav-btn .nav-icon,
+ .nav-list .nav-btn.active .nav-icon{
+   display:grid!important;
+   place-items:center!important;
+   width:43px!important;
+   height:43px!important;
+   border-radius:14px!important;
+   margin:0 auto!important;
+   padding:0!important;
+   background:rgba(255,255,255,.96)!important;
+   color:initial!important;
+   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+   font-size:27px!important;
+   line-height:1!important;
+   -webkit-text-fill-color:initial!important;
+   text-shadow:0 2px 4px rgba(40,20,70,.12)!important;
+   box-shadow:0 3px 9px rgba(45,24,90,.13)!important;
+   border:1px solid rgba(255,255,255,.75)!important;
+ }
+}
 
 </style>
 
@@ -573,22 +659,22 @@ select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#202
 
       <nav class="nav-list">
         <button class="nav-btn active" data-page="home" onclick="showPage('home')">
-          <span class="nav-icon">⌂</span>خانه
+          <span class="nav-icon" aria-hidden="true">🏠</span>خانه
         </button>
         <button class="nav-btn" data-page="mix" onclick="showPage('mix')">
-          <span class="nav-icon">◉</span>ترکیب رنگ
+          <span class="nav-icon" aria-hidden="true">🎨</span>ترکیب رنگ
         </button>
         <button class="nav-btn" data-page="harmony" onclick="showPage('harmony')">
-          <span class="nav-icon">◈</span>هارمونی رنگ
+          <span class="nav-icon" aria-hidden="true">🌈</span>هارمونی رنگ
         </button>
         <button class="nav-btn" data-page="library" onclick="showPage('library')">
-          <span class="nav-icon">▦</span>کتابخانه رنگ
+          <span class="nav-icon" aria-hidden="true">🎨</span>کتابخانه رنگ
         </button>
         <button class="nav-btn" data-page="palettes" onclick="showPage('palettes')">
-          <span class="nav-icon">▤</span>پالت‌های آماده
+          <span class="nav-icon" aria-hidden="true">🧩</span>پالت‌های آماده
         </button>
         <button class="nav-btn" data-page="temperature" onclick="showPage('temperature')">
-          <span class="nav-icon">☼</span>رنگ گرم و سرد
+          <span class="nav-icon" aria-hidden="true">🌡️</span>رنگ گرم و سرد
         </button>
       </nav>
 
@@ -1188,8 +1274,8 @@ const LIBRARY_PAGE_SIZE=60;
 let currentLibraryResults=[];
 
 function selectLibraryColor(hex){
-  const known=libraryColors.find(c=>c.hex===hex);
-  const color=known||{hex,name:describeColor(hex).fa,enName:describeColor(hex).en};
+  const color=libraryColors.find(c=>c.hex===hex);
+  if(!color)return;
   const {h,s,l}=hexToHsl(hex);
   const complement=hslToHex(h+180,s,l);
   const complementName=describeColor(complement);
