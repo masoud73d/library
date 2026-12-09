@@ -526,7 +526,7 @@ jobs:
               var o=s.options[s.selectedIndex],label=o?(o.label||o.textContent||"").trim():"";
               b.querySelector(".library-select-label").textContent=label||s.getAttribute("data-placeholder")||"انتخاب کنید";
               b.disabled=!!s.disabled;b.setAttribute("aria-disabled",String(!!s.disabled));
-              var cs=getComputedStyle(s),a=accentFor(s,cs);
+              var cs=getComputedStyle(s),a=accentFor(s,cs);w.hidden=!!s.hidden||cs.display==="none"||cs.visibility==="hidden";
               b.style.setProperty("--library-select-bg",cs.backgroundColor==="rgba(0, 0, 0, 0)"?"rgba(255,255,255,.88)":cs.backgroundColor);
               b.style.setProperty("--library-select-text",cs.color);
               b.style.setProperty("--library-select-border",cs.borderTopColor);
@@ -634,10 +634,10 @@ jobs:
                   if end > start:
                       s = s[:start] + light_distance_css + "\n" + s[end:]
               if "id=\"library-unified-ui\"" not in s:
-                  s = re.sub(r"</head\\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
+                  s = re.sub(r"</head\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
               if "id=\"library-unified-dropdowns\"" not in s:
-                  if re.search(r"</body\\s*>", s, flags=re.I):
-                      s = re.sub(r"</body\\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
+                  if re.search(r"</body\s*>", s, flags=re.I):
+                      s = re.sub(r"</body\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
                   else:
                       s += "\n" + dropdown_js
               page.write_text(s, encoding="utf-8")
@@ -646,9 +646,9 @@ jobs:
           if cooking.exists():
               s = cooking.read_text(encoding="utf-8")
               if "id=\"library-unified-ui\"" not in s:
-                  s = re.sub(r"</head\\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
+                  s = re.sub(r"</head\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
               if "id=\"library-unified-dropdowns\"" not in s:
-                  s = re.sub(r"</body\\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
+                  s = re.sub(r"</body\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
               cooking.write_text(s, encoding="utf-8")
           # Guard the two most important regressions: city selectors must be custom and light-first.
           distance = (root / "fasle-yab" / "index.html").read_text(encoding="utf-8")
