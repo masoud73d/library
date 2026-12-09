@@ -1,5 +1,5 @@
 name: Build Library APK
-# Publish expanded color atlas with complete hue families [publish-apk]
+# Publish color studio icon and text contrast fixes [publish-apk]
 # Release includes the origin-scoped native speech bridge, full Moein dataset, and GPLv2 source license.
 
 on:
