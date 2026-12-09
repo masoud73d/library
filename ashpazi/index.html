@@ -178,6 +178,14 @@ ol li.done{
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<style id="library-unified-dropdown-theme">
+/* Library unified themed dropdowns — visual standard based on Physics & Electronics */
+:root{--lib-dd-accent:var(--accent-cyan,var(--primary-color,var(--primary,#3987df)));--lib-dd-border:rgba(30,90,150,.22);--lib-dd-surface:rgba(255,255,255,.88)}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden){-webkit-appearance:none!important;appearance:none!important;min-height:42px;border:1px solid var(--lib-dd-border)!important;border-radius:14px!important;padding:10px 14px 10px 38px!important;background-color:var(--lib-dd-surface)!important;color:inherit!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 5px 16px rgba(20,40,70,.07)!important;backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);font:inherit;transition:border-color .2s ease,box-shadow .2s ease;cursor:pointer}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):focus,select:not([hidden]):not([aria-hidden="true"]):not(.hidden):hover{border-color:color-mix(in srgb,var(--lib-dd-accent) 62%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--lib-dd-accent) 13%,transparent),0 8px 22px rgba(20,40,70,.10)!important;outline:none!important}
+select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#20242c}
+</style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
