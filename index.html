@@ -373,6 +373,42 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   margin:0;padding:0;line-height:14px;
   text-align:center;text-align-last:center;direction:rtl;white-space:nowrap;
 }
+
+/* فیزیک و مدار: جلد مستقل در جایگاه خالی ردیف دوم؛ نماد بالاتر و عنوان کوتاه دوخطی */
+.second-library-book.physics-electronics{
+  left:76.0%;top:28.2%;width:13.5%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.physics-electronics .book-emblem{
+  position:absolute;top:3px;left:50%;right:auto;
+  transform:translateX(-50%);
+  display:block;width:25px;height:25px;min-height:25px;
+  margin:0;padding:0;overflow:hidden;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));
+}
+.second-library-book.physics-electronics .physics-icon{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+}
+.second-library-book.physics-electronics .book-title{
+  position:absolute;top:30px;left:2px;right:2px;
+  width:auto;height:30px;max-width:none;max-height:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;margin:0;padding:0;
+  font-size:11px;line-height:14px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:normal;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+.second-library-book.physics-electronics .book-title > span{
+  display:block;flex:0 0 14px;width:100%;height:14px;
+  margin:0;padding:0;line-height:14px;
+  text-align:center;text-align-last:center;direction:rtl;white-space:nowrap;
+}
+@media(max-width:380px){
+  .second-library-book.physics-electronics .book-emblem{top:3px;width:23px;height:23px;min-height:23px}
+  .second-library-book.physics-electronics .book-title{top:28px;font-size:10px;line-height:13px}
+}
+
 /* دانشنامه سنگ‌شناسی: نماد بلور سه‌بعدی و عنوان دوخطی با همان چینش جلدهای تأییدشده */
 .second-library-book.geology-atlas{
   left:60.1%;top:28.2%;width:13.5%;height:8.7%;
@@ -1107,6 +1143,31 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
         </svg>
       </span>
       <span class="book-title"><span>دانشنامه</span><span>سنگ‌شناسی</span></span></button>
+    <button class="second-library-book physics-electronics" type="button" aria-label="فیزیک و مدار" onclick="openBook(28)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="physics-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="physicsChip" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8ffff"/>
+              <stop offset=".38" stop-color="#8bd8f5"/>
+              <stop offset=".72" stop-color="#347fc1"/>
+              <stop offset="1" stop-color="#183b78"/>
+            </linearGradient>
+            <linearGradient id="physicsBolt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3bd"/>
+              <stop offset="1" stop-color="#e6a23c"/>
+            </linearGradient>
+          </defs>
+          <rect x="14" y="13" width="36" height="38" rx="7" fill="url(#physicsChip)" stroke="#e1f7ff" stroke-width="2"/>
+          <rect x="20" y="19" width="24" height="26" rx="4" fill="#163d70" stroke="#bcecff" stroke-width="1.5"/>
+          <g stroke="#c9f2ff" stroke-width="2.4" stroke-linecap="round">
+            <path d="M22 7v6M32 7v6M42 7v6M22 51v6M32 51v6M42 51v6M8 22h6M8 32h6M8 42h6M50 22h6M50 32h6M50 42h6"/>
+          </g>
+          <path d="m34 20-9 14h7l-2 10 10-16h-7l1-8Z" fill="url(#physicsBolt)" stroke="#fff4c9" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M17 16h30" stroke="#fff" stroke-width="1.5" opacity=".65"/>
+        </svg>
+      </span>
+      <span class="book-title"><span>فیزیک و</span><span>مدار</span></span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1270,7 +1331,8 @@ const books = [
   { name: "اطلس آناتومی", url: "https://masoud73d.github.io/human-anatomy/" },
   { name: "اطلس جامع کیهان", url: "https://masoud73d.github.io/cosmos/" },
   { name: "اطلس تاریخ جهان", url: "https://masoud73d.github.io/tarikh/" },
-  { name: "دانشنامه سنگ‌شناسی", url: "https://masoud73d.github.io/sang-shenasi/" }
+  { name: "دانشنامه سنگ‌شناسی", url: "https://masoud73d.github.io/sang-shenasi/" },
+  { name: "فیزیک و مدار", url: "https://masoud73d.github.io/physics-and-electronic/" }
 ];
 
 let activeUrl = "";
