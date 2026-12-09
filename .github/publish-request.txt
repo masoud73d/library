@@ -1,2 +1,3 @@
 Publish repaired QR, OCR and color tools.
 Fix step-by-step Android Back navigation in embedded tools [publish-apk]
+Publish physics and electronics lab offline sync [publish-apk]
