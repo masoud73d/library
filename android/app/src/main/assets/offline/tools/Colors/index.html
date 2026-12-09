@@ -992,7 +992,13 @@ function showPage(name){
   const nav=document.querySelector('[data-page="'+name+'"]');
   if(nav) nav.classList.add('active');
 
-  if(name==='harmony') buildHarmonies();
+  // Render each data-heavy page when it is opened; a failure in one
+  // section must never prevent the other sections from appearing.
+  try{
+    if(name==='harmony') buildHarmonies();
+    if(name==='library') renderLibrary();
+    if(name==='palettes') renderPresets();
+  }catch(error){ console.error('Color Studio page render failed:',name,error); }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1386,11 +1392,47 @@ function renderHomePalette(){
   `).join('');
 }
 
-setupMixer();
-buildHarmonies();
-renderLibrary();
-renderPresets();
-renderHomePalette();
+function initializeColorStudio(){
+  const safely=(label,fn)=>{
+    try{fn();}
+    catch(error){console.error('Color Studio initialization failed:',label,error);}
+  };
+
+  safely('mixer',setupMixer);
+
+  safely('harmony',()=>{
+    const picker=$('harmonyColor');
+    if(picker){
+      picker.addEventListener('input',buildHarmonies);
+      picker.addEventListener('change',buildHarmonies);
+    }
+    buildHarmonies();
+  });
+
+  safely('library',()=>{
+    const search=$('colorSearch');
+    if(search) search.addEventListener('input',()=>{libraryPage=0;renderLibrary();});
+    const filters=$('libraryFilters');
+    if(filters) filters.addEventListener('click',event=>{
+      const chip=event.target.closest('[data-filter]');
+      if(!chip)return;
+      activeFilter=chip.dataset.filter||'all';
+      filters.querySelectorAll('.chip').forEach(item=>item.classList.toggle('active',item===chip));
+      libraryPage=0;
+      renderLibrary();
+    });
+    renderLibrary();
+  });
+
+  safely('palettes',renderPresets);
+  safely('home palette',renderHomePalette);
+}
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',initializeColorStudio,{once:true});
+}else{
+  initializeColorStudio();
+}
 </script>
 </body>
 </html>
