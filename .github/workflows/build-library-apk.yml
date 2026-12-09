@@ -1,5 +1,5 @@
 name: Build Library APK
-# Publish the verified Animal Encyclopedia persistent-cache update [publish-apk]
+# Publish expanded color atlas and repair studio shortcuts [publish-apk]
 # Release includes the origin-scoped native speech bridge, full Moein dataset, and GPLv2 source license.
 
 on:
