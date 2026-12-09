@@ -1621,8 +1621,8 @@ function openBook(index) {
   // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 28) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi"];
+    if (window.AndroidApp && index >= 0 && index < 29) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
