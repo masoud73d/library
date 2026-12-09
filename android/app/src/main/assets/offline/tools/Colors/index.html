@@ -1176,9 +1176,9 @@ function buildHarmonies(){
     `;
   }).join('');
 }
-$('harmonyColor').addEventListener('input',buildHarmonies);
-$('harmonyColor').addEventListener('change',buildHarmonies);
-buildHarmonies();
+/* Harmony initialization is deferred until the color-name tables below exist.
+   Calling buildHarmonies here triggers the hueFamilies temporal-dead-zone error,
+   which aborts the whole script and leaves all three data-driven pages empty. */
 
 const hueFamilies=[
   {key:'red',fa:'قرمز',en:'red',min:345,max:360},{key:'red',fa:'قرمز',en:'red',min:0,max:12},
