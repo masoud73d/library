@@ -679,6 +679,44 @@ input[type=color]{
  .preset-colors button span{font-size:10px}
 }
 
+
+/* MASOUD_SWATCH_LABELS_ROTATED_AND_COLOR_LOCK_V2 */
+.harmony-strip button.harmony-swatch,
+.preset-colors button{
+  position:relative!important;
+  overflow:hidden!important;
+  background-image:none!important;
+  background-color:var(--swatch-color)!important;
+  color:var(--swatch-ink)!important;
+}
+.harmony-strip button.harmony-swatch .swatch-label-sideways,
+.preset-colors button .swatch-label-sideways{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:132px!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  color:inherit!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.24)!important;
+  transform:translate(-50%,-50%) rotate(-90deg)!important;
+  transform-origin:center!important;
+}
+@media(max-width:700px){
+  .harmony-strip button.harmony-swatch .swatch-label-sideways,
+  .preset-colors button .swatch-label-sideways{font-size:10px!important;max-width:124px!important}
+}
+
 </style>
 
 <style id="library-unified-dropdown-theme">
@@ -1205,7 +1243,7 @@ function buildHarmonies(){
   grid.innerHTML=sets.map(set=>{
     const swatches=set.colors.map(color=>{
       const name=describeColor(color).fa;
-      return `<button type="button" class="harmony-swatch" title="${name} — ${color}" aria-label="کپی ${name} ${color}" style="--swatch-color:${color};--swatch-ink:${contrastText(color)};background-color:${color};color:${contrastText(color)}" onclick="copyText('${color}')"><span>${name}</span></button>`;
+      return `<button type="button" class="harmony-swatch" title="${name} — ${color}" aria-label="کپی ${name} ${color}" style="--swatch-color:${color};--swatch-ink:${contrastText(color)};background:${color} !important;background-image:none !important;color:${contrastText(color)} !important" onclick="copyText('${color}')"><span class="swatch-label-sideways">${name}</span></button>`;
     }).join('');
     const labels=set.colors.map(color=>{
       const name=describeColor(color).fa;
@@ -1417,7 +1455,7 @@ function renderPresets(){
     <div class="preset">
       <h3>${p.name}</h3>
       <div class="preset-colors">
-        ${p.colors.map(c=>{const name=describeColor(c).fa;return `<button title="${name} — ${c}" aria-label="${name} ${c}" style="--swatch-color:${c};--swatch-ink:${contrastText(c)};background-color:${c};color:${contrastText(c)}" onclick="copyText('${c}')"><span>${name}</span></button>`;}).join('')}
+        ${p.colors.map(c=>{const name=describeColor(c).fa;return `<button title="${name} — ${c}" aria-label="${name} ${c}" style="--swatch-color:${c};--swatch-ink:${contrastText(c)};background:${c} !important;background-image:none !important;color:${contrastText(c)} !important" onclick="copyText('${c}')"><span class="swatch-label-sideways">${name}</span></button>`;}).join('')}
       </div>
       <div class="preset-bottom">
         <span>${p.desc}</span>
