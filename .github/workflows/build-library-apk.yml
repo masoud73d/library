@@ -156,7 +156,7 @@ jobs:
             [cosmos]=d83e267688595b2e5e347571a38f00f8ee5d8640
             [tarikh]=4c5d44ef6ba0087b5a85b62ae7ff887f342d1a02
             [sang-shenasi]=d4f958022b4a1754f2ec11c5cd20e71a90148e2e
-            [physics-and-electronic]=7106af4f21822dd539c473c7d4bbaef0fc6f51e5
+            [physics-and-electronic]=7c2da2bb9dd8aff066b573aa78fa9543b2ecd58f
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
