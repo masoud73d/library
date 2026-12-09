@@ -427,7 +427,7 @@ jobs:
             curl -fLsS "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/$font" -o "$ROOT/vendor/webfonts/$font"
           done
           # Rewrite external library URLs to the bundled copies.
-          sed -i 's#https://cdn.tailwindcss.com#../../vendor/tailwind.js#g' "$ROOT/tools/jadval-tanavobi/index.html" "$ROOT/tools/darooshenas/index.html" "$ROOT/tools/etela-ate-system-/index.html" "$ROOT/tools/azmayeshgah/index.html"
+          sed -i 's#https://cdn.tailwindcss.com#../../vendor/tailwind.js#g' "$ROOT/tools/jadval-tanavobi/index.html" "$ROOT/tools/darooshenas/index.html" "$ROOT/tools/etela-ate-system-/index.html" "$ROOT/tools/azmayeshgah/index.html" "$ROOT/tools/physics-and-electronic/index.html"
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#../../vendor/three.min.js#g' "$ROOT/tools/darooshenas/index.html"
           sed -i 's#https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js#../../vendor/qr-code-styling.js#g; s#https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js#../../vendor/JsBarcode.all.min.js#g; s#https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js#../../vendor/zxing.min.js#g' "$ROOT/tools/Qr.Code/index.html"
 
