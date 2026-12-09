@@ -8,7 +8,7 @@
 <title>استودیوی رنگ</title>
 
 <style>
-500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
 :root{
   --bg:#f7f6f2;
@@ -508,7 +508,41 @@ input[type=color]{
 }
 
 /* MASOUD_VISUAL_REDESIGN_V1 */
-:root{--bg:#f4f0ff;--surface:#fff;--text:#252044;--muted:#77718f;--line:#e4dcfa;--primary:#7656e8;--primary-light:#eee8ff;--shadow:0 12px 34px rgba(66,42,130,.10)}body{background:radial-gradient(circle at 5% 0%,#ffe2f1,transparent 28%),radial-gradient(circle at 95% 10%,#d9f4ff,transparent 30%),linear-gradient(135deg,#f8f4ff,#f1f7ff)!important}.sidebar,.content,.panel,.card,.tool-card{box-shadow:0 14px 36px #5b45a015!important;border-color:#e3dafa!important}.nav-btn.active{background:linear-gradient(100deg,#eee8ff,#ffe8f3)!important;color:#6848d4!important}.btn:not(.btn-light):not(.btn-outline){background:linear-gradient(110deg,#7957ed,#d45da8);color:white;border:0}
+:root{--bg:#f4f0ff;--surface:#fff;--text:#252044;--muted:#77718f;--line:#e4dcfa;--primary:#7656e8;--primary-light:#eee8ff;--shadow:0 12px 34px rgba(66,42,130,.10)}body{background:radial-gradient(circle at 5% 0%,#ffe2f1,transparent 28%),radial-gradient(circle at 95% 10%,#d9f4ff,transparent 30%),linear-gradient(135deg,#f8f4ff,#f1f7ff)!important}.sidebar,.content,.panel,.card,.tool-card{box-shadow:0 14px 36px #5b45a015!important;border-color:#e3dafa!important}.nav-btn.active{background:linear-gradient(100deg,#eee8ff,#ffe8f3)!important;color:#6848d4!important}button,.primary{background:linear-gradient(110deg,#7957ed,#d45da8)!important;color:white!important;border:0!important}
+
+/* MASOUD_COLOR_STUDIO_EXPANSION_V2 */
+.stat-action{width:100%;font:inherit;text-align:center;color:var(--text);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.stat-action:hover{transform:translateY(-3px);box-shadow:0 12px 25px #7656e822}
+.stat-action:active{transform:scale(.98)}
+.library-item{width:100%;font:inherit;text-align:right;color:var(--text);border:1px solid var(--line)}
+.library-en{display:block;color:#8a829e;font-size:10px;direction:ltr;text-align:left;overflow-wrap:anywhere;min-height:16px}
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted)}
+.catalog-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.selected-color{display:grid;grid-template-columns:100px minmax(0,1fr) 110px;gap:14px;align-items:center;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.selected-swatch{height:112px;border-radius:12px;border:1px solid #0001}
+.selected-info{min-width:0}
+.selected-info>strong{display:block;font-size:16px}
+.selected-en{display:block;color:var(--muted);font-size:11px;margin:2px 0 9px}
+.selected-codes{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:10px;color:var(--muted)}
+.selected-codes b{color:var(--text)}
+.selected-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.selected-actions .btn{padding:7px 10px;font-size:11px}
+.complement-box{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:11px}
+.complement-swatch{width:65px;height:55px;border-radius:10px;border:1px solid #0002;cursor:pointer}
+.complement-box small{font-size:10px;color:var(--muted);direction:ltr}
+@media(max-width:520px){.selected-color{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}.selected-swatch{height:86px}.complement-box{grid-column:1/-1;flex-direction:row;justify-content:center}.complement-swatch{width:45px;height:36px}.selected-info>strong{font-size:13px}.selected-codes{font-size:9px}}
+
+</style>
+
+<style id="library-unified-dropdown-theme">
+/* Library unified themed dropdowns — visual standard based on Physics & Electronics */
+:root{--lib-dd-accent:var(--accent-cyan,var(--primary-color,var(--primary,#3987df)));--lib-dd-border:rgba(30,90,150,.22);--lib-dd-surface:rgba(255,255,255,.88)}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab){-webkit-appearance:none!important;appearance:none!important;min-height:42px;border:1px solid var(--lib-dd-border)!important;border-radius:14px!important;padding:10px 14px 10px 38px!important;background-color:var(--lib-dd-surface)!important;color:inherit!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 5px 16px rgba(20,40,70,.07)!important;backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);font:inherit;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;cursor:pointer}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab):focus,select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab):hover{border-color:color-mix(in srgb,var(--lib-dd-accent) 62%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--lib-dd-accent) 13%,transparent),0 8px 22px rgba(20,40,70,.10)!important;outline:none!important}
+select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#20242c}.dark select:not([hidden]):not([aria-hidden="true"]) option,body.dark select:not([hidden]):not([aria-hidden="true"]) option,[data-theme="dark"] select:not([hidden]):not([aria-hidden="true"]) option{background:#242426;color:#f2f2f7}
+#categoryDropdownTrigger,#categoryMenuToggle,#hubCategoryMenuToggle,[aria-haspopup="listbox"]{border-radius:14px!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.09);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+#categoryDropdownMenu,#categoryMenuPanel,#hubCategoryMenuPanel,[role="listbox"]{border-radius:14px!important;border:1px solid rgba(120,150,190,.22)!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){select,#categoryDropdownTrigger,#categoryMenuToggle,#hubCategoryMenuToggle{transition:none!important}}
 </style>
 </head>
 
@@ -566,21 +600,21 @@ input[type=color]{
         </div>
 
         <div class="mini-stats">
-          <div class="stat">
+          <button type="button" class="stat stat-action" onclick="showPage('mix')" aria-label="باز کردن ابزار ترکیب رنگ">
             <div class="stat-icon">🎨</div>
             <strong>ترکیب رنگ</strong>
             <span>ساخت رنگ دلخواه</span>
-          </div>
-          <div class="stat">
+          </button>
+          <button type="button" class="stat stat-action" onclick="showPage('harmony')" aria-label="باز کردن ابزار هارمونی رنگ">
             <div class="stat-icon">🌈</div>
             <strong>هارمونی</strong>
             <span>رنگ‌های هماهنگ</span>
-          </div>
-          <div class="stat">
+          </button>
+          <button type="button" class="stat stat-action" onclick="showPage('palettes')" aria-label="باز کردن پالت‌های آماده">
             <div class="stat-icon">🧩</div>
             <strong>پالت آماده</strong>
             <span>ایده برای طراحی</span>
-          </div>
+          </button>
         </div>
 
         <div class="card">
@@ -656,7 +690,11 @@ input[type=color]{
 
           <div class="result-panel">
             <div class="result-row">
-              <span class="result-name">رنگ نهایی</span>
+              <span class="result-name">نام رنگ نهایی</span>
+              <strong class="result-value" id="mixName" dir="rtl">بنفش</strong>
+            </div>
+            <div class="result-row">
+              <span class="result-name">کد HEX</span>
               <span class="result-value" id="mixHex">#800080</span>
             </div>
             <div class="swatch" id="mixPreview" style="background:#800080"></div>
@@ -710,18 +748,26 @@ input[type=color]{
         <div class="card">
           <input class="field" id="colorSearch" type="search" placeholder="جست‌وجو بر اساس نام یا کد رنگ...">
 
+          <p class="card-desc" id="catalogCount">بیش از ۱۱ هزار طیف رنگی؛ همراه با نام فارسی، نام انگلیسی و کد HEX.</p>
           <div class="filter-row" id="libraryFilters">
-            <button class="chip active" data-filter="all">همه</button>
+            <button class="chip active" data-filter="all">همه رنگ‌ها</button>
             <button class="chip" data-filter="red">قرمز</button>
             <button class="chip" data-filter="orange">نارنجی</button>
             <button class="chip" data-filter="yellow">زرد</button>
             <button class="chip" data-filter="green">سبز</button>
+            <button class="chip" data-filter="teal">سبزآبی</button>
+            <button class="chip" data-filter="cyan">فیروزه‌ای</button>
             <button class="chip" data-filter="blue">آبی</button>
+            <button class="chip" data-filter="indigo">نیلی</button>
             <button class="chip" data-filter="purple">بنفش</button>
+            <button class="chip" data-filter="magenta">ارغوانی</button>
+            <button class="chip" data-filter="pink">صورتی</button>
             <button class="chip" data-filter="neutral">خنثی</button>
           </div>
 
           <div class="color-library" id="colorLibrary"></div>
+          <div class="selected-color" id="selectedColor" hidden></div>
+          <div class="catalog-pagination" id="catalogPagination"></div>
         </div>
       </section>
 
@@ -961,6 +1007,7 @@ function updateMixer(){
   $('code1').textContent=c1.toUpperCase();
   $('code2').textContent=c2.toUpperCase();
   $('ratioText').textContent=Math.round(ratio*100)+'%';
+  $('mixName').textContent=describeColor(hex).fa;
   $('mixHex').textContent=hex;
   $('mixRgb').textContent=`rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(bl)})`;
   $('mixHsl').textContent=`hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
@@ -1015,71 +1062,180 @@ function buildHarmonies(){
 
 $('harmonyColor').addEventListener('input',buildHarmonies);
 
-const libraryColors=[
-  {name:'قرمز اصلی',hex:'#FF0000',cat:'red'},
-  {name:'قرمز تیره',hex:'#9F1239',cat:'red'},
-  {name:'صورتی',hex:'#EC4899',cat:'red'},
-  {name:'مرجانی',hex:'#FF7F6A',cat:'red'},
-  {name:'نارنجی',hex:'#F97316',cat:'orange'},
-  {name:'هلویی',hex:'#FDBA9A',cat:'orange'},
-  {name:'کهربایی',hex:'#D97706',cat:'orange'},
-  {name:'زرد اصلی',hex:'#FFFF00',cat:'yellow'},
-  {name:'زرد طلایی',hex:'#EAB308',cat:'yellow'},
-  {name:'لیمویی',hex:'#D9E650',cat:'yellow'},
-  {name:'سبز زیتونی',hex:'#808000',cat:'green'},
-  {name:'سبز جنگلی',hex:'#166534',cat:'green'},
-  {name:'سبز نعنایی',hex:'#6EE7B7',cat:'green'},
-  {name:'سبز زمردی',hex:'#10B981',cat:'green'},
-  {name:'فیروزه‌ای',hex:'#06B6D4',cat:'blue'},
-  {name:'آبی آسمانی',hex:'#38BDF8',cat:'blue'},
-  {name:'آبی اصلی',hex:'#0000FF',cat:'blue'},
-  {name:'سرمه‌ای',hex:'#1E3A8A',cat:'blue'},
-  {name:'بنفش',hex:'#8B5CF6',cat:'purple'},
-  {name:'یاسی',hex:'#C4B5FD',cat:'purple'},
-  {name:'ارغوانی',hex:'#A21CAF',cat:'purple'},
-  {name:'قهوه‌ای',hex:'#92400E',cat:'neutral'},
-  {name:'کرم',hex:'#F5E6CA',cat:'neutral'},
-  {name:'خاکستری',hex:'#9CA3AF',cat:'neutral'},
-  {name:'ذغالی',hex:'#374151',cat:'neutral'},
-  {name:'سفید',hex:'#FFFFFF',cat:'neutral'},
-  {name:'مشکی',hex:'#000000',cat:'neutral'}
+const hueFamilies=[
+  {key:'red',fa:'قرمز',en:'red',min:345,max:360},{key:'red',fa:'قرمز',en:'red',min:0,max:12},
+  {key:'pink',fa:'صورتی',en:'pink',min:333,max:345},{key:'magenta',fa:'ارغوانی',en:'magenta',min:310,max:333},
+  {key:'purple',fa:'بنفش',en:'purple',min:275,max:310},{key:'indigo',fa:'نیلی',en:'indigo',min:250,max:275},
+  {key:'blue',fa:'آبی',en:'blue',min:205,max:250},{key:'cyan',fa:'فیروزه‌ای',en:'cyan',min:180,max:205},
+  {key:'teal',fa:'سبزآبی',en:'teal',min:165,max:180},{key:'green',fa:'سبز',en:'green',min:95,max:165},
+  {key:'yellow',fa:'زرد',en:'yellow',min:48,max:65},{key:'orange',fa:'نارنجی',en:'orange',min:25,max:48},
+  {key:'red',fa:'قرمز',en:'red',min:12,max:25}
+];
+const toneLevels=[
+  {s:35,fa:'خاکستری‌گون',en:'muted'},{s:55,fa:'ملایم',en:'soft'},
+  {s:75,fa:'زنده',en:'vivid'},{s:95,fa:'اشباع',en:'saturated'}
+];
+const lightLevels=[
+  {l:15,fa:'بسیار تیره',en:'very dark'},{l:25,fa:'تیره',en:'dark'},
+  {l:35,fa:'سایه‌دار',en:'deep'},{l:45,fa:'معمولی',en:'medium'},
+  {l:55,fa:'روشن',en:'light'},{l:65,fa:'روشن‌تر',en:'bright'},
+  {l:75,fa:'پاستلی',en:'pastel'},{l:85,fa:'بسیار روشن',en:'very light'}
 ];
 
-let activeFilter='all';
-
-function renderLibrary(){
-  const query=$('colorSearch').value.trim().toLowerCase();
-
-  const filtered=libraryColors.filter(c=>{
-    const matchCat=activeFilter==='all'||c.cat===activeFilter;
-    const matchQuery=c.name.toLowerCase().includes(query)||
-      c.hex.toLowerCase().includes(query)||
-      c.cat.toLowerCase().includes(query);
-
-    return matchCat&&matchQuery;
-  });
-
-  $('colorLibrary').innerHTML=filtered.length
-    ?filtered.map(c=>`
-      <div class="library-item" onclick="copyText('${c.hex}')">
-        <div class="library-color" style="background:${c.hex}"></div>
-        <strong>${c.name}</strong>
-        <small>${c.hex}</small>
-      </div>
-    `).join('')
-    :'<div class="empty">رنگی با این مشخصات پیدا نشد.</div>';
+function familyForHue(h){
+  const hue=((h%360)+360)%360;
+  return hueFamilies.find(f=>f.min<=hue&&hue<f.max)||hueFamilies[0];
+}
+function describeColor(hex){
+  const {h,s,l}=hexToHsl(hex);
+  if(s<8){
+    if(l<8)return {fa:'مشکی',en:'Black',cat:'neutral'};
+    if(l>94)return {fa:'سفید',en:'White',cat:'neutral'};
+    const level=l<25?'ذغالی':l<42?'خاکستری تیره':l<58?'خاکستری':l<78?'خاکستری روشن':'نقره‌ای';
+    const eng=l<25?'charcoal':l<42?'dark gray':l<58?'gray':l<78?'light gray':'silver';
+    return {fa:level,en:eng,cat:'neutral'};
+  }
+  const f=familyForHue(h);
+  const tone=s<45?'خاکستری‌گون':s<65?'ملایم':s<85?'زنده':'اشباع';
+  const light=l<20?'بسیار تیره':l<30?'تیره':l<40?'سایه‌دار':l<50?'میانه':l<60?'روشن':l<70?'درخشان':l<80?'پاستلی':'بسیار روشن';
+  const toneEn=s<45?'muted':s<65?'soft':s<85?'vivid':'saturated';
+  const lightEn=l<20?'very dark':l<30?'dark':l<40?'deep':l<50?'medium':l<60?'light':l<70?'bright':l<80?'pastel':'very light';
+  return {fa:f.fa+' '+light+' '+tone,en:lightEn+' '+toneEn+' '+f.en,cat:f.key};
 }
 
-$('colorSearch').addEventListener('input',renderLibrary);
+/* نام‌های شناخته‌شده در کنار طیف‌های الگوریتمی؛ کدها همیشه با نام رنگ نمایش داده می‌شوند. */
+const namedColorSeeds=[
+  ['قرمز اصلی','Primary red','#FF0000','red'],['قرمز آتشین','Fire red','#E32636','red'],
+  ['قرمز گوجه‌ای','Tomato red','#FF6347','red'],['قرمز گیلاسی','Cherry red','#DE3163','red'],
+  ['قرمز یاقوتی','Ruby red','#9B111E','red'],['زرشکی','Burgundy','#800020','red'],
+  ['عنابی','Maroon','#800000','red'],['قرمز آجری','Brick red','#CB4154','red'],
+  ['قرمز شرابی','Wine red','#722F37','red'],['قرمز مرجانی','Coral red','#FF7F50','red'],
+  ['صورتی','Pink','#FFC0CB','pink'],['صورتی چرک','Dusty pink','#DCAE96','pink'],
+  ['صورتی چرکین','Dusty rose','#C08081','pink'],['صورتی پاستلی','Pastel pink','#F8C8DC','pink'],
+  ['سرخابی','Fuchsia','#FF00FF','magenta'],['ارغوانی','Magenta purple','#C71585','magenta'],
+  ['بنفش سلطنتی','Royal purple','#7851A9','purple'],['بنفش بادمجانی','Eggplant purple','#614051','purple'],
+  ['یاسی','Lilac','#C8A2C8','purple'],['اسطوخودوسی','Lavender','#E6E6FA','purple'],
+  ['نیلی','Indigo','#4B0082','indigo'],['آبی اصلی','Primary blue','#0000FF','blue'],
+  ['آبی کاربنی','Cobalt blue','#0047AB','blue'],['آبی لاجوردی','Azure blue','#007FFF','blue'],
+  ['آبی فیروزه‌ای','Turquoise blue','#40E0D0','cyan'],['آبی آسمانی','Sky blue','#87CEEB','blue'],
+  ['آبی نفتی','Petroleum blue','#005F6B','teal'],['سرمه‌ای','Navy','#000080','blue'],
+  ['آبی دریایی','Ocean blue','#006994','blue'],['آبی یخی','Ice blue','#D6F1F5','cyan'],
+  ['سبز اصلی','Primary green','#00A651','green'],['سبز زمردی','Emerald','#50C878','green'],
+  ['سبز یشمی','Jade green','#00A86B','green'],['سبز زیتونی','Olive','#808000','green'],
+  ['سبز ارتشی','Army green','#4B5320','green'],['سبز جنگلی','Forest green','#228B22','green'],
+  ['سبز نعنایی','Mint green','#98FF98','green'],['سبز پسته‌ای','Pistachio','#93C572','green'],
+  ['سبز لیمویی','Lime green','#32CD32','green'],['سبز سدری','Cedar green','#6B8E23','green'],
+  ['فیروزه‌ای','Turquoise','#40E0D0','cyan'],['سبزآبی','Teal','#008080','teal'],
+  ['زرد اصلی','Primary yellow','#FFFF00','yellow'],['زرد لیمویی','Lemon yellow','#FFF44F','yellow'],
+  ['طلایی','Gold','#FFD700','yellow'],['خردلی','Mustard','#FFDB58','yellow'],
+  ['زعفرانی','Saffron','#F4C430','yellow'],['کاهی','Straw','#E4D96F','yellow'],
+  ['نارنجی','Orange','#FFA500','orange'],['نارنجی سوخته','Burnt orange','#CC5500','orange'],
+  ['کهربایی','Amber','#FFBF00','orange'],['هلویی','Peach','#FFE5B4','orange'],
+  ['مسی','Copper','#B87333','orange'],['آجری','Terracotta','#E2725B','orange'],
+  ['قهوه‌ای','Brown','#964B00','neutral'],['شکلاتی','Chocolate','#7B3F00','neutral'],
+  ['کاراملی','Caramel','#C68E17','neutral'],['کرم','Cream','#FFFDD0','neutral'],
+  ['استخوانی','Ivory','#FFFFF0','neutral'],['بژ','Beige','#F5F5DC','neutral'],
+  ['خاکستری','Gray','#808080','neutral'],['نقره‌ای','Silver','#C0C0C0','neutral'],
+  ['ذغالی','Charcoal','#36454F','neutral'],['مشکی','Black','#000000','neutral'],
+  ['سفید','White','#FFFFFF','neutral']
+];
 
-document.querySelectorAll('#libraryFilters .chip').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('#libraryFilters .chip').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter=btn.dataset.filter;
-    renderLibrary();
+const libraryColors=[];
+const seenColorHex=new Set();
+function addCatalogColor(item){
+  const hex=item.hex.toUpperCase();
+  if(seenColorHex.has(hex))return;
+  seenColorHex.add(hex);
+  libraryColors.push({...item,hex});
+}
+namedColorSeeds.forEach(([name,enName,hex,cat])=>addCatalogColor({name,enName,hex,cat,kind:'named'}));
+for(let h=0;h<360;h++){
+  const family=familyForHue(h);
+  toneLevels.forEach(tone=>{
+    lightLevels.forEach(light=>{
+      const hex=hslToHex(h,tone.s,light.l);
+      addCatalogColor({
+        name:family.fa+' '+light.fa+' '+tone.fa+' · '+h+'°',
+        enName:light.en+' '+tone.en+' '+family.en+' · '+h+'°',
+        hex,cat:family.key,kind:'spectrum',hue:h
+      });
+    });
   });
-});
+}
+for(let l=0;l<=100;l+=5){
+  const hex=hslToHex(0,0,l);
+  const d=describeColor(hex);
+  addCatalogColor({name:d.fa,enName:d.en,hex,cat:'neutral',kind:'neutral'});
+}
+
+
+let activeFilter='all';
+let libraryPage=0;
+const LIBRARY_PAGE_SIZE=60;
+let currentLibraryResults=[];
+
+function selectLibraryColor(hex){
+  const known=libraryColors.find(c=>c.hex===hex);
+  const color=known||{hex,name:describeColor(hex).fa,enName:describeColor(hex).en};
+  const {h,s,l}=hexToHsl(hex);
+  const complement=hslToHex(h+180,s,l);
+  const complementName=describeColor(complement);
+  const rgb=hexToRgb(hex);
+  const box=$('selectedColor');
+  box.hidden=false;
+  box.innerHTML=`
+    <div class="selected-swatch" style="background:${hex}"></div>
+    <div class="selected-info">
+      <strong>${color.name}</strong>
+      <span class="selected-en" dir="ltr">${color.enName||describeColor(hex).en}</span>
+      <div class="selected-codes"><span>HEX: <b dir="ltr">${hex}</b></span><span>RGB: <b dir="ltr">${rgb.r}, ${rgb.g}, ${rgb.b}</b></span><span>HSL: <b dir="ltr">${h}, ${s}%, ${l}%</b></span></div>
+      <div class="selected-actions">
+        <button class="btn" onclick="copyText('${hex}')">کپی کد رنگ</button>
+        <button class="btn btn-outline" onclick="copyText('${color.name}')">کپی نام فارسی</button>
+      </div>
+    </div>
+    <div class="complement-box"><span>رنگ مکمل</span><div class="complement-swatch" style="background:${complement}" onclick="selectLibraryColor('${complement}')"></div><b>${complementName.fa}</b><small dir="ltr">${complement}</small></div>
+  `;
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderLibrary(){
+  const query=$('colorSearch').value.trim().toLocaleLowerCase();
+  currentLibraryResults=libraryColors.filter(c=>{
+    const d=describeColor(c.hex);
+    const matchCat=activeFilter==='all'||c.cat===activeFilter;
+    const searchable=(c.name+' '+(c.enName||'')+' '+c.hex+' '+c.cat+' '+d.fa+' '+d.en).toLocaleLowerCase();
+    return matchCat&&(!query||searchable.includes(query));
+  });
+  const total=currentLibraryResults.length;
+  const pages=Math.max(1,Math.ceil(total/LIBRARY_PAGE_SIZE));
+  libraryPage=Math.min(libraryPage,pages-1);
+  const visible=currentLibraryResults.slice(libraryPage*LIBRARY_PAGE_SIZE,(libraryPage+1)*LIBRARY_PAGE_SIZE);
+  $('catalogCount').textContent=query
+    ? total.toLocaleString('fa-IR')+' رنگ پیدا شد؛ نام فارسی، نام انگلیسی و کد HEX هر رنگ نمایش داده می‌شود.'
+    : libraryColors.length.toLocaleString('fa-IR')+' رنگ و طیف قابل جست‌وجو؛ شامل رنگ‌های نام‌گذاری‌شده و طیف‌های محاسباتی.';
+  $('colorLibrary').innerHTML=visible.length
+    ?visible.map(c=>`
+      <button type="button" class="library-item" onclick="selectLibraryColor('${c.hex}')" aria-label="${c.name} ${c.hex}">
+        <div class="library-color" style="background:${c.hex}"></div>
+        <strong>${c.name}</strong>
+        <span class="library-en" dir="ltr">${c.enName||describeColor(c.hex).en}</span>
+        <small>${c.hex}</small>
+      </button>
+    `).join('')
+    :'<div class="empty">رنگی با این مشخصات پیدا نشد.</div>';
+  $('catalogPagination').innerHTML=pages>1?`
+    <button class="btn btn-light" onclick="changeLibraryPage(-1)" ${libraryPage===0?'disabled':''}>صفحه قبل</button>
+    <span>صفحه ${(libraryPage+1).toLocaleString('fa-IR')} از ${pages.toLocaleString('fa-IR')}</span>
+    <button class="btn btn-light" onclick="changeLibraryPage(1)" ${libraryPage>=pages-1?'disabled':''}>صفحه بعد</button>
+  `:'';
+}
+function changeLibraryPage(delta){
+  const pages=Math.max(1,Math.ceil(currentLibraryResults.length/LIBRARY_PAGE_SIZE));
+  libraryPage=Math.max(0,Math.min(pages-1,libraryPage+delta));
+  renderLibrary();
+  $('colorLibrary').scrollIntoView({behavior:'smooth',block:'start'});
+}
 
 const presets=[
   {name:'غروب تابستانی',desc:'گرم و پرانرژی',colors:['#FF6B6B','#FFA36C','#FFD56F','#939B62','#5B8266']},
@@ -1123,34 +1279,6 @@ buildHarmonies();
 renderLibrary();
 renderPresets();
 renderHomePalette();
-
-/* MASOUD_ANDROID_INTERACTION_FIX */
-document.addEventListener('click', event => {
-  const nav = event.target.closest('.nav-btn[data-page]');
-  if (nav) {
-    event.preventDefault();
-    showPage(nav.dataset.page);
-    return;
-  }
-  const swatch = event.target.closest('.temp-colors span');
-  if (swatch) {
-    const color = getComputedStyle(swatch).backgroundColor;
-    const match = color.match(/\d+/g);
-    if (match && match.length >= 3) {
-      copyText(rgbToHex(Number(match[0]), Number(match[1]), Number(match[2])));
-    }
-  }
-});
-document.querySelectorAll('.nav-btn[data-page]').forEach(button => {
-  button.addEventListener('click', () => showPage(button.dataset.page));
-});
-document.querySelectorAll('#color1,#color2,#ratio,#harmonyColor').forEach(control => {
-  control.addEventListener('change', () => {
-    updateMixer();
-    buildHarmonies();
-  });
-});
-
 </script>
 </body>
 </html>
