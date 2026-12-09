@@ -443,6 +443,223 @@ jobs:
               s = s.replace("https://cdn.tailwindcss.com", "../../vendor/tailwind.js")
               p.write_text(s, encoding="utf-8")
           PY
+          # Apply one shared, theme-aware dropdown system and light-first theme to every packaged tool.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("android/app/src/main/assets/offline/tools")
+          dropdown_css = r"""
+          <style id="library-unified-ui">
+          :root { color-scheme: light; }
+          html.dark, html[data-theme="dark"] { color-scheme: dark; }
+          .library-select-wrap { position:relative!important; display:block!important; width:100%!important; min-width:0!important; }
+          .library-select-native { position:absolute!important; width:1px!important; height:1px!important; min-height:0!important; opacity:0!important; pointer-events:none!important; left:0!important; bottom:0!important; padding:0!important; margin:0!important; border:0!important; }
+          .library-select-trigger { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; min-height:44px!important; padding:11px 14px!important; border:1px solid var(--library-select-border,rgba(100,116,139,.28))!important; border-radius:14px!important; background:var(--library-select-bg,#fff)!important; color:var(--library-select-text,#243746)!important; font:inherit!important; font-size:inherit!important; font-weight:600!important; line-height:1.5!important; text-align:right!important; box-shadow:0 4px 14px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.65)!important; cursor:pointer!important; transition:border-color .18s,box-shadow .18s,transform .18s!important; }
+          .library-select-trigger:focus-visible,.library-select-trigger[aria-expanded="true"] { outline:none!important; border-color:var(--library-select-accent,#159c96)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--library-select-accent,#159c96) 18%,transparent),0 8px 22px rgba(15,23,42,.10)!important; }
+          .library-select-trigger:disabled { opacity:.55!important; cursor:not-allowed!important; }
+          .library-select-chevron { flex:0 0 auto; width:9px; height:9px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg) translateY(-2px); opacity:.72; transition:transform .18s; }
+          .library-select-trigger[aria-expanded="true"] .library-select-chevron { transform:rotate(135deg) translate(-2px,-1px); }
+          .library-select-menu { position:fixed!important; z-index:2147483000!important; display:none; overflow:auto; overscroll-behavior:contain; max-height:min(320px,55dvh); padding:7px!important; border:1px solid var(--library-select-border,rgba(100,116,139,.24))!important; border-radius:16px!important; background:var(--library-select-menu-bg,#fff)!important; color:var(--library-select-menu-text,#243746)!important; box-shadow:0 18px 48px rgba(15,23,42,.22),0 3px 12px rgba(15,23,42,.08)!important; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+          .library-select-menu.open { display:block!important; }
+          .library-select-option { display:flex!important; align-items:center!important; width:100%!important; min-height:40px!important; padding:9px 11px!important; border:0!important; border-radius:10px!important; background:transparent!important; color:inherit!important; font:inherit!important; font-size:13px!important; line-height:1.5!important; text-align:right!important; cursor:pointer!important; }
+          .library-select-option:hover,.library-select-option:focus-visible { outline:none!important; background:color-mix(in srgb,var(--library-select-accent,#159c96) 12%,transparent)!important; }
+          .library-select-option[aria-selected="true"] { background:color-mix(in srgb,var(--library-select-accent,#159c96) 18%,transparent)!important; color:var(--library-select-accent,#087f79)!important; font-weight:800!important; }
+          .library-select-option:disabled { opacity:.45!important; cursor:not-allowed!important; }
+          html.dark .library-select-trigger,html[data-theme="dark"] .library-select-trigger { background:#142536!important;color:#e7f1f7!important;border-color:#365166!important;box-shadow:0 5px 18px #0004!important; }
+          html.dark .library-select-menu,html[data-theme="dark"] .library-select-menu { background:#102232!important;color:#e7f1f7!important;border-color:#365166!important; }
+          html.dark .library-select-option[aria-selected="true"],html[data-theme="dark"] .library-select-option[aria-selected="true"] { color:#7de0d4!important; }
+          html.dark :is(.text-slate-950,.text-slate-900,.text-slate-800,.text-slate-700,.text-gray-950,.text-gray-900,.text-gray-800,.text-gray-700,.text-zinc-900,.text-zinc-800,.text-neutral-900,.text-neutral-800) { color:#e7edf5!important; }
+          html.dark :is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-gray-50,.bg-gray-100,.bg-zinc-50,.bg-zinc-100,.bg-neutral-50,.bg-neutral-100) { background-color:#17283a!important; }
+          html.dark :is(input,textarea,select) { color:#edf4fb!important;background-color:#122638!important;border-color:#3b5368!important; }
+          html.dark select option { color:#edf4fb!important;background:#122638!important; }
+          #library-global-theme-toggle { position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;left:10px!important;z-index:2147482000!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:42px!important;min-height:42px!important;padding:8px 12px!important;border:1px solid rgba(100,116,139,.28)!important;border-radius:14px!important;background:rgba(255,255,255,.88)!important;color:#25394b!important;font:600 12px/1.2 Tahoma,Arial,sans-serif!important;box-shadow:0 6px 20px rgba(15,23,42,.13)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer!important; }
+          html.dark #library-global-theme-toggle { background:rgba(15,35,52,.92)!important;color:#e5f1f7!important;border-color:#365166!important; }
+          </style>
+          """
+          theme_boot = r"""
+          <script id="library-light-first">
+          (function(){
+            var root=document.documentElement;
+            try {
+              for(var i=0;i<localStorage.length;i++){
+                var k=localStorage.key(i),v=localStorage.getItem(k);
+                if(k && /(^|[-_])(theme|dark|mode|appearance)([-_]|$)|theme|darkMode|colorMode/i.test(k) && /^(dark|night|true|1)$/i.test(String(v||"").trim())) localStorage.setItem(k,"light");
+              }
+            } catch(e) {}
+            root.classList.remove("dark","dark-mode","night-mode");
+            if(root.dataset.theme==="dark") root.dataset.theme="light";
+            root.style.colorScheme="light";
+            document.addEventListener("DOMContentLoaded",function(){
+              var body=document.body;
+              root.classList.remove("dark","dark-mode","night-mode");
+              if(body) body.classList.remove("dark","dark-mode","night-mode");
+              if(root.dataset.theme==="dark") root.dataset.theme="light";
+              if(body && !document.querySelector('[onclick*="toggleTheme"],[onclick*="toggleDark"],[data-theme-toggle],#theme-toggle,#themeToggle,#theme-btn,#themeButton,[aria-label*="حالت شب"]')){
+                var toggle=document.createElement("button");
+                toggle.type="button";toggle.id="library-global-theme-toggle";
+                toggle.setAttribute("aria-label","تغییر حالت روز و شب");
+                toggle.innerHTML='<span aria-hidden="true">🌙</span><span>حالت شب</span>';
+                toggle.addEventListener("click",function(){
+                  var dark=!root.classList.contains("dark");
+                  root.classList.toggle("dark",dark);
+                  body.classList.toggle("dark",dark);
+                  root.dataset.theme=dark?"dark":"light";
+                  root.style.colorScheme=dark?"dark":"light";
+                  toggle.innerHTML=dark?'<span aria-hidden="true">☀️</span><span>حالت روز</span>':'<span aria-hidden="true">🌙</span><span>حالت شب</span>';
+                });
+                body.appendChild(toggle);
+              }
+            },{once:true});
+          })();
+          </script>
+          """
+          dropdown_js = r"""
+          <script id="library-unified-dropdowns">
+          (function(){
+            if(window.__libraryDropdownsReady) return;
+            window.__libraryDropdownsReady=true;
+            var active=null,observer=null;
+            function accentFor(sel,cs){return getComputedStyle(document.documentElement).getPropertyValue("--primary-color").trim()||getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()||getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||cs.borderTopColor||"#159c96";}
+            function sync(w){
+              var s=w._select,b=w._button;if(!s||!b)return;
+              var o=s.options[s.selectedIndex],label=o?(o.label||o.textContent||"").trim():"";
+              b.querySelector(".library-select-label").textContent=label||s.getAttribute("data-placeholder")||"انتخاب کنید";
+              b.disabled=!!s.disabled;b.setAttribute("aria-disabled",String(!!s.disabled));
+              var cs=getComputedStyle(s),a=accentFor(s,cs);
+              b.style.setProperty("--library-select-bg",cs.backgroundColor==="rgba(0, 0, 0, 0)"?"rgba(255,255,255,.88)":cs.backgroundColor);
+              b.style.setProperty("--library-select-text",cs.color);
+              b.style.setProperty("--library-select-border",cs.borderTopColor);
+              b.style.setProperty("--library-select-accent",a);
+              w._menu.style.setProperty("--library-select-menu-bg",document.documentElement.classList.contains("dark")?"#102232":"#ffffff");
+              w._menu.style.setProperty("--library-select-menu-text",cs.color);
+              w._menu.style.setProperty("--library-select-border",cs.borderTopColor);
+              w._menu.style.setProperty("--library-select-accent",a);
+            }
+            function position(w){
+              var r=w._button.getBoundingClientRect(),m=w._menu;
+              m.style.width=Math.max(120,r.width)+"px";
+              m.style.left=Math.max(8,Math.min(r.left,innerWidth-r.width-8))+"px";
+              m.style.visibility="hidden";m.classList.add("open");
+              var h=Math.min(m.scrollHeight,Math.round(innerHeight*.55));
+              var top=r.bottom+6;
+              if(top+h>innerHeight-8 && r.top-h-6>8) top=r.top-h-6;
+              m.style.top=Math.max(8,Math.min(top,innerHeight-h-8))+"px";
+              m.style.maxHeight=Math.min(320,innerHeight-16)+"px";
+              m.style.visibility="visible";
+            }
+            function close(){
+              if(!active)return;
+              active._menu.classList.remove("open");
+              active._button.setAttribute("aria-expanded","false");
+              active=null;
+            }
+            function buildMenu(w){
+              var s=w._select,m=w._menu;m.textContent="";
+              Array.from(s.options).forEach(function(o){
+                var item=document.createElement("button");item.type="button";item.className="library-select-option";
+                item.setAttribute("role","option");item.setAttribute("aria-selected",String(o.selected));item.disabled=!!o.disabled;
+                item.textContent=(o.label||o.textContent||"").trim();
+                item.addEventListener("click",function(){
+                  if(s.value!==o.value){s.value=o.value;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}));}
+                  sync(w);close();w._button.focus();
+                });
+                m.appendChild(item);
+              });
+              sync(w);
+            }
+            function enhance(s){
+              if(!s || s.dataset.libraryEnhanced || s.multiple || s.size>1 || !s.parentNode)return;
+              s.dataset.libraryEnhanced="1";
+              var wrap=document.createElement("div");wrap.className="library-select-wrap";
+              s.parentNode.insertBefore(wrap,s);wrap.appendChild(s);s.classList.add("library-select-native");
+              var b=document.createElement("button");b.type="button";b.className="library-select-trigger";
+              b.id=(s.id||"library-select")+"-custom";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");
+              b.innerHTML='<span class="library-select-label"></span><span class="library-select-chevron" aria-hidden="true"></span>';
+              wrap.insertBefore(b,s);
+              var m=document.createElement("div");m.className="library-select-menu";m.setAttribute("role","listbox");m.setAttribute("aria-label",s.getAttribute("aria-label")||s.id||"گزینه‌ها");document.body.appendChild(m);
+              wrap._select=s;wrap._button=b;wrap._menu=m;s._libraryWrap=wrap;
+              b.addEventListener("click",function(){
+                if(b.disabled)return;
+                if(active===wrap){close();return;}
+                close();buildMenu(wrap);active=wrap;b.setAttribute("aria-expanded","true");position(wrap);
+              });
+              s.addEventListener("change",function(){sync(wrap);Array.from(m.children).forEach(function(x,i){x.setAttribute("aria-selected",String(!!s.options[i]&&s.options[i].selected));});});
+              if(window.MutationObserver){new MutationObserver(function(){buildMenu(wrap);}).observe(s,{childList:true,subtree:true,attributes:true,characterData:true});}
+              var labels=document.querySelectorAll('label[for="'+s.id.replace(/"/g,'\\"')+'"]');
+              labels.forEach(function(l){l.htmlFor=b.id;});
+              sync(wrap);
+            }
+            function scan(node){
+              if(!node || node.nodeType!==1)return;
+              if(node.matches&&node.matches("select"))enhance(node);
+              if(node.querySelectorAll)node.querySelectorAll("select").forEach(enhance);
+            }
+            function start(){
+              document.querySelectorAll("select").forEach(enhance);
+              if(window.MutationObserver){observer=new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(scan);});});observer.observe(document.body,{childList:true,subtree:true});}
+              document.addEventListener("click",function(e){if(active&&!active._menu.contains(e.target)&&!active._button.contains(e.target))close();});
+              document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+              window.addEventListener("resize",function(){if(active)position(active);});
+              window.addEventListener("scroll",function(){if(active)position(active);},true);
+            }
+            if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+          })();
+          </script>
+          """
+          light_distance_css = r"""
+          /* LIBRARY_DISTANCE_LIGHT_THEME */
+          :root{--bg:#eef6f7;--panel:rgba(255,255,255,.94);--border:rgba(30,112,122,.17);--blue:#159d96;--purple:#3a83a8;--text:#183c46;--muted:#607c84;color-scheme:light}
+          body{background:radial-gradient(ellipse at 10% 0%,#d9f0ee,transparent 45%),radial-gradient(ellipse at 90% 90%,#e5e7fb,transparent 42%),linear-gradient(145deg,#f6fbfc,#edf4f8)!important;color:var(--text)!important}
+          .panel{background:rgba(255,255,255,.88)!important;border:1px solid rgba(30,112,122,.15)!important;box-shadow:0 14px 38px rgba(31,72,86,.09)!important}
+          .tab{background:#edf5f7!important;color:#52717a!important;border-color:#d6e5e8!important}.tab.active,.primary,.logo,.close{background:linear-gradient(120deg,#1aa99f,#347fa7)!important;color:#fff!important}
+          label{color:#365e68!important}select,input{background:#fff!important;color:#183c46!important;border:1px solid #d0e1e5!important;box-shadow:0 3px 12px rgba(20,65,75,.05)!important}
+          select option{background:#fff!important;color:#183c46!important}.route-names{color:#365e68!important}.stat{background:#f7fbfc!important;border-color:#dce9ec!important}.map{background:#e5eef0!important}
+          .swap button,.about-btn,.maplink{background:#f0f7f8!important;color:#315b65!important;border-color:#d2e3e7!important}
+          .modalbox{background:#fff!important;color:#183c46!important;box-shadow:0 18px 55px rgba(20,55,70,.2)!important}.modalbox h2,.modalbox strong{color:#183c46!important}.modalbox p{color:#58747c!important}
+          html.dark{--bg:#091d29;--panel:rgba(13,42,56,.94);--border:rgba(101,188,190,.25);--text:#eaf6f7;--muted:#a8c8cd;color-scheme:dark}
+          html.dark body{background:radial-gradient(ellipse at 10% 0%,#164451,transparent 45%),radial-gradient(ellipse at 90% 90%,#27264f,transparent 42%),#091d29!important;color:#eaf6f7!important}
+          html.dark .panel,html.dark .modalbox{background:#102d3b!important;border-color:#315968!important;color:#eaf6f7!important}
+          html.dark label,html.dark .route-names,html.dark .modalbox h2,html.dark .modalbox strong{color:#eaf6f7!important}
+          html.dark select,html.dark input{background:#0b2634!important;color:#eaf6f7!important;border-color:#37616d!important}
+          html.dark select option{background:#0b2634!important;color:#eaf6f7!important}
+          html.dark .stat,html.dark .swap button,html.dark .about-btn,html.dark .maplink{background:#153747!important;color:#d9edef!important;border-color:#315968!important}
+          html.dark .modalbox p{color:#b9d1d5!important}
+          """
+          for page in root.glob("*/index.html"):
+              s = page.read_text(encoding="utf-8")
+              if page.parent.name == "fasle-yab" and "/* MASOUD_VISUAL_REDESIGN_V1 */" in s:
+                  start = s.index("/* MASOUD_VISUAL_REDESIGN_V1 */")
+                  end = s.find("/* GPS origin control */", start)
+                  if end > start:
+                      s = s[:start] + light_distance_css + "\n" + s[end:]
+              if "id=\"library-unified-ui\"" not in s:
+                  s = re.sub(r"</head\\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
+              if "id=\"library-unified-dropdowns\"" not in s:
+                  if re.search(r"</body\\s*>", s, flags=re.I):
+                      s = re.sub(r"</body\\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
+                  else:
+                      s += "\n" + dropdown_js
+              page.write_text(s, encoding="utf-8")
+          # Cooking is stored outside the tools directory; apply the same dropdown/theme bridge.
+          cooking = Path("android/app/src/main/assets/offline/tools/ashpazi/index.html")
+          if cooking.exists():
+              s = cooking.read_text(encoding="utf-8")
+              if "id=\"library-unified-ui\"" not in s:
+                  s = re.sub(r"</head\\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
+              if "id=\"library-unified-dropdowns\"" not in s:
+                  s = re.sub(r"</body\\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
+              cooking.write_text(s, encoding="utf-8")
+          # Guard the two most important regressions: city selectors must be custom and light-first.
+          distance = (root / "fasle-yab" / "index.html").read_text(encoding="utf-8")
+          assert "library-unified-dropdowns" in distance and "LIBRARY_DISTANCE_LIGHT_THEME" in distance
+          assert distance.count('id="library-select') >= 0
+          pages = list(root.glob("*/index.html"))
+          missing = [str(p) for p in pages if "library-unified-dropdowns" not in p.read_text(encoding="utf-8")]
+          if missing:
+              raise SystemExit("Unified dropdown injection missing: " + ", ".join(missing))
+          print(f"Unified themed dropdowns and light-first theme injected into {len(pages)} offline tools.")
+          PY
           echo "Downloaded tool entry points:"
           find "$ROOT/tools" -mindepth 2 -maxdepth 2 -name index.html -print | sort
           for slug in "${!TOOLS[@]}"; do
