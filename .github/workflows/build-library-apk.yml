@@ -590,3 +590,4 @@ jobs:
 # Publish the adjusted cosmos cover in the Android app [publish-apk].
 
 # Publish the geology encyclopedia addition to the signed Android Library release.
+# Trigger signed APK publication for the physics and electronics library addition.
