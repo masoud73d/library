@@ -717,6 +717,27 @@ input[type=color]{
   .preset-colors button .swatch-label-sideways{font-size:10px!important;max-width:124px!important}
 }
 
+
+/* MASOUD_ALL_COLOR_TILES_REAL_SWATCHES_V3 */
+#harmonyGrid .harmony-card .harmony-labels button.harmony-color-label,
+#presetGrid .preset .preset-colors button{
+  background:var(--swatch-color)!important;
+  background-color:var(--swatch-color)!important;
+  background-image:none!important;
+  color:var(--swatch-ink)!important;
+  border:1px solid rgba(0,0,0,.18)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#harmonyGrid .harmony-card .harmony-labels button.harmony-color-label b,
+#harmonyGrid .harmony-card .harmony-labels button.harmony-color-label small{
+  color:var(--swatch-ink)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.12)!important;
+}
+#harmonyGrid .harmony-card .harmony-labels button.harmony-color-label small{
+  opacity:.82!important;
+}
+
 </style>
 
 <style id="library-unified-dropdown-theme">
@@ -1247,7 +1268,7 @@ function buildHarmonies(){
     }).join('');
     const labels=set.colors.map(color=>{
       const name=describeColor(color).fa;
-      return `<button type="button" class="harmony-color-label" onclick="copyText('${color}')"><b>${name}</b><small dir="ltr">${color}</small></button>`;
+      return `<button type="button" class="harmony-color-label" title="${name} — ${color}" style="--swatch-color:${color};--swatch-ink:${contrastText(color)};background:${color} !important;background-image:none !important;color:${contrastText(color)} !important" onclick="copyText('${color}')"><b>${name}</b><small dir="ltr">${color}</small></button>`;
     }).join('');
     return `
       <div class="harmony-card">
