@@ -640,6 +640,45 @@ input[type=color]{
 .harmony-color-label small{display:block;margin-top:3px;font-size:9px;color:#625d70}
 #harmonyGrid:empty::after{content:'برای نمایش هارمونی، یک رنگ انتخاب کن.';display:block;padding:18px;text-align:center;color:var(--muted)}
 
+
+/* MASOUD_REAL_COLOR_SWATCHES_V1
+   Override the global gradient button skin only for actual color swatches. */
+.harmony-strip button.harmony-swatch,
+.preset-colors button{
+  background-image:none!important;
+  background-color:var(--swatch-color,transparent)!important;
+  border:1px solid rgba(0,0,0,.14)!important;
+  color:var(--swatch-ink,#171717)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  padding:4px!important;
+  overflow:hidden!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.18);
+}
+.harmony-strip button.harmony-swatch span,
+.preset-colors button span{
+  display:block;
+  width:100%;
+  font-family:inherit;
+  font-size:clamp(9px,1.8vw,12px);
+  font-weight:800;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+.preset-colors button{min-width:0!important;flex:1}
+@media(max-width:700px){
+ .harmony-strip{height:auto;min-height:84px}
+ .harmony-strip button.harmony-swatch{min-height:84px;height:auto}
+ .preset-colors{height:104px}
+ .preset-colors button{min-height:104px}
+ .harmony-strip button.harmony-swatch span,
+ .preset-colors button span{font-size:10px}
+}
+
 </style>
 
 <style id="library-unified-dropdown-theme">
@@ -1045,6 +1084,13 @@ function rgbToHex(r,g,b){
   ).join('').toUpperCase();
 }
 
+function contrastText(hex){
+  const {r,g,b}=hexToRgb(hex);
+  const channel=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+  const luminance=.2126*channel(r)+.7152*channel(g)+.0722*channel(b);
+  return luminance>.42?'#171717':'#FFFFFF';
+}
+
 function rgbToHsl(r,g,b){
   r/=255;g/=255;b/=255;
   const max=Math.max(r,g,b),min=Math.min(r,g,b);
@@ -1159,7 +1205,7 @@ function buildHarmonies(){
   grid.innerHTML=sets.map(set=>{
     const swatches=set.colors.map(color=>{
       const name=describeColor(color).fa;
-      return `<button type="button" class="harmony-swatch" title="${name} — ${color}" aria-label="کپی ${name} ${color}" style="background:${color}" onclick="copyText('${color}')"></button>`;
+      return `<button type="button" class="harmony-swatch" title="${name} — ${color}" aria-label="کپی ${name} ${color}" style="--swatch-color:${color};--swatch-ink:${contrastText(color)};background-color:${color};color:${contrastText(color)}" onclick="copyText('${color}')"><span>${name}</span></button>`;
     }).join('');
     const labels=set.colors.map(color=>{
       const name=describeColor(color).fa;
@@ -1371,7 +1417,7 @@ function renderPresets(){
     <div class="preset">
       <h3>${p.name}</h3>
       <div class="preset-colors">
-        ${p.colors.map(c=>`<button title="${c}" style="background:${c}" onclick="copyText('${c}')"></button>`).join('')}
+        ${p.colors.map(c=>{const name=describeColor(c).fa;return `<button title="${name} — ${c}" aria-label="${name} ${c}" style="--swatch-color:${c};--swatch-ink:${contrastText(c)};background-color:${c};color:${contrastText(c)}" onclick="copyText('${c}')"><span>${name}</span></button>`;}).join('')}
       </div>
       <div class="preset-bottom">
         <span>${p.desc}</span>
