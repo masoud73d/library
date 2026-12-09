@@ -577,6 +577,7 @@ jobs:
 # Pause and resume are implemented through native utterance range progress.
 # Use the Android API signature onRangeStart(String,int,int,int).
 # Publish the next verified APK release when the commit message includes [publish-apk].
+# Release request: apply the unified themed dropdown update to the installed Android app.
 # Second library rollout: rebuild and publish the verified second-library experience.
 # Release publication is intentionally gated to avoid publishing unreviewed builds.
 
