@@ -409,6 +409,30 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   .second-library-book.physics-electronics .book-title{top:28px;font-size:10px;line-height:13px}
 }
 
+
+/* کتیبه‌نامه — جلد تازه با نماد بالا و عنوان کوتاه در محدوده امن */
+.second-library-book.katibe-atlas{
+  left:9.55%;top:43.0%;width:14.85%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.katibe-atlas .book-emblem{
+  position:absolute;top:3px;left:50%;right:auto;transform:translateX(-50%);
+  display:block;width:25px;height:25px;min-height:25px;margin:0;padding:0;overflow:hidden;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));
+}
+.second-library-book.katibe-atlas .katibe-icon{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+.second-library-book.katibe-atlas .book-title{
+  position:absolute;top:30px;left:2px;right:2px;width:auto;height:30px;max-width:none;max-height:none;
+  display:flex;align-items:flex-start;justify-content:center;margin:0;padding:0;
+  font-size:11px;line-height:14px;font-weight:900;text-align:center;direction:rtl;
+  white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+ .second-library-book.katibe-atlas .book-emblem{top:3px;width:23px;height:23px;min-height:23px}
+ .second-library-book.katibe-atlas .book-title{top:28px;font-size:10px;line-height:13px}
+}
+
 /* دانشنامه سنگ‌شناسی: نماد بلور سه‌بعدی و عنوان دوخطی با همان چینش جلدهای تأییدشده */
 .second-library-book.geology-atlas{
   left:60.1%;top:28.2%;width:13.5%;height:8.7%;
@@ -1168,6 +1192,16 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
         </svg>
       </span>
       <span class="book-title"><span>فیزیک و</span><span>مدار</span></span></button>
+    <button class="second-library-book katibe-atlas" type="button" aria-label="کتیبه‌نامه" onclick="openBook(29)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="katibe-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="katibeTablet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e9bd"/><stop offset=".55" stop-color="#c9a76b"/><stop offset="1" stop-color="#8f7046"/></linearGradient></defs>
+          <path d="M13 8h38a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z" fill="url(#katibeTablet)" stroke="#fff0c8" stroke-width="2"/>
+          <path d="M18 19h28M18 29h28M18 39h28M18 49h18" stroke="#624c35" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <path d="m22 16 5 6-5 6m14-13 5 6-5 6" fill="none" stroke="#624c35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="book-title">کتیبه‌نامه</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1332,7 +1366,8 @@ const books = [
   { name: "اطلس جامع کیهان", url: "https://masoud73d.github.io/cosmos/" },
   { name: "اطلس تاریخ جهان", url: "https://masoud73d.github.io/tarikh/" },
   { name: "دانشنامه سنگ‌شناسی", url: "https://masoud73d.github.io/sang-shenasi/" },
-  { name: "فیزیک و مدار", url: "https://masoud73d.github.io/physics-and-electronic/" }
+  { name: "فیزیک و مدار", url: "https://masoud73d.github.io/physics-and-electronic/" },
+  { name: "کتیبه‌نامه", url: "https://masoud73d.github.io/katibe/" }
 ];
 
 let activeUrl = "";
@@ -1621,8 +1656,8 @@ function openBook(index) {
   // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 29) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic"];
+    if (window.AndroidApp && index >= 0 && index < 30) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
