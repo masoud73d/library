@@ -82,7 +82,7 @@ jobs:
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
-          grep -q 'if (window.AndroidApp && index >= 0 && index < 29)' index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 30)' index.html
           grep -Fq 'localTools[index] + "/index.html"' index.html
           ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
@@ -157,6 +157,7 @@ jobs:
             [tarikh]=509bfc5a17448358573e1163cf6633ccce676eca
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
+            [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -187,6 +188,7 @@ jobs:
             [tarikh]=tarikh
             [sang-shenasi]=sang-shenasi
             [physics-and-electronic]=physics-and-electronic
+            [katibe]=katibe
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -409,8 +411,8 @@ jobs:
               file.write_text(content, encoding="utf-8")
               patched += 1
           print(f"Android tool About Me cleanup injected into {patched} tool pages (29 expected).")
-          if patched < 29:
-              raise SystemExit(f"Expected 28 tool pages to be patched, found {patched}.")
+          if patched < 30:
+              raise SystemExit(f"Expected 30 tool pages to be patched, found {patched}.")
           PY
 
           # Vendor browser libraries so the core tools do not depend on a CDN at runtime.
@@ -734,7 +736,7 @@ jobs:
           for slug in "${!TOOLS[@]}"; do
             test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing tool entry point: $slug"; exit 1; }
           done
-          echo "All 28 tool entry points verified."
+          echo "All 29 tool entry points verified."
           test -s "$ROOT/tools/fasle-yab/cities.json"
           test -s "$ROOT/tools/taghvim/index.html"
           test -s "$ROOT/tools/sang-shenasi/index.html"
