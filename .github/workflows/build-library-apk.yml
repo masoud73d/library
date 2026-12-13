@@ -75,14 +75,15 @@ jobs:
           grep -q 'public String searchDuckDuckGoHtml(String query)' "$JAVA"
           grep -q 'path.startsWith("/assets/offline/")' "$JAVA"
           grep -q 'boolean trustedAssetPath' "$JAVA"
-          grep -q 'allow="clipboard-read; clipboard-write; fullscreen"' index.html
+          grep -q 'allow="camera; clipboard-read; clipboard-write; fullscreen"' index.html
           grep -q 'langPath: "https://tessdata.projectnaptha.com/4.0.0"' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/Text-reader/index.html"
           grep -q 'if (!trustedLocalPageLoaded) return "{}";' "$JAVA"
           grep -q 'WebViewCompat.addWebMessageListener' "$JAVA"
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
-          grep -q 'if (window.AndroidApp && index >= 0 && index < 30)' index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 31)' index.html
+          grep -q '"flashlight-dic"' index.html
           grep -Fq 'localTools[index] + "/index.html"' index.html
           ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
@@ -158,6 +159,7 @@ jobs:
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
+            [flashlight-dic]=1a7d2e1c468c9b12605583cfdb89542814b029aa
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -189,6 +191,7 @@ jobs:
             [sang-shenasi]=sang-shenasi
             [physics-and-electronic]=physics-and-electronic
             [katibe]=katibe
+            [flashlight-dic]=flashlight-dic
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -207,6 +210,14 @@ jobs:
               test -s "$ROOT/tools/$slug/LICENSE-MOEIN-DATA.txt"
             fi
           done
+          # The flashlight tool uses Tailwind's browser runtime; bundle it so the complete UI
+          # remains styled when the tool is opened from the APK without network access.
+          curl -fLsS "https://cdn.tailwindcss.com" -o "$ROOT/vendor/tailwindcss.js"
+          test -s "$ROOT/vendor/tailwindcss.js"
+          sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/flashlight-dic/index.html"
+          test -s "$ROOT/tools/flashlight-dic/index.html"
+          grep -q 'getUserMedia' "$ROOT/tools/flashlight-dic/index.html"
+          grep -q '../../vendor/tailwindcss.js' "$ROOT/tools/flashlight-dic/index.html"
           # Bundle page-two books and their runtime assets for fully local Android loading.
           mkdir -p "$ROOT/vendor/three/build" "$ROOT/vendor/three/examples/jsm/loaders" "$ROOT/vendor/three/examples/jsm/controls" "$ROOT/vendor/three/examples/jsm/libs" "$ROOT/vendor/three/examples/jsm/utils"
           THREE_BASE="https://cdn.jsdelivr.net/npm/three@0.180.0"
