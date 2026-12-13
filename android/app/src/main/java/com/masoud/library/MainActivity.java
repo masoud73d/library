@@ -593,14 +593,24 @@ public class MainActivity extends Activity {
         try {
             Uri uri = Uri.parse(rawOrigin);
             String path = uri.getPath();
-            boolean trustedAssetHost =
-                    "https".equalsIgnoreCase(uri.getScheme())
+            boolean https = "https".equalsIgnoreCase(uri.getScheme());
+
+            // Hosted Library books (including /flashlight-dic/) share the
+            // masoud73d.github.io origin. Grant camera access only while the
+            // top-level WebView is the Library site itself.
+            String topLevelUrl = webView == null ? null : webView.getUrl();
+            boolean trustedHostedLibrary =
+                    https
+                    && "masoud73d.github.io".equalsIgnoreCase(uri.getHost())
+                    && isLibraryWebsiteUrl(topLevelUrl);
+
+            // Packaged offline pages are also allowed, but only inside the
+            // appassets offline directory.
+            boolean trustedAssetHost = https
                     && "appassets.androidplatform.net".equalsIgnoreCase(uri.getHost());
-            // WebView permission origins can include the requesting iframe's asset path.
-            // Accept only the library's packaged offline assets, never arbitrary remote origins.
             boolean trustedAssetPath = path == null || path.isEmpty() || "/".equals(path)
                     || path.startsWith("/assets/offline/");
-            return trustedAssetHost && trustedAssetPath;
+            return trustedHostedLibrary || (trustedAssetHost && trustedAssetPath);
         } catch (Exception ignored) { return false; }
     }
 
