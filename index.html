@@ -481,6 +481,42 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
  .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
+/* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
+.second-library-book.morse-atlas{
+  left:26.275%;top:43.0%;width:14.85%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.morse-atlas .book-emblem{
+  position:absolute;top:3px;left:50%;right:auto;
+  transform:translateX(-50%);
+  display:block;width:28px;height:28px;min-height:28px;
+  margin:0;padding:0;overflow:visible;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.second-library-book.morse-atlas .morse-icon{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+}
+.second-library-book.morse-atlas .book-title{
+  position:absolute;top:33px;left:2px;right:2px;
+  width:auto;height:28px;max-width:none;max-height:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;margin:0;padding:0;
+  font-size:11px;line-height:13px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:normal;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+.second-library-book.morse-atlas .book-title > span{
+  display:block;flex:0 0 13px;width:100%;height:13px;
+  margin:0;padding:0;line-height:13px;text-align:center;text-align-last:center;
+  direction:rtl;white-space:nowrap;
+}
+@media(max-width:380px){
+  .second-library-book.morse-atlas .book-emblem{top:3px;width:25px;height:25px;min-height:25px}
+  .second-library-book.morse-atlas .book-title{top:30px;font-size:10px;line-height:12px}
+  .second-library-book.morse-atlas .book-title > span{flex-basis:12px;height:12px;line-height:12px}
+}
+
 /* دکمه خروج */
 .exit-button {
   position: absolute;
@@ -1220,6 +1256,35 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
           <path d="M48 1v4M41 8h4m6 0h4" stroke="#e9bd69" stroke-width="1.5" stroke-linecap="round"/>
         </svg>     </span>
       <span class="book-title">کتیبه‌نامه</span></button>
+    <button class="second-library-book morse-atlas" type="button" aria-label="مترجم مورس" onclick="openBook(30)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="morse-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="morseBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3c4"/>
+              <stop offset=".34" stop-color="#eab85d"/>
+              <stop offset=".72" stop-color="#a96b2c"/>
+              <stop offset="1" stop-color="#633a20"/>
+            </linearGradient>
+            <linearGradient id="morseLens" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffbe0"/>
+              <stop offset=".5" stop-color="#ffd56c"/>
+              <stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <path d="M7 25 15 17 42 17 50 25 43 33 15 33Z" fill="url(#morseBody)" stroke="#fff0bd" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="m7 25 8-8v16Z" fill="#fff0bd" stroke="#fff4d2" stroke-width="1.4"/>
+          <path d="M17 20h22v10H17z" fill="#70421f" opacity=".8"/>
+          <path d="M23 17v16m7-16v16m7-16v16" stroke="#ffe8ad" stroke-width="1.3" opacity=".8"/>
+          <path d="m48 22 8-5v16l-8-5Z" fill="url(#morseLens)" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M56 19 62 14M57 25h7M56 31l6 5" fill="none" stroke="#ffd76e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="19" cy="43" r="3" fill="#ffe5a0"/>
+          <circle cx="29" cy="43" r="3" fill="#ffe5a0"/>
+          <path d="M38 43h12" stroke="#ffe5a0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M12 52h40" stroke="#f3cf83" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+        </svg>
+      </span>
+      <span class="book-title"><span>مترجم</span><span>مورس</span></span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1253,7 +1318,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
     <iframe
       id="appFrame"
       title="برنامه انتخاب‌شده"
-      allow="clipboard-read; clipboard-write; fullscreen">
+      allow="camera; clipboard-read; clipboard-write; fullscreen">
     </iframe>
   </div>
 </div>
@@ -1385,7 +1450,8 @@ const books = [
   { name: "اطلس تاریخ جهان", url: "https://masoud73d.github.io/tarikh/" },
   { name: "دانشنامه سنگ‌شناسی", url: "https://masoud73d.github.io/sang-shenasi/" },
   { name: "فیزیک و مدار", url: "https://masoud73d.github.io/physics-and-electronic/" },
-  { name: "کتیبه‌نامه", url: "https://masoud73d.github.io/katibe/" }
+  { name: "کتیبه‌نامه", url: "https://masoud73d.github.io/katibe/" },
+  { name: "مترجم مورس", url: "https://masoud73d.github.io/flashlight-dic/" }
 ];
 
 let activeUrl = "";
@@ -1674,8 +1740,8 @@ function openBook(index) {
   // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 30) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe"];
+    if (window.AndroidApp && index >= 0 && index < 31) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
