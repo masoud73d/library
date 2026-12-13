@@ -716,7 +716,9 @@ jobs:
                   if end > start:
                       s = s[:start] + light_distance_css + "\n" + s[end:]
               if "id=\"library-unified-ui\"" not in s:
-                  s = re.sub(r"</head\s*>", lambda m: dropdown_css + theme_boot + "\n" + m.group(0), s, count=1, flags=re.I)
+                  # Calculator and Morse keep their own visual design; omit the nonfunctional global day/night control.
+                  theme_injection = "" if page.parent.name in {"calculator", "flashlight-dic"} else theme_boot
+                  s = re.sub(r"</head\s*>", lambda m: dropdown_css + theme_injection + "\n" + m.group(0), s, count=1, flags=re.I)
               if "id=\"library-unified-dropdowns\"" not in s:
                   if re.search(r"</body\s*>", s, flags=re.I):
                       s = re.sub(r"</body\s*>", lambda m: dropdown_js + "\n" + m.group(0), s, count=1, flags=re.I)
