@@ -417,20 +417,21 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   overflow:hidden;contain:paint;
 }
 .second-library-book.katibe-atlas .book-emblem{
-  position:absolute;top:2px;left:50%;right:auto;transform:translateX(-50%);
-  display:block;width:29px;height:29px;min-height:29px;margin:0;padding:0;overflow:hidden;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));
+  position:absolute!important;top:1px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  display:block!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  max-width:36px!important;max-height:36px!important;flex:0 0 36px!important;margin:0!important;padding:0!important;overflow:visible!important;
+  font-size:0!important;line-height:0!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))!important;
 }
-.second-library-book.katibe-atlas .katibe-icon{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+.second-library-book.katibe-atlas .katibe-icon{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:visible!important}
 .second-library-book.katibe-atlas .book-title{
-  position:absolute;top:34px;left:2px;right:2px;width:auto;height:26px;max-width:none;max-height:none;
+  position:absolute;top:39px;left:2px;right:2px;width:auto;height:21px;max-width:none;max-height:none;
   display:flex;align-items:flex-start;justify-content:center;margin:0;padding:0;
   font-size:11px;line-height:14px;font-weight:900;text-align:center;direction:rtl;
   white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;word-break:keep-all;
 }
 @media(max-width:380px){
- .second-library-book.katibe-atlas .book-emblem{top:2px;width:27px;height:27px;min-height:27px}
- .second-library-book.katibe-atlas .book-title{top:31px;font-size:10px;line-height:13px}
+ .second-library-book.katibe-atlas .book-emblem{top:1px!important;width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;max-width:33px!important;max-height:33px!important;flex-basis:33px!important}
+ .second-library-book.katibe-atlas .book-title{top:35px;font-size:10px;line-height:13px}
 }
 
 /* دانشنامه سنگ‌شناسی: نماد بلور سه‌بعدی و عنوان دوخطی با همان چینش جلدهای تأییدشده */
@@ -1194,20 +1195,30 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
       <span class="book-title"><span>فیزیک و</span><span>مدار</span></span></button>
     <button class="second-library-book katibe-atlas" type="button" aria-label="کتیبه‌نامه" onclick="openBook(29)">
       <span class="book-emblem" aria-hidden="true">
-        <svg class="katibe-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <svg class="katibe-icon" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="katibeGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bf"/><stop offset=".48" stop-color="#e4b85f"/><stop offset="1" stop-color="#a96c32"/></linearGradient>
-            <linearGradient id="katibePage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7dc"/><stop offset="1" stop-color="#d8ad69"/></linearGradient>
+            <linearGradient id="katibeScroll" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5d5"/><stop offset=".48" stop-color="#e7c27c"/><stop offset="1" stop-color="#b77b42"/></linearGradient>
+            <linearGradient id="katibeInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315b62"/><stop offset="1" stop-color="#142f3a"/></linearGradient>
+            <linearGradient id="katibeFeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".55" stop-color="#d9a64e"/><stop offset="1" stop-color="#9d642f"/></linearGradient>
+            <filter id="katibeShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
           </defs>
-          <path d="M32 5 38 12 48 10 50 20 59 26 54 35 57 45 47 49 43 59 32 55 21 59 17 49 7 45 10 35 5 26 14 20 16 10 26 12Z" fill="url(#katibeGold)" stroke="#fff0c9" stroke-width="1.7" stroke-linejoin="round"/>
-          <circle cx="32" cy="32" r="20" fill="#263e43" stroke="#f8df9f" stroke-width="1.6"/>
-          <path d="M13 25Q22 20 31 26V46Q22 40 13 44Z" fill="url(#katibePage)" stroke="#fff0c9" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M51 25Q42 20 33 26V46Q42 40 51 44Z" fill="url(#katibePage)" stroke="#fff0c9" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M32 26V48" stroke="#9d6d3c" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="m19 30 4 3-4 3m-1 4 5 2m19-12-4 3 4 3m1 4-5 2" fill="none" stroke="#8a572e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m27 17 5-5 5 5-5 5Z" fill="#fff0bf" stroke="#a96c32" stroke-width="1"/>
-        </svg>
-      </span>
+          <ellipse cx="48" cy="85" rx="29" ry="5" fill="#071b20" opacity=".35" filter="url(#katibeShadow)"/>
+          <!-- طومار باز با لبه‌های پیچیده -->
+          <path d="M17 23Q8 23 10 14Q12 6 22 11L74 11Q84 7 87 16Q89 24 79 25L79 72Q88 73 85 82Q82 90 72 85L22 85Q12 90 9 81Q7 73 17 71Z" fill="url(#katibeScroll)" stroke="#fff1c8" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M18 22Q13 17 18 13Q21 11 25 15L71 15Q77 11 80 16Q83 20 77 23V73Q83 77 78 82Q75 85 70 80H25Q20 85 16 80Q12 76 18 72Z" fill="#f3d89f" stroke="#a8753d" stroke-width="1.5"/>
+          <path d="M18 22Q27 27 33 23H63Q70 27 78 22V72Q69 68 63 73H33Q26 68 18 72Z" fill="url(#katibeInk)" stroke="#9e703e" stroke-width="1.6"/>
+          <!-- خطوط میخی روی طومار -->
+          <g fill="none" stroke="#f6dfad" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m29 35 5 5-5 5m13-10 5 5-5 5m13-5 5 5-5 5"/>
+            <path d="m28 54 7-4m4 8 7-4m5 5 7-4m-28 9 5-3m10 3 5-3"/>
+          </g>
+          <!-- قلم نی و پر تزئینی -->
+          <path d="M63 66Q66 44 82 25Q88 18 91 19Q91 32 79 48Q71 60 63 66Z" fill="url(#katibeFeather)" stroke="#fff0c8" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M63 66Q76 48 88 23M72 52l-8-2m14-7-8-2m14-9-7-1" fill="none" stroke="#85542d" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M61 68 56 82 66 72Z" fill="#f8e6bb" stroke="#9c6935" stroke-width="1.4"/>
+          <circle cx="48" cy="8" r="3" fill="#ffe8a8"/>
+          <path d="M48 1v4M41 8h4m6 0h4" stroke="#e9bd69" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>     </span>
       <span class="book-title">کتیبه‌نامه</span></button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
