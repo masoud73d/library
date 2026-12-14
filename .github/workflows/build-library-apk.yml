@@ -161,7 +161,7 @@ jobs:
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
-            [coding-]=459b4934696e75bbc5c3e9fd9de742f14ea34c02
+            [coding-]=a7269d6b1ac929cbbf60432df00237d38e47c6b8
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -214,7 +214,7 @@ jobs:
             fi
           done
           # Bundle the coding studio runtime separately so WebView never renders source as markup.
-          curl -fLsS "https://raw.githubusercontent.com/masoud73d/coding-/459b4934696e75bbc5c3e9fd9de742f14ea34c02/app.js" -o "$ROOT/tools/coding-/app.js"
+          curl -fLsS "https://raw.githubusercontent.com/masoud73d/coding-/a7269d6b1ac929cbbf60432df00237d38e47c6b8/app.js" -o "$ROOT/tools/coding-/app.js"
           test -s "$ROOT/tools/coding-/app.js"
           # The flashlight tool uses Tailwind's browser runtime; bundle it so the complete UI
           # remains styled when the tool is opened from the APK without network access.
