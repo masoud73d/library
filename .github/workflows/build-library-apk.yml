@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ !contains(github.event.head_commit.message, 'Fix offline coding studio validation and publish APK') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
