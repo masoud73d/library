@@ -906,3 +906,5 @@ jobs:
 # Trigger signed APK publication for the physics and electronics library addition.
 
 # Publish verified Katibe cover emblem update to the signed Android app.
+
+# Publish coding studio overlay removal in signed Library APK [publish-apk].
