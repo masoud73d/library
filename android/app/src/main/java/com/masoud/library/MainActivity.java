@@ -1635,3 +1635,5 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+
+// Publish the launch-time WebView visibility guard for the removed night-mode overlay [publish-apk].
