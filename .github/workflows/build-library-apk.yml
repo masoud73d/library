@@ -161,7 +161,7 @@ jobs:
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
-            [coding-]=c6f1f05d7175338f20b4f5a3de324679868fa9ee
+            [coding-]=0bb4869c966379a166aa6d97fe4a6d49b17203c0
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
