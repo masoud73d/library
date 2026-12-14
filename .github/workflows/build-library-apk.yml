@@ -159,7 +159,7 @@ jobs:
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
-            [flashlight-dic]=efe73f471743c803848852ee07b624eb0a80aa73
+            [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
