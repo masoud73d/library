@@ -160,6 +160,7 @@ jobs:
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
+            [coding-]=eaf3f51ba9bdc4b3f7f509a1352e7b16a1c4f017
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -192,6 +193,7 @@ jobs:
             [physics-and-electronic]=physics-and-electronic
             [katibe]=katibe
             [flashlight-dic]=flashlight-dic
+            [coding-]=coding-
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -216,6 +218,9 @@ jobs:
           test -s "$ROOT/vendor/tailwindcss.js"
           sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/flashlight-dic/index.html"
           test -s "$ROOT/tools/flashlight-dic/index.html"
+          # The online page loads Vazirmatn from Google Fonts; remove the remote import in the offline APK copy.
+          sed -i '/^@import url(.*fonts.googleapis.com/d' "$ROOT/tools/coding-/index.html"
+          test -s "$ROOT/tools/coding-/index.html"
           grep -q 'getUserMedia' "$ROOT/tools/flashlight-dic/index.html"
           grep -q '../../vendor/tailwindcss.js' "$ROOT/tools/flashlight-dic/index.html"
           # Bundle page-two books and their runtime assets for fully local Android loading.
@@ -749,7 +754,7 @@ jobs:
           for slug in "${!TOOLS[@]}"; do
             test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing tool entry point: $slug"; exit 1; }
           done
-          echo "All 29 tool entry points verified."
+          echo "All 30 tool entry points verified."
           test -s "$ROOT/tools/fasle-yab/cities.json"
           test -s "$ROOT/tools/taghvim/index.html"
           test -s "$ROOT/tools/sang-shenasi/index.html"
