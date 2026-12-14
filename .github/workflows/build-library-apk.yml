@@ -908,3 +908,5 @@ jobs:
 # Publish verified Katibe cover emblem update to the signed Android app.
 
 # Publish coding studio overlay removal in signed Library APK [publish-apk].
+
+# Publish the universal floating night-mode overlay removal in the signed Library APK [publish-apk].
