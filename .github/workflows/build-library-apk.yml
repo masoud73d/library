@@ -910,3 +910,5 @@ jobs:
 # Publish coding studio overlay removal in signed Library APK [publish-apk].
 
 # Publish the universal floating night-mode overlay removal in the signed Library APK [publish-apk].
+
+# Rebuild after correcting JavaScript selector quoting [publish-apk].
