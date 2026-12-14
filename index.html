@@ -1819,6 +1819,27 @@ function openBook(index) {
     try {
       const child = frame.contentWindow;
       if (!child || child.location.href === "about:blank") return;
+
+      // استودیو کدنویسی: دکمه حالت شبِ عمومی کتابخانه روی این ابزار کاربردی نیست.
+      // فقط همان کنترل شناور را حذف می‌کنیم؛ تم داخلی خود ابزار دست‌نخورده می‌ماند.
+      if (index === 31 && !child.__libraryCodingNightControlFilter) {
+        child.__libraryCodingNightControlFilter = true;
+        const removeLibraryNightControl = () => {
+          try {
+            child.document.querySelectorAll("button,[role='button'],a,input[type='button']").forEach(el => {
+              const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || el.title || el.value || "")
+                .replace(/[\\s‌]+/g, "").toLowerCase();
+              if (/حالتشب/.test(label)) {
+                el.style.setProperty("display", "none", "important");
+                el.setAttribute("aria-hidden", "true");
+              }
+            });
+          } catch (e) {}
+        };
+        removeLibraryNightControl();
+        const nightControlObserver = new child.MutationObserver(removeLibraryNightControl);
+        nightControlObserver.observe(child.document.documentElement, { childList: true, subtree: true });
+      }
       // Track real navigation depth; history.length never decreases after Back.
       if (!child.__libraryHistoryTrackerInstalled) {
         child.__libraryHistoryTrackerInstalled = true;
