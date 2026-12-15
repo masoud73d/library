@@ -918,3 +918,5 @@ jobs:
 # Publish the cooking syntax fix in the in-app updater.
 
 # Publish the verified remaining cooking photo fixes in the signed Android Library APK [publish-apk].
+
+# Publish the complete set of 13 corrected Iranian dish photos in the signed Library APK [publish-apk].
