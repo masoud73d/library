@@ -914,6 +914,7 @@ jobs:
 # Rebuild after correcting JavaScript selector quoting [publish-apk].
 
 # Publish the verified local-dish photo update in the in-app updater.
+# Trigger signed in-app release for the six approved cooking dish photos [publish-apk].
 
 # Publish the cooking syntax fix in the in-app updater.
 
