@@ -959,8 +959,7 @@ function dishPalette(title){
  if(/دسر|حلوا|شیرین|باقلوا|فرنی|شله.?زرد|مسقطی|کاک/.test(title))return{food:"#d99b42",light:"#ffe4a8",green:"#6b9148",accent:"#b9473d",kind:"sweet"};
  return{food:"#a95e32",light:"#e9a75b",green:"#668b42",accent:"#d5b35b",kind:"stew"};
 }
-const DISH_PHOTOS = [
- {re:/^باقلاقاتق گیلانی$/,file:"baghala-ghatogh.jpg",credit:"کجارو",license:"تصویر استخراج‌شده از لینک ارسالی؛ صفحه منبع، عکاس را نامشخص اعلام کرده",page:"https://www.kojaro.com/food/180113-baghali-ghatogh-recipe/",src:"https://api2.kojaro.com/media/2024-8-68ec3b98-ffdf-4773-af9a-dd82af2da4c7-67c46118c1067c5ba768cdc9?q=75&w=1920"},
+const DISH_PHOTOS = [ {re:/^باقلاقاتق گیلانی$/,file:"baghala-ghatogh.jpg",credit:"کجارو",license:"تصویر استخراج‌شده از لینک ارسالی؛ صفحه منبع، عکاس را نامشخص اعلام کرده",page:"https://www.kojaro.com/food/180113-baghali-ghatogh-recipe/",src:"https://api2.kojaro.com/media/2024-8-68ec3b98-ffdf-4773-af9a-dd82af2da4c7-67c46118c1067c5ba768cdc9?q=75&w=1920"},
  {re:/^ترش‌تره گیلانی$/,file:"torshi-tareh.jpeg",credit:"دیجی‌کالا مگ",license:"تصویر استخراج‌شده از لینک ارسالی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.digikala.com/mag/torshi-tareh-recipe/",src:"https://www.digikala.com/mag/wp-content/uploads/2025/11/torshi-tareh.jpeg"},
 
  {re:/^آش سبزی شیرازی$/,file:"ash-shirazi.jpg.webp",credit:"کتاب کاله",license:"تصویر استخراج‌شده از لینک ارسالی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://kalleh.com/book/recipe/طرز-تهیه-آش-شیرازی/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2019/05/%D8%A2%D8%B4-%D8%B3%D8%A8%D8%B2%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-.jpg.webp"},
@@ -1022,31 +1021,7 @@ const DISH_PHOTOS = [
  {re:/خورشت.?آلو.?اسفناج|خورش.?آلو.?اسفناج/,file:"Plum-and-Spinach-Stew-recipe-8.png",credit:"دیجی‌کالا مگ",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://www.digikala.com/mag/plum-and-spinach-stew-recipe/",src:"https://www.digikala.com/mag/wp-content/uploads/2020/12/Plum-and-Spinach-Stew-recipe-8.png"},
 
  {re:/کباب.?بختیاری/,file:"bakhtiari-kebab.jpg",credit:"پارسی‌دی",license:"تصویر از صفحه منبع کاربر؛ فایل در مخزن کپی نشده",page:"https://parsiday.com/734-bakhtiari-kebab/",src:"https://parsiday.com/wp-content/uploads/2018/12/bakhtiari-kebab.jpg"},
- {re:/شله.?مشهدی/,file:"Shole-mashhadi-1391.jpg",credit:"ح. فاطمی",license:"CC BY-SA 3.0",page:"https://commons.wikimedia.org/wiki/File:Shole-mashhadi-1391.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Shole-mashhadi-1391.jpg"},
- {re:/شیرین.?پلو/,file:"Shirin_polo.jpg",credit:"Yallayallaletsgo",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Shirin_polo.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Shirin_polo.jpg"},
- {re:/کلم.?پلو/,file:"Kalam_Polow.jpg",credit:"Amin Dehdarian",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kalam_Polow.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kalam_Polow.jpg"},
- {re:/خورشت.?آلو.?اسفناج|خورش.?آلو.?اسفناج/,file:"Spinach_&_plums.jpg",credit:"Hamed Fazllollahi",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Spinach_%26_plums.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Spinach_%26_plums.jpg"},
-
- {re:/جغور.?بغور|چغور.?پغور/,file:"جغور بغور .jpg",credit:"Wikipana20",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:جغور_بغور_.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/جغور_بغور_.jpg"},
- {re:/خورش.?ماست|خورشت.?ماست/,file:"Khoresht_mast.jpg",credit:"Stolbovsky",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Khoresht_mast.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Khoresht_mast.jpg"},
- {re:/باقلاقاتق|باقلا.?قاتوق/,file:"Baqala_qatoq.jpg",credit:"Rye-96",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Baqala_qatoq.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Baqala_qatoq.jpg"},
- {re:/ترخینه/,file:"Tarkhineh.JPG",credit:"MRG90",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Tarkhineh.JPG",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Tarkhineh.JPG"},
  {re:/کله.?پاچه/,file:"Kale_Pache.jpg",credit:"Panchak1993",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kale_Pache.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kale_Pache.jpg"},
- {re:/کوکو.?سیب.?زمینی/,file:"Kuku_sibzamini.jpg",credit:"Mazafard",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kuku_sibzamini.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kuku_sibzamini.jpg"},
- {re:/کوکو.?سبزی/,file:"Kuku_Sabzi_(Iranian_food).jpg",credit:"Sonabona",license:"CC0 1.0",page:"https://commons.wikimedia.org/wiki/File:Kuku_Sabzi_(Iranian_food).jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kuku_Sabzi_(Iranian_food).jpg"},
- {re:/عدس.?پلو/,file:"Adas_polo.JPG",credit:"MRG90",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Adas_polo.JPG",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Adas_polo.JPG"},
- {re:/بریانی.?اصفهان|بریانی اصفهان/,file:"Isfahan_biryan.jpg",credit:"Reza babaeian",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Isfahan_biryan.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Isfahan_biryan.jpg"},
-
- {re:/کشک.?بادمجان/,file:"Kashk_e_Badamjan.jpg",credit:"مانفی",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kashk_e_Badamjan.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kashk_e_Badamjan.jpg"},
- {re:/خورشت.?کرفس|خورش.?کرفس/,file:"Celery_stew.jpg",credit:"مانفی",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Celery_stew.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Celery_stew.jpg"},
- {re:/لوبیا.?پلو/,file:"Loobia_Polo.jpg",credit:"مانفی",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Loobia_Polo.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Loobia_Polo.jpg"},
-
- {re:/چلو.?کوبیده|کباب.?کوبیده/,file:"Koobideh_DSC0005.jpg",credit:"Atheist",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Koobideh_DSC0005.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Koobideh_DSC0005.jpg"},
- {re:/کباب.?چنجه/,file:"Chenjeh.jpg",credit:"مانفی",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Chenjeh.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Chenjeh.jpg"},
- {re:/آبگوشت|دیزی/,file:"Abgoosht_Iran.jpg",credit:"asrpictures",license:"CC0 1.0",page:"https://commons.wikimedia.org/wiki/File:Abgoosht_Iran.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Abgoosht_Iran.jpg"},
- {re:/آش.?دوغ/,file:"Ash-e-doogh.jpg",credit:"مهرزاد",license:"Public domain",page:"https://commons.wikimedia.org/wiki/File:Ash-e-doogh.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ash-e-doogh.jpg"},
-
- {re:/ته.?چین.?مرغ|ته.?چین زعفرانی/,file:"Tachin.jpg",credit:"Renegadesaba",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Tachin.jpg",src:"https://upload.wikimedia.org/wikipedia/commons/8/85/Tachin.jpg"},
  {re:/جوجه.?کباب/,file:"homemade-joojeh-kabab-zaferani-recipe.jpg",credit:"دیجی‌کالا مگ",license:"تصویر از صفحه منبع کاربر؛ فایل در مخزن کپی نشده",page:"https://www.digikala.com/mag/kebab-chiken/",src:"https://www.digikala.com/mag/wp-content/uploads/2024/08/homemade-joojeh-kabab-recipe.jpg"},\n {re:/چلو.?گردن/,file:"gha.jpg",credit:"آلامتو",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://www.alamto.com/cooking/cholo-gardan-recipe",src:"https://www.alamto.com/wp-content/uploads/2022/04/%D8%BA%D8%A7.jpg"},
 
  {re:/زرشک.?پلو|زرشک پلو/,file:"Zereshk_polo.jpg",credit:"تصویر: صاحب اثر، مالکیت عمومی",license:"Public domain",page:"https://commons.wikimedia.org/wiki/File:Zereshk_polo.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zereshk_polo.jpg"},
