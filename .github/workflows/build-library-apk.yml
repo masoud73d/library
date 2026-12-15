@@ -916,3 +916,5 @@ jobs:
 # Publish the verified local-dish photo update in the in-app updater.
 
 # Publish the cooking syntax fix in the in-app updater.
+
+# Publish the verified remaining cooking photo fixes in the signed Android Library APK [publish-apk].
