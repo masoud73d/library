@@ -1203,10 +1203,30 @@ function dishPhotoInfo(title){
  }
  return best;
 }
+const dishImageRecoveryCache = new Map();
+async function recoverDishImage(img){
+ if(!img || img.dataset.recovered==="1") return;
+ img.dataset.recovered="1";
+ const title=img.dataset.dish || img.alt || "";
+ const queries=[title+" غذای ایرانی",title+" Iranian traditional food"];
+ for(const query of queries){
+  try{
+   const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*";
+   let pending=dishImageRecoveryCache.get(api);
+   if(!pending){pending=fetch(api,{mode:"cors"}).then(r=>{if(!r.ok)throw new Error("image search failed");return r.json()});dishImageRecoveryCache.set(api,pending);}
+   const data=await pending;
+   const pages=Object.values(data.query?.pages||{});
+   const candidate=pages.find(p=>p.imageinfo?.[0]?.thumburl && /\.(jpe?g|png|webp)$/i.test(p.imageinfo[0].thumburl));
+   if(candidate){img.src=candidate.imageinfo[0].thumburl;return;}
+  }catch(e){}
+ }
+ img.classList.add("image-unavailable");
+ img.alt=title+" (تصویر در دسترس نیست)";
+}
 function dishIllustration(title){
  const photo=dishPhotoInfo(title);
- if(photo) return '<img class="dish-art" src="'+photo.src+'" alt="'+title+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
- return '<div class="dish-photo-missing" aria-label="تصویر اختصاصی این غذا هنوز آماده نشده"><span>🍽</span><strong>تصویر اختصاصی در حال آماده‌سازی</strong></div>';
+ const src=photo?photo.src:"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+ return '<img class="dish-art" src="'+src+'" alt="'+title+'" data-dish="'+title.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="recoverDishImage(this)">';
 }
 
 function list(){
