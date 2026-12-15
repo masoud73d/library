@@ -1081,12 +1081,37 @@ function openSheet(raw, tag, isLocal){
   $("bd").querySelectorAll(".ing span, ol li").forEach(el => {
     el.onclick = () => el.classList.toggle("done");
   });
+  if (!$("sheet").classList.contains("open")) {
+    history.pushState({ cookingSheet: true }, "", location.href);
+    sheetHistoryEntry = true;
+  }
   $("sheet").classList.add("open");
 }
 
-function closeSheet(){
+let sheetHistoryEntry = false;
+let ignoreSheetPopstate = false;
+
+function closeSheet(fromPopstate = false){
+  if (!$("sheet").classList.contains("open")) return;
   $("sheet").classList.remove("open");
+  if (fromPopstate) {
+    sheetHistoryEntry = false;
+    return;
+  }
+  if (sheetHistoryEntry) {
+    sheetHistoryEntry = false;
+    ignoreSheetPopstate = true;
+    history.back();
+  }
 }
+
+window.__libraryHandleAndroidBack = function(){
+  if ($("sheet").classList.contains("open")) {
+    closeSheet();
+    return true;
+  }
+  return false;
+};
 
 $("sel").onchange = e => {
   search = "";
@@ -1119,8 +1144,20 @@ window.addEventListener("keydown", e => {
   if(e.key === "Escape") closeSheet();
 });
 
+window.addEventListener("popstate", () => {
+  if (ignoreSheetPopstate) {
+    ignoreSheetPopstate = false;
+    return;
+  }
+  if ($("sheet").classList.contains("open")) {
+    closeSheet(true);
+  } else {
+    sheetHistoryEntry = false;
+  }
+});
+
 renderAll();
 </script>
-<!-- [publish-apk] Khorasan bulgur soup image mapping -->
+<!-- [publish-apk] Khorasan bulgur soup image and Android back handling -->
 </body>
 </html>
