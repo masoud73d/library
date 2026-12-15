@@ -967,7 +967,8 @@ const DISH_PHOTOS = [
  {re:/آش.?رشته/,file:"Ash_e_reshte.jpg",credit:"تصویر: Rye-96",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Ash_e_reshte.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ash_e_reshte.jpg"},
  {re:/میرزا.?قاسمی/,file:"Mirza-Qasemi_dish.jpg",credit:"تصویر: Diako1971",license:"CC BY-SA 3.0",page:"https://commons.wikimedia.org/wiki/File:Mirza-Qasemi_dish.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mirza-Qasemi_dish.jpg"},
  {re:/قیمه/,file:"Gheymeh_stew.jpg",credit:"تصویر: Kalpase",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Gheymeh_stew.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Gheymeh_stew.jpg"},
- {re:/دلمه/,file:"Stuffed_grape_leaves_Dolma.jpg",credit:"تصویر: Armineaghayan (نمونه دلمه برگ مو)",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg"}
+ {re:/دلمه/,file:"Stuffed_grape_leaves_Dolma.jpg",credit:"تصویر: Armineaghayan (نمونه دلمه برگ مو)",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg"},
+ {re:/اشکنه بلغور|بلغور شیر/,file:"ash-balghor-shir-1-1024x597.jpg",credit:"تصویر: Setare",license:"نمایش با ارجاع به منبع؛ مجوز بازتوزیع تأیید نشده",page:"https://setare.com/fa/news/8858/طرز-تهیه-آش-بلغور-شیر-نیشابوری-غذای-محلی-خراسان/",src:"https://setare.com/files/1404/09/15/ash-balghor-shir-1-1024x597.jpg"}
 ];
 function dishPhotoInfo(title){return DISH_PHOTOS.find(x=>x.re.test(title))||null}
 function dishIllustration(title){
@@ -1080,37 +1081,12 @@ function openSheet(raw, tag, isLocal){
   $("bd").querySelectorAll(".ing span, ol li").forEach(el => {
     el.onclick = () => el.classList.toggle("done");
   });
-  if (!$("sheet").classList.contains("open")) {
-    history.pushState({ cookingSheet: true }, "", location.href);
-    sheetHistoryEntry = true;
-  }
   $("sheet").classList.add("open");
 }
 
-let sheetHistoryEntry = false;
-let ignoreSheetPopstate = false;
-
-function closeSheet(fromPopstate = false){
-  if (!$("sheet").classList.contains("open")) return;
+function closeSheet(){
   $("sheet").classList.remove("open");
-  if (fromPopstate) {
-    sheetHistoryEntry = false;
-    return;
-  }
-  if (sheetHistoryEntry) {
-    sheetHistoryEntry = false;
-    ignoreSheetPopstate = true;
-    history.back();
-  }
 }
-
-window.__libraryHandleAndroidBack = function(){
-  if ($("sheet").classList.contains("open")) {
-    closeSheet();
-    return true;
-  }
-  return false;
-};
 
 $("sel").onchange = e => {
   search = "";
@@ -1141,18 +1117,6 @@ $("sheet").onclick = e => {
 };
 window.addEventListener("keydown", e => {
   if(e.key === "Escape") closeSheet();
-});
-
-window.addEventListener("popstate", () => {
-  if (ignoreSheetPopstate) {
-    ignoreSheetPopstate = false;
-    return;
-  }
-  if ($("sheet").classList.contains("open")) {
-    closeSheet(true);
-  } else {
-    sheetHistoryEntry = false;
-  }
 });
 
 renderAll();
