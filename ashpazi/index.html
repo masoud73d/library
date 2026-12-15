@@ -960,10 +960,15 @@ function dishPalette(title){
  return{food:"#a95e32",light:"#e9a75b",green:"#668b42",accent:"#d5b35b",kind:"stew"};
 }
 const DISH_PHOTOS = [
+ {re:/دویماج/,file:"01-dooymaj.webp",credit:"اسنپ",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://snapp.ir/blog/doymaj-recipe/",src:"https://snapp.ir/blog/wp-content/uploads/2022/09/01-%D8%AF%D9%88%DB%8C%D9%85%D8%A7%D8%AC.webp"},
+ {re:/گوزلمه/,file:"gozlameh.jpg",credit:"پارسی‌دی",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://parsiday.com/11444-gozlameh/",src:"https://parsiday.com/wp-content/uploads/2021/01/gozlameh.jpg"},
+ {re:/کشک.?بادمجان/,file:"کشک-بادمجان.jpg",credit:"نمناک",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://namnak.com/کشک-بادمجان-اصلی.p17143",src:"https://files.namnak.com/users/kk/aup/202103/99_pics/%DA%A9%D8%B4%DA%A9-%D8%A8%D8%A7%D8%AF%D9%85%D8%AC%D8%A7%D9%86.jpg"},
+ {re:/خورشت.?به|خورش.?به/,file:"خورش-به.jpg.webp",credit:"کتاب کاله",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://kalleh.com/book/recipe/طرز-تهیه-خورشت-به/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2021/01/%D8%AE%D9%88%D8%B1%D8%B4-%D8%A8%D9%87.jpg.webp"},
+
  {re:/عدس.?پلو/,file:"adas-polo.jpg",credit:"دیجی‌کالا مگ",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://www.digikala.com/mag/adas-polo-recipe/",src:"https://www.digikala.com/mag/wp-content/uploads/2020/10/adas-polo.jpg"},
  {re:/لوبیا.?پلو/,file:"Loobia-Polo-Recipe.jpg",credit:"دیجی‌کالا مگ",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://www.digikala.com/mag/lubia-polo-recipe/",src:"https://www.digikala.com/mag/wp-content/uploads/2020/09/Loobia-Polo-Recipe.jpg"},
  {re:/کباب.?چنجه/,file:"kabab-chenjeh3.jpg",credit:"مجله اکالا",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://blog.okala.com/kabab-chenjeh/",src:"https://blog.okala.com/wp-content/uploads/2025/01/kabab-chenjeh3.jpg"},
- {re:/آش.?دوغ/,file:"ash-dough.jpg",credit:"پارسی‌دی",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://parsiday.com/1529-ash-dough/",src:"https://parsiday.com/wp-content/uploads/2019/01/ash-dough.jpg"},
+ {re:/آش.?دوغ(?! بختیاری)/,file:"ash-dough.jpg",credit:"پارسی‌دی",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://parsiday.com/1529-ash-dough/",src:"https://parsiday.com/wp-content/uploads/2019/01/ash-dough.jpg"},
  {re:/آش.?شله.?قلمکار/,file:"ash-sholeh-ghalamkar.jpg",credit:"پارسی‌دی",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://parsiday.com/2087-ash-sholeh-ghalamkar/",src:"https://parsiday.com/wp-content/uploads/2019/02/ash-sholeh-ghalamkar.jpg"},
  {re:/خورشت.?آلو.?اسفناج|خورش.?آلو.?اسفناج/,file:"Plum-and-Spinach-Stew-recipe-8.png",credit:"دیجی‌کالا مگ",license:"مجوز بازنشر در صفحه منبع مشخص نشده؛ نمایش از نشانی تصویر صفحه",page:"https://www.digikala.com/mag/plum-and-spinach-stew-recipe/",src:"https://www.digikala.com/mag/wp-content/uploads/2020/12/Plum-and-Spinach-Stew-recipe-8.png"},
 
