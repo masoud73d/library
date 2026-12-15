@@ -961,7 +961,8 @@ function dishPalette(title){
 }
 const DISH_PHOTOS = [
  {re:/^آبگوشت متنجنه$/,file:"abgoosht-matanjaneh-kerman.jpg",credit:"تورین‌پرشیا؛ آبگوشت متنجنه کرمان",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://tourinpersia.com/طرز-تهیه-آبگوشت-متنجنه-کرمان/",src:"https://cdn.tourinpersia.com/main/2021/05/matanjaneh-kermani-1.jpg"},
- {re:/^آش پرپوله مزوره$/,file:"ash-parpoleh-kurdistan.jpg",credit:"کوکپد؛ آش پرپوله کردستان",license:"تصویر مستقیم از دستور؛ شرایط بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/15593074",src:"https://img-global.cpcdn.com/steps/7ccbd82fec4841b0/400x400cq80/photo.jpg"},
+ {re:/^آش پرپوله(?: مزوره)?$/,file:"ash-parpoleh-kurdistan.jpg",credit:"کوکپد؛ آش پرپوله کردستان",license:"تصویر مستقیم از دستور؛ شرایط بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/15593074",src:"https://img-global.cpcdn.com/steps/7ccbd82fec4841b0/400x400cq80/photo.jpg"},
+ {re:/^آبگوشت مزوره$/,file:"abgoosht-mazoreh-qom.jpg",credit:"طبایع؛ آبگوشت مزوره",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام وب‌سایت",page:"https://tabaye.ir/abgoshte-mazore/",src:"https://tabaye.ir/wp-content/uploads/2020/06/8134559_173.jpg"},
  {re:/^کوفته قمی$/,file:"koofteh-qomi.jpg",credit:"کجارو؛ کوفته قمی",license:"تصویر مستقیم از صفحه معرفی غذا؛ شرایط بازنشر مستقل مشخص نشده",page:"https://iran-beautiful.blogfa.com/tag/قم",src:"https://images.kojaro.com/2015/12/%DA%A9%D9%88%D9%81%D8%AA%D9%87-%D9%82%D9%85-.jpg"},
  {re:/^کوکو[‌ ]شیرین قزوینی$/,file:"koko-shirin-qazvini.jpg",credit:"طبایع؛ کوکوی شیرین قزوین",license:"صفحه منبع استفاده غیرتجاری همراه با ذکر منبع را مجاز دانسته",page:"https://tabaye.ir/kokoye-shirine-ghazvin/",src:"https://tabaye.ir/wp-content/uploads/2020/06/image.jpg"},
  {re:/^رب[‌ ]پلو شیرازی$/,file:"rob-polo-shirazi.jpg",credit:"سبزوار امروز؛ رب‌پلوی شیرازی",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://sabzevartoday.ir/post/طرز-تهیه-رب-پلو-شیرازی-مجلسی-2877",src:"https://sabzevartoday.ir/upload/2024/07/03/5af090d7d66ecdd-073efbcc0b87fd-1828d08c56.jpg"},
@@ -1234,7 +1235,7 @@ function dishPhotoInfo(title){
 }
 function dishIllustration(title){
  const photo=dishPhotoInfo(title);
- if(photo) return '<img class="dish-art" src="'+photo.src+'" alt="'+title+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+ if(photo) return '<img class="dish-art" src="'+photo.src+'" alt="'+title+'" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">';
  return '<div class="dish-photo-missing" role="img" aria-label="'+title+'">تصویر این غذا هنوز ثبت نشده</div>';
 }
 
