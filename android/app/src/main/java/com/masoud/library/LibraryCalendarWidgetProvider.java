@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.PowerManager;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.Locale;
@@ -47,7 +48,8 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         super.onReceive(context,intent);
         String action=intent==null?null:intent.getAction();
         if(ACTION_MINUTE_TICK.equals(action)||Intent.ACTION_DATE_CHANGED.equals(action)
-                ||Intent.ACTION_TIME_CHANGED.equals(action)||Intent.ACTION_TIMEZONE_CHANGED.equals(action)){
+                ||Intent.ACTION_TIME_CHANGED.equals(action)||Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+                ||Intent.ACTION_USER_PRESENT.equals(action)){
             updateAll(context);
         }
     }
@@ -59,19 +61,25 @@ public class LibraryCalendarWidgetProvider extends AppWidgetProvider {
         long next=(now/60000L+1L)*60000L;
         PendingIntent operation=clockAlarmIntent(context);
         try{
-            if(android.os.Build.VERSION.SDK_INT>=31){
-                if(alarm.canScheduleExactAlarms()){
-                    alarm.setExact(AlarmManager.RTC,next,operation);
-                }else{
-                    // Exact-alarm access is user-controlled on Android 12+.
-                    // Keep the widget updating as closely as the system permits until access is granted.
-                    alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
-                }
+            PowerManager power=(PowerManager)context.getSystemService(Context.POWER_SERVICE);
+            boolean screenInteractive=power!=null&&power.isInteractive();
+
+            // The widget is not visible while the screen is off. Avoid waking the device
+            // just to repaint it; refresh immediately on ACTION_USER_PRESENT instead.
+            if(android.os.Build.VERSION.SDK_INT>=23&&!screenInteractive){
+                alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
+                return;
+            }
+
+            if(android.os.Build.VERSION.SDK_INT>=31&&!alarm.canScheduleExactAlarms()){
+                // Exact-alarm access is optional. Use the best permitted fallback;
+                // unlocking the phone also forces an immediate refresh.
+                alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
             }else{
                 alarm.setExact(AlarmManager.RTC,next,operation);
             }
         }catch(SecurityException denied){
-            // A settings change can revoke exact-alarm access between the check and scheduling.
+            // Exact-alarm access can be revoked between the permission check and scheduling.
             if(android.os.Build.VERSION.SDK_INT>=23){
                 alarm.setAndAllowWhileIdle(AlarmManager.RTC,next,operation);
             }else{
