@@ -222,6 +222,8 @@ public class MainActivity extends Activity {
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 android.webkit.WebResourceResponse animalAsset = interceptPersistentAnimalAsset(request);
                 if (animalAsset != null) return animalAsset;
+                android.webkit.WebResourceResponse cachedImage = interceptPersistentImage(request);
+                if (cachedImage != null) return cachedImage;
                 return assetLoader.shouldInterceptRequest(request.getUrl());
             }
 
@@ -441,6 +443,120 @@ public class MainActivity extends Activity {
 
         offlineFallbackLoaded = true;
         webView.loadUrl("https://appassets.androidplatform.net/assets/offline/index.html");
+    }
+
+    // Persist image resources in app-private storage so photos remain available
+    // across app launches and are not lost when WebView's own HTTP cache is cleared.
+    private android.webkit.WebResourceResponse interceptPersistentImage(WebResourceRequest request) {
+        if (request == null || !"GET".equalsIgnoreCase(request.getMethod())) return null;
+        Uri uri = request.getUrl();
+        if (uri == null || !"https".equalsIgnoreCase(uri.getScheme())) return null;
+
+        String url = uri.toString();
+        String accept = "";
+        try {
+            Map<String, String> requestHeaders = request.getRequestHeaders();
+            if (requestHeaders != null) {
+                for (Map.Entry<String, String> header : requestHeaders.entrySet()) {
+                    if ("accept".equalsIgnoreCase(header.getKey())) {
+                        accept = header.getValue() == null ? "" : header.getValue().toLowerCase(Locale.ROOT);
+                        break;
+                    }
+                }
+            }
+        } catch (Exception ignored) { }
+        String path = uri.getPath() == null ? "" : uri.getPath().toLowerCase(Locale.ROOT);
+        boolean imageRequest = accept.contains("image/")
+                || path.matches(".*\\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)(\\?.*)?$");
+        if (!imageRequest) return null;
+
+        File cacheDir = new File(getFilesDir(), "persistent-image-cache");
+        if (!cacheDir.exists() && !cacheDir.mkdirs()) return null;
+
+        HttpURLConnection connection = null;
+        File imageFile = null;
+        File mimeFile = null;
+        File tempFile = null;
+        try {
+            String key = sha256(url);
+            imageFile = new File(cacheDir, key + ".img");
+            mimeFile = new File(cacheDir, key + ".mime");
+
+            if (imageFile.isFile() && imageFile.length() > 0 && mimeFile.isFile()) {
+                String mime = readSmallTextFile(mimeFile);
+                if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("image/")) {
+                    imageFile.setLastModified(System.currentTimeMillis());
+                    return persistentImageResponse(imageFile, mime);
+                }
+            }
+
+            tempFile = new File(cacheDir, key + ".part");
+            connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(18000);
+            connection.setReadTimeout(60000);
+            connection.setInstanceFollowRedirects(true);
+            connection.setRequestProperty("Accept-Encoding", "identity");
+            connection.setRequestProperty("Accept", "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8");
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+
+            int status = connection.getResponseCode();
+            if (status < 200 || status >= 300) return null;
+            String contentType = connection.getContentType();
+            String mime = contentType == null ? "" : contentType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+            if (!mime.startsWith("image/")) return null;
+
+            try (InputStream input = connection.getInputStream();
+                 FileOutputStream output = new FileOutputStream(tempFile)) {
+                byte[] buffer = new byte[16384];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.getFD().sync();
+            }
+            if (!tempFile.isFile() || tempFile.length() == 0) return null;
+
+            if (!tempFile.renameTo(imageFile)) {
+                if (imageFile.exists()) imageFile.delete();
+                if (!tempFile.renameTo(imageFile)) return null;
+            }
+            try (FileOutputStream output = new FileOutputStream(mimeFile)) {
+                output.write(mime.getBytes(StandardCharsets.UTF_8));
+                output.getFD().sync();
+            }
+            return persistentImageResponse(imageFile, mime);
+        } catch (Exception ignored) {
+            // Let WebView perform its regular request if a resource cannot be cached.
+            return null;
+        } finally {
+            if (tempFile != null && tempFile.exists()) tempFile.delete();
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private String readSmallTextFile(File file) {
+        try (InputStream input = new FileInputStream(file);
+             java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream()) {
+            byte[] buffer = new byte[256];
+            int count;
+            while ((count = input.read(buffer)) != -1 && output.size() < 1024) output.write(buffer, 0, count);
+            return new String(output.toByteArray(), StandardCharsets.UTF_8).trim();
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private android.webkit.WebResourceResponse persistentImageResponse(File file, String mime) {
+        try {
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", "*");
+            headers.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+            headers.put("Cache-Control", "public, max-age=31536000, immutable");
+            headers.put("Content-Length", String.valueOf(file.length()));
+            return new android.webkit.WebResourceResponse(
+                    mime, null, 200, "OK", headers, new FileInputStream(file));
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     // Persist the animal 3D runtime and GLB files independently of WebView's
