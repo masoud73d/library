@@ -1,5 +1,5 @@
 name: Build Library APK
-# Publish verified cooking encyclopedia fix [publish-apk]
+# Publish persistent image cache for Android WebView [publish-apk]
 # Release includes the origin-scoped native speech bridge, full Moein dataset, and GPLv2 source license.
 
 on:
