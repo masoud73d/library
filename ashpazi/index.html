@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- publish food photo update -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -1012,6 +1011,9 @@ const DISH_PHOTOS = [
  {re:/^جوجه کباب زعفرانی$/,file:"joojeh-kabab.jpg",credit:"دیجی‌کالا مگ",license:"تصویر مستقیم استخراج‌شده از صفحه ارسالی کاربر",page:"https://www.digikala.com/mag/kebab-chiken/",src:"https://www.digikala.com/mag/wp-content/uploads/2024/08/homemade-joojeh-kabab-recipe.jpg"},
 
  {re:/^لَلَک بوشهری$/,file:"lalak-majlesi.jpg",credit:"دانشگاه علوم پزشکی بوشهر",license:"صفحه اعلام کرده کلیه حقوق سایت محفوظ است؛ مجوز بازنشر مشخص نیست",page:"https://savanehhp.bpums.ac.ir/Fa/DynPages-3428.htm",src:"https://savanehhp.bpums.ac.ir/uploadedFiles/newsFiles/6d68ace500154f2.jpg"},
+ {re:/^گمنه بوشهری$/,file:"gomneh-bushehri.jpg",credit:"کوکپد؛ دستور گمنه بوشهری یا للک",license:"تصویر مستقیم از صفحه دستور؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/12929772",src:"https://img-global.cpcdn.com/recipes/c055b1863e6142ab/680x781cq80/%DA%AF%D9%85%D9%86%D9%87-%D8%A8%D9%88%D8%B4%D9%87%D8%B1%DB%8C-%DB%8C%D8%A7-%D9%84%D9%84%DA%A9-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^شله امیری$/,file:"sheleh-amiri-ilam.jpg",credit:"پارسی‌دی؛ غذای محلی استان ایلام",license:"استفاده با لینک مستقیم منبع؛ شرایط بازنشر مستقل مشخص نشده",page:"https://parsiday.com/5269-sheleh-amiri-ilam/",src:"https://parsiday.com/wp-content/uploads/2020/04/%D8%B4%D9%84%D9%87-%D8%A7%D9%85%DB%8C%D8%B1%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%DB%8C%D9%84%D8%A7%D9%85-Sheleh-Amira-Ilam.jpg"},
+ {re:/^قله‌ماسوا$/,file:"qele-masawa-ilam.jpg",credit:"مزه‌ها؛ قله ماسوا ایلام",license:"طبق اعلام صفحه، استفاده با ذکر منبع و لینک مجاز است",page:"https://mazehha.wordpress.com/%D9%82%D9%84%D9%87-%D9%85%D8%A7%D8%B3%D9%88%D8%A7-%D8%A7%DB%8C%D9%84%D8%A7%D9%85/",src:"https://mazehha.wordpress.com/wp-content/uploads/2025/05/qeleh-masava.jpg"},
 
  {re:/^نان کسمه قمی$/,file:"نان-کسمه.jpg",credit:"ویکی‌پدیای فارسی",license:"تصویر بندانگشتی صفحه ارسالی؛ مجوز فایل باید در صفحه پرونده بررسی شود",page:"https://fa.wikipedia.org/wiki/کسمه",src:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/%D9%86%D8%A7%D9%86_%DA%A9%D8%B3%D9%85%D9%87.jpg/330px-%D9%86%D8%A7%D9%86_%DA%A9%D8%B3%D9%85%D9%87.jpg"},
 
@@ -1094,9 +1096,113 @@ const DISH_PHOTOS = [
  {re:/میرزا.?قاسمی/,file:"Mirza-Qasemi_dish.jpg",credit:"تصویر: Diako1971",license:"CC BY-SA 3.0",page:"https://commons.wikimedia.org/wiki/File:Mirza-Qasemi_dish.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mirza-Qasemi_dish.jpg"},
  {re:/قیمه/,file:"Gheymeh_stew.jpg",credit:"تصویر: Kalpase",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Gheymeh_stew.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Gheymeh_stew.jpg"},
  {re:/دلمه/,file:"Stuffed_grape_leaves_Dolma.jpg",credit:"تصویر: Armineaghayan (نمونه دلمه برگ مو)",license:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Stuffed_grape_leaves_(Dolma)_and_vegetables_in_a_pot.jpg"},
- {re:/اشکنه بلغور|بلغور شیر/,file:"ash-balghor-shir-1-1024x597.jpg",credit:"تصویر: Setare",license:"نمایش با ارجاع به منبع؛ مجوز بازتوزیع تأیید نشده",page:"https://setare.com/fa/news/8858/طرز-تهیه-آش-بلغور-شیر-نیشابوری-غذای-محلی-خراسان/",src:"https://setare.com/files/1404/09/15/ash-balghor-shir-1-1024x597.jpg"}
+ {re:/اشکنه بلغور|بلغور شیر/,file:"ash-balghor-shir-1-1024x597.jpg",credit:"تصویر: Setare",license:"نمایش با ارجاع به منبع؛ مجوز بازتوزیع تأیید نشده",page:"https://setare.com/fa/news/8858/طرز-تهیه-آش-بلغور-شیر-نیشابوری-غذای-محلی-خراسان/",src:"https://setare.com/files/1404/09/15/ash-balghor-shir-1-1024x597.jpg"},
+
+ {re:/شیر.?پلوی تبریزی/,file:"shir-polo-tabrizi.jpg",credit:"منبع: طبایع",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://tabaye.ir/",src:"https://tabaye.ir/wp-content/uploads/2020/06/%D8%B4%DB%8C%D8%B1-%D9%BE%D9%84%D9%88%DB%8C-%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%DB%8C-1.jpg"},
+ {re:/آش ترش زنجان/,file:"ash-torsh-zanjan.jpg",credit:"منبع: لست‌سکند",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://lastsecond.ir/blog/9043-zanjan-national-day",src:"https://last-cdn.com/2020/07/26/pjvEOsHSkpGCbYANvqQhiPQ2LfkV8Ek2RqlkUuFR.jpeg"},
+ {re:/پیازو زنجان|پیازو زنجانی/,file:"piyazo-zanjan.jpg",credit:"کتاب کاله؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور کتاب کاله",page:"https://kalleh.com/book/recipe/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D9%BE%DB%8C%D8%A7%D8%B2%D9%88/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2025/11/how-to-make-piazoo.jpg"},
+ {re:/شش.?انداز زنجانی/,file:"shesh-andaz-zanjan.jpg",credit:"منبع: لست‌سکند",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://lastsecond.ir/blog/9043-zanjan-national-day",src:"https://last-cdn.com/2020/07/26/iE69vDbOZdAtRqMkMGinUSR2qe1ZtrvFX9xevYCi.jpeg"},
+ {re:/بوغدا.?آشی/,file:"boghda-ashi.jpg",credit:"منبع: خوردنی‌ها",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://khordanihaa.ir/recipe/%D8%A8%D9%88%D8%BA%D8%AF%D8%A7-%D8%A2%D8%B4%DB%8C",src:"https://khordanihaa.ir/upload/product/0.08730800-1617861316.jpg"},
+ {re:/خورش هویج و پسته/,file:"khoresh-havij-peste.jpg",credit:"کتاب کاله؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور کتاب کاله",page:"https://kalleh.com/book/recipe/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%AE%D9%88%D8%B1%D8%B4%D8%AA-%D9%87%D9%88%DB%8C%D8%AC-%D8%A8%D8%A7-%DA%AF%D9%88%D8%B4%D8%AA-%D8%A8%D9%87-%D8%B1%D9%88%D8%B4-%D8%A7%D8%B5%D9%84%DB%8C/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2024/12/carrot-stew-recipe-1.jpg"},
+ {re:/مانی.?پلو دامغانی|مانی.?پلو/,file:"mani-polo-damghani.jpg",credit:"خبرگزاری میراث آریا؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه خبرگزاری میراث آریا",page:"https://www.chtn.ir/news/14010724980480/%D9%85%D8%A7%D9%86%DB%8C-%D9%BE%D9%84%D9%88-%D8%BA%D8%B0%D8%A7%DB%8C-%D8%A7%D8%B5%DB%8C%D9%84-%D8%AF%D8%A7%D9%85%D8%BA%D8%A7%D9%86",src:"https://www.chtn.ir/x3BPP"},
+ {re:/شله.?ماسی|شله دووی/,file:"shole-masi.jpg",credit:"منبع: زولبیا",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://zolbiya.ir/",src:"https://iranianluxuries.ir/wp-content/uploads/2022/03/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D8%B3%D9%86%D8%AA%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%DB%8C%D9%84%D8%A7%D9%85-%DA%A9%D8%AC%D8%A7%D8%B1%D9%88-1200x900-1-1024x768.jpg"},
+ {re:/^آش جوشواره$/,file:"ash-joshvareh.jpg",credit:"کوکپد؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور کوکپد",page:"https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/16692168",src:"https://img-global.cpcdn.com/recipes/793e645dd34164f9/680x781cq80/%D8%A2%D8%B4-%D8%AC%D9%88%D8%B4%D9%88%D8%A7%D8%B1%D9%87-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/خرما.?پلو خوزستانی|خرما.?پلو/,file:"khorma-polo-khuzestani.jpg",credit:"منبع: کجارو (بازنشر در SHMI)",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/",src:"https://images.kojaro.com/2021/2/ae72faab-8230-4adf-9d90-bcf551554f31.jpg"},
+ {re:/خورش بامیه خوزستانی|خورشت بامیه خوزستانی/,file:"khoresh-bamieh-khuzestani.jpg",credit:"منبع: کجارو (بازنشر در SHMI)",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/",src:"https://images.kojaro.com/2021/2/7d5514b7-4004-4cec-b00e-2f840e713507.jpg"},
+ {re:/فلافل اهوازی/,file:"falafel-ahvazi.jpg",credit:"منبع: کجارو (بازنشر در SHMI)",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/",src:"https://images.kojaro.com/2021/2/93f8a79c-66be-4d56-a953-1fd8cbd8aefa.jpg"},
+ {re:/بز.?قورمه|بزقرمه/,file:"boz-ghorme-kermani.jpg",credit:"منبع: آفتاب",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://aftabir.com/index.php/article/show/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D9%BE%D8%AE%D8%AA-%D8%A8%D8%B2%D9%82%D9%88%D8%B1%D9%85%D9%87-%D8%BA%D8%B0%D8%A7%DB%8C-%D8%A7%D8%B5%DB%8C%D9%84-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%DB%8C",src:"https://aftabir.com/article/articles/pictures/aftabx_cookings/1661976132.jpg"},
+ {re:/آش عباسعلی/,file:"ash-abbasali-kermanshahi.jpg",credit:"منبع: نمناک",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://namnak.com/%D8%A2%D8%B4-%D8%B9%D8%A8%D8%A7%D8%B3%D8%B9%D9%84%DB%8C.p13561",src:"https://files.namnak.com/users/kk/aup/201812/837_pics/%D8%A2%D8%B4-%D8%B9%D8%A8%D8%A7%D8%B3%D8%B9%D9%84%DB%8C.webp"},
+ {re:/دنده.?کباب کرمانشاهی/,file:"dande-kabab-kermanshahi.jpg",credit:"منبع: ایران‌وی‌تورز",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://iranwaytours.com/food-and-restaurant/2515/",src:"https://last-cdn.com/2018/07/23/ZHmC0Hr2XMgJaZSZ9HI1VHHkcG6UOFG98wktnYTb.jpeg"},
+ {re:/آش سورانه/,file:"ash-suraneh-kermanshahi.jpg",credit:"منبع: ایران‌وی‌تورز",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://iranwaytours.com/food-and-restaurant/2515/",src:"https://last-cdn.com/2018/07/23/ww5J3NF4fa5sUNLgMYZH6F1wuzymEZLLoZn6RCvq.jpeg"},
+
+ {re:/ساطری.?پلو/,file:"sateri-polo-khorasani.jpg",credit:"منبع: پی‌جو",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://payju.ir/content/%D8%B3%D8%A7%D8%B7%D8%B1%DB%8C-%D9%BE%D9%84%D9%88-%D8%9B%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86",src:"https://payju.ir/sites/default/files/user/9412/1645477_179.jpg"},
+ {re:/کباب زردک اصفهانی|کباب زردک/,file:"kabab-zardak-esfahani.jpg",credit:"منبع: دروازه پرشیا",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://gateofpersia.com/post/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%DA%A9%D8%A8%D8%A7%D8%A8-%D8%B2%D8%B1%D8%AF%DA%A9-%D8%B4%D8%A7%D9%85%DB%8C-%D8%AE%D9%88%D8%B4%D9%85%D8%B2%D9%87-8697",src:"https://gateofpersia.com/upload/2024/12/23/1eff5a2f238991c-01d4a0b33c433-e39ec5442d01.jpg"},
+
+ {re:/کشک سالاری/,file:"kashk-salari-birjand.jpg",credit:"منبع: طبایع",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام خود سایت",page:"https://tabaye.ir/kashk-salari/",src:"https://tabaye.ir/wp-content/uploads/2020/06/1152208.jpg"},
+ {re:/شورجه ارومیه/,file:"shorje-urmia.jpg",credit:"منبع: طبایع",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام خود سایت",page:"https://tabaye.ir/shorje-oromiye/",src:"https://tabaye.ir/wp-content/uploads/2020/06/%D8%B4%D9%88%D8%B1%D8%AC%D9%87-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3-1.jpg"},
+ {re:/ارومیه.?خورش|خورش ارومیه/,file:"khoresh-urmia.jpg",credit:"منبع: طبایع",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام خود سایت",page:"https://tabaye.ir/khireshe-oromiye/",src:"https://tabaye.ir/wp-content/uploads/2020/06/%D8%AE%D9%88%D8%B1%D8%B4-%D9%84%D9%88%D8%A8%DB%8C%D8%A7%DB%8C-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-1.jpg"},
+
+ {re:/لخ.?لخ ماهی|لخلاخ/,file:"lakh-lakh-mahi.jpg",credit:"منبع: طبایع",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام خود سایت",page:"https://tabaye.ir/lakh-lakh/",src:"https://tabaye.ir/wp-content/uploads/2020/06/%D9%84%D8%AE-%D9%84%D8%AE-%D9%85%D8%AD%D9%84%DB%8C.jpg"},
+
+ {re:/قارنی.?یاریخ تبریزی|قارنی یاریخ/,file:"qarni-yariq-tabrizi.jpg",credit:"منبع: لست‌سکند",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://lastsecond.ir/blog/6647-traditional-food-tabriz",src:"https://last-cdn.com/2024/02/27/VSEGnmcIyrJ997wwe1aNb8EMtFSBxH6gOszzKBgj.jpg"},
+
+ {re:/دوپیازه آلوی شیرازی|دوپیازه آلو شیرازی/,file:"do-piaze-alo-shirazi.jpg",credit:"مجله کوروش؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور مجله کوروش",page:"https://blog.okcs.com/dopiazeh-aloo-recipe/",src:"https://blog.okcs.com/wp-content/uploads/2023/10/4121fa0a-789c-4d40-a120-6d16d4da8f43.jpg"},
+ {re:/کوفته هلوی شیرازی/,file:"koofteh-holoo-shirazi.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D8%A7%D8%B2-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%84%D9%88%D9%87%D8%A7-%D8%AA%D8%A7-%DB%8C%D8%AE%D9%86/",src:"https://images.kojaro.com/2016/11/d5532798-a3cd-4fa7-955b-83007950f7ed.jpg"},
+ {re:/رب.?پلو شیرازی/,file:"rob-polo-shirazi.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D8%A7%D8%B2-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%84%D9%88%D9%87%D8%A7-%D8%AA%D8%A7-%DB%8C%D8%AE%D9%86/",src:"https://images.kojaro.com/2016/11/05c7f18a-f2e2-41dc-b248-b32d12559780.jpg"},
+ {re:/کوکو.?شیرین قزوینی|کوکوشیرین قزوینی/,file:"koko-shirin-qazvini.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D8%B3%D9%86%D8%AA%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%82%D8%B2%D9%88%DB%8C%D9%86-%DA%A9%D8%AC%D8%A7%D8%B1%D9%88/",src:"https://images.kojaro.com/2021/4/a20b766e-d89e-4d29-837d-c8cd92232556.jpg"},
+ {re:/دیماج قزوینی|دویماج قزوینی/,file:"dimaj-qazvini.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D8%B3%D9%86%D8%AA%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%82%D8%B2%D9%88%DB%8C%D9%86-%DA%A9%D8%AC%D8%A7%D8%B1%D9%88/",src:"https://images.kojaro.com/2021/4/3fecc462-52de-4d09-a83b-770f1a11ba1a.jpg"},
+
+ {re:/شلکینه/,file:"shalkhineh-kurdistan.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%AC%D8%A7%D8%B1%D9%88/",src:"https://images.kojaro.com/2021/3/568b0f16-98f9-4886-8f62-d2661932a184.jpg"},
+ {re:/قایرمه/,file:"qayrmeh-kurdistan.jpg",credit:"منبع: کجارو، بازنشر در SHMI",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://shmi.ir/%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D9%85%D8%AD%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%AC%D8%A7%D8%B1%D9%88/",src:"https://images.kojaro.com/2021/3/baf58a07-514e-4c69-addb-b9a06bcaa6a7.jpg"},
+
+ {re:/کشک کدو کرمانی|کشک کدو/,file:"kashk-kadoo-kermani.jpg",credit:"منبع: طبایع",license:"استفاده غیرتجاری با ذکر منبع طبق اعلام خود سایت",page:"https://tabaye.ir/curd-and-zucchini/",src:"https://tabaye.ir/wp-content/uploads/2021/01/Untitled-1.jpg"},
+
+ {re:/اردک شکم.?پر مازندرانی|اردک شکم پر/,file:"ordak-shekampor-mazandarani.jpg",credit:"منبع: اهدا بلاگ",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://ehdablog.ir/post/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%A7%D8%B1%D8%AF%DA%A9-%D8%B4%DA%A9%D9%85-%D9%BE%D8%B1-%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%AC%D9%84%D8%B3%DB%8C-9815",src:"https://ehdablog.ir/upload/2022/03/03/7bfe7b7e4ead-74d74cd184682e-db3884345ca7.jpg"},
+
+ {re:/کباب سرداشی همدانی|کباب سرداشی/,file:"kabab-sardashi-hamedani.jpg",credit:"منبع: ویستا، عکس ارسالی مخاطب آخرین خبر",license:"تصویر منتشرشده در وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://vista.ir/n/akharinkhabar/0gm6r",src:"https://vista.ir/news/u/2026-06-21/akharinkhabar-0gm6r.jpg"},
+
+ {re:/آبگوشت قورمه همدانی|آبگوشت قرمه همدانی/,file:"abgoosht-ghorme-hamedani.jpg",credit:"منبع: سماء پروتئین",license:"تصویر از وب‌سایت ایرانی؛ مجوز بازنشر مستقل تأیید نشده",page:"https://samaprotein.ir/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%A2%D8%A8%DA%AF%D9%88%D8%B4%D8%AA-%D9%82%D8%B1%D9%85%D9%87-%D9%85%D8%B9%D8%B1%D9%88%D9%81-%D9%87%D9%85%D8%AF%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-6-%D9%82/",src:"https://samaprotein.ir/wp-content/uploads/2022/06/%D8%A7%D8%A8%DA%AF%D9%88%D8%B4%D8%AA-2.jpg"},
+ {re:/^مرجوخورش طالقان$/,file:"مرجوخورش-طالقان.jpg",credit:"مثبت یک",license:"تصویر مستقیم از صفحه دستور غذای ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://mosbate1.ir/مرجو-خورش/",src:"https://mosbate1.ir/wp-content/uploads/2020/04/lentil-stew-sausage-horiz-a-1200.jpg"},
+
+ {re:/^گوشت و لوبیا اصفهان$/,file:"گوشت-و-لوبیا-اصفهان.webp",credit:"سراشپز پاپیون",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://sarashpazpapion.com/recipe/8144/گوشت-لوبیا",src:"https://sarashpazpapion.com/content/files/recipes/pictures/org/2017/12/18/0d6ae0276470c7dd3f0f7782f3b36cf6JnZKlisaN3hVJOoj.webp"},
+ {re:/^ماش و قمری اصفهان$/,file:"ماش-و-قمری-اصفهان.webp",credit:"سراشپز پاپیون",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://sarashpazpapion.com/recipe/7610/ماش-قمری",src:"https://sarashpazpapion.com/content/files/recipes/pictures/org/2017/11/02/512dbdb3ed5aa5970f1280b56120cdd2CmldARRQDc99jW83.webp"},
+ {re:/^یخمه ترش$/,file:"یخمه-ترش.webp",credit:"سراشپز پاپیون",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://sarashpazpapion.com/recipe/2216/یخمه-ترش",src:"https://sarashpazpapion.com/content/files/recipes/pictures/web/2016/10/8/26fa4hevcv34m6v286vh89e1u51qbqadZADTMQzjLERZ0n8E.webp"},
+ {re:/^شله بریان زیره$/,file:"شله-بریان-زیره.jpg",credit:"کوکپد",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/24071562",src:"https://img-global.cpcdn.com/recipes/5119735ac34d65a9/640x640sq80/photo.jpg"},
+ {re:/^کوفته شوید باقالی اصفهان$/,file:"کوفته-شوید-باقالی-اصفهان.jpg",credit:"کوکپد",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/rl/غذای%20سنتی%20اصفهان",src:"https://img-global.cpcdn.com/recipes/aa4a960797447d54/120x160f0.5_0.449187_1.0q50/%DA%A9%D9%88%D9%81%D8%AA%D9%87-%D8%B4%D9%88%DB%8C%D8%AF-%D8%A8%D8%A7%D9%82%D8%A7%D9%84%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^نخود آب به لیمو اصفهانی$/,file:"نخود-آب-به-لیمو.jpg",credit:"کوکپد",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/7747887",src:"https://img-global.cpcdn.com/recipes/feae08f39d4a6a69/640x640sq80/photo.jpg"},
+ {re:/^کباب مشتی$/,file:"کباب-مشتی-اصفهان.webp",credit:"ویستا / دلگرم",license:"تصویر مستقیم از صفحه ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://vista.ir/2611/326/wyou3/کباب-زردک-اصفهانی",src:"https://vista.ir/news/u/2026-11-20/delgarm-wyou3.webp"},
+ {re:/^آش کلم ارومیه$/,file:"آش-کلم-ارومیه.jpg",credit:"کوکپد",license:"تصویر مستقیم از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/26671367",src:"https://img-global.cpcdn.com/recipes/bfd6954fe2f9a762/112x112f0.5_0.473951_1.0q80/%D8%A2%D8%B4-%DA%A9%D9%84%D9%85-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-%DB%8C%D8%B1%D8%AA%D8%AE%D9%84%DB%8C-%DB%8C%D8%A7-%D8%AA%D8%B1%D8%B4%D9%88%D9%84%D9%87-%D8%A2%D8%B4-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^ته‌چین گرمساری$/,file:"ته-چین-گرمساری.jpg",credit:"کتاب کاله",license:"تصویر از صفحه دستور غذای ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://kalleh.com/book/recipe/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87-%DA%86%DB%8C%D9%86-%DA%AF%D8%B1%D9%85%D8%B3%D8%A7%D8%B1%DB%8C/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2025/07/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%AA%D9%87%E2%80%8C%DA%86%DB%8C%D9%86-%DA%AF%D8%B1%D9%85%D8%B3%D8%A7%D8%B1%DB%8C.jpg"},
+
+ {re:/^آش سماق اصفهان$/,file:"آش-سماق-اصفهان.webp",credit:"وان‌تاچ‌فود",license:"تصویر از صفحه دستور غذای ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://1touchfood.com/%D8%A2%D8%B4-%D8%B3%D9%85%D8%A7%D9%82/",src:"https://1touchfood.com/wp-content/uploads/2020/08/%D8%B3%D9%85%D8%A7%D9%82-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-1.jpg.webp"},
+ {re:/^آش شله.?قلمکار(?: اصفهان(?:ی)?)?$/,file:"آش-شله-قلمکار-اصفهانی.jpg",credit:"کتاب کاله",license:"تصویر از صفحه دستور غذای ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://kalleh.com/book/recipe/%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%A2%D8%B4-%D8%B4%D9%84%D9%87-%D9%82%D9%84%D9%85%DA%A9%D8%A7%D8%B1-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D8%B5%DB%8C%D9%84/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2024/12/ashe-shole-ghalamkar-isfahani-recipe.jpg"},
+ {re:/^دویماج تبریزی$/,file:"dooymaj-tabrizi.jpg",credit:"آی‌رخ",license:"تصویر از صفحه منبع ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://ayrokh.ir/post/طرز-تهیه-دویماج-یک-میان-وعده-9000",src:"https://ayrokh.ir/upload/2024/12/23/05b0411399d2-0f94887de-6d7c5dc3ded5b65e6.jpg"},
+ {re:/^پیچاق قیمه$/,file:"pichagh-gheymeh.jpg",credit:"خوراکی‌ها",license:"تصویر از صفحه منبع ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://khordanihaa.ir/recipe/پیچاق-قیمه",src:"https://khordanihaa.ir/upload/product/0.94019000-1616055339.jpg"},
+ {re:/^کباب بختیاری$/,file:"bakhtiari-kebab.webp",credit:"آشپزون",license:"تصویر از صفحه منبع ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://ashpazoon.ir/طرز-تهیه-کباب-بختیاری-رستورانی/",src:"https://ashpazoon.ir/wp-content/uploads/2024/09/Bakhtiari-kebab-recipe2.webp"},
+ {re:/^اشکنه بلغور$/,file:"eshkeneh-balghor.webp",credit:"شکمو؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور شکمو",page:"https://shekamofood.ir/balghour-shir-mashhadi-recipe/",src:"https://shekamofood.ir/wp-content/uploads/2026/11/balghour-shir-mashhadi-recipe.webp"},
+ {re:/^آش ترش زنجان$/,file:"ash-torsh-zanjan.jpg",credit:"کوچ‌نشین",license:"تصویر از صفحه منبع ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://koochneshin.ir/آش-ترش-زنجان/",src:"https://koochneshin.ir/wp-content/uploads/2025/11/iranwatching-1286-1591637319-ash-torsh-zanjan-780x470.jpg"},
+ {re:/^قیمه‌نثار قزوینی$/,file:"gheymeh-nesar-qazvini.jpg",credit:"پیام جوان",license:"تصویر از صفحه منبع ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://payamjavan.com/pj181_farangis/",src:"https://payamjavan.com/wp-content/uploads/2024/10/%D9%82%DB%8C%D9%85%D9%87-%D9%86%D8%AB%D8%A7.jpg"},
+ {re:/^خورش خلال کرمانشاهی$/,file:"khoresh-khalal-kermanshahi.jpg",credit:"کوکپد",license:"تصویر از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/جستجو/خورش%20خلال%20کرمانشاه",src:"https://img-global.cpcdn.com/recipes/b68e162f528f8cfd/120x160cq50/%D8%AE%D9%88%D8%B1%D8%B4%D8%AA-%D8%AE%D9%84%D8%A7%D9%84-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%D8%B4%D8%A7%D9%87%DB%8C-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^آش کارده$/,file:"ash-karde.jpg",credit:"کوکپد",license:"تصویر از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/13690557",src:"https://img-global.cpcdn.com/recipes/36da94758d3be96c/112x112cq80/%D8%A2%D8%B4-%DA%A9%D8%A7%D8%B1%D8%AF%DB%8C%D9%86-%DA%A9%D8%A7%D8%B1%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^آبگوشت کلم قمری همدان$/,file:"abgoosht-kalam-ghomri-hamedan.jpg",credit:"ایران‌تور۲۴",license:"تصویر از صفحه گردشگری ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://irantour24.com/irangardi/Hamedan.php",src:"https://irantour24.com/images/%D8%A2%D8%A8گوشت-%DA%A9%D9%84%D9%85-%D9%82%D9%85%D8%B1%DB%8C-%D8%BA%D8%B0%D8%A7%D9%87%D8%A7%DB%8C-%D9%87%D9%85%D8%AF%D8%A7%D9%86-Abgoosht-kalam-ghomri-hamedan-food.jpg"},
+ {re:/^قیمه یزدی$/,file:"gheymeh-yazdi.jpg",credit:"کوکپد",license:"تصویر از صفحه دستور ایرانی؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور%20غذا/16532540",src:"https://img-global.cpcdn.com/recipes/354fe9fa4cbc7a82/112x112f0.5_0.50125_1.0q80/%D9%82%DB%8C%D9%85%D9%87-%DB%8C%D8%B2%D8%AF%DB%8C-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^یوان‌آش$/,file:"yavan-ash.jpg",credit:"مجله اکالا؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور مجله اکالا",page:"https://blog.okala.com/yavan-ashi/",src:"https://blog.okala.com/wp-content/uploads/2023/12/yavan-ashi-0.jpg"},
+ {re:/^شله قیمه بختیاری$/,file:"sholeh-ghimeh-bakhtiari.jpg",credit:"کوکپد؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور کوکپد",page:"https://cookpad.com/ir/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%20%D8%BA%D8%B0%D8%A7/13988879",src:"https://img-global.cpcdn.com/recipes/a1876625b0d7c6be/680x781cq80/%D8%A8%D9%81%D8%B1%D9%85%D8%A7%DB%8C%DB%8C%D8%AF-%D8%B4%D9%88%D8%B1%D8%A8%D8%A7%DB%8C-%D9%82%DB%8C%D9%85%D9%87-%D8%B1%DB%8C%D8%B2%D9%87-%D8%A8%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg"},
+ {re:/^آش دوغ چهارمحال$/,file:"ash-doogh-chaharmahal.jpg",credit:"حس تازگی؛ تصویر از صفحه‌ای که کاربر معرفی کرده",license:"منبع تصویر: صفحه دستور حس تازگی",page:"https://hesetazegi.ir/fa/recipes/fr-doogh-aash-chaharmahal-and-bakhtiari",src:"https://hesetazegi.ir/_next/image?q=60&url=https%3A%2F%2Fstatics.hesetazegi.ir%2Ffiles%2Fimages%2Frecipes%2Fdoogh-aash-chaharmahal-and-bakhtiari%2Fdoogh_aash_chaharmahal_and_bakhtiari_w_hese_tazegi.jpg&w=750"},
+ {re:/^آش اوماج ارومیه$/,file:"ash-omaj-urmia.jpg",credit:"کوکپد؛ دستور آش اوماج",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://cookpad.com/ir/دستور غذا/24023163",src:"https://img-global.cpcdn.com/recipes/99598fc467ed758b/680x781cq80/آش-اوماج-درمان-سرماخوردگی-دستور-اصلی-عکس.jpg"},
+ {re:/^سوتی‌پلو$/,file:"soti-polo-ardabil.jpg",credit:"ایران‌پرس؛ سوتی‌پلوی اردبیل",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://iranpress.com/content/56807/people-in-iran-ardabil-prepare-soutli-polo-for-nowruz",src:"https://cdn1.iranpress.com/uploads/image/2/original/2022/03/25/637837953502947450.jpg"},
+ {re:/^حلوای سیاه اردبیل$/,file:"halva-siah-ardabil.jpg",credit:"تهران‌آفرز؛ سوغات اردبیل",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://tehranoffers.com/ardabil-souvenirs/",src:"https://tehranoffers.com/wp-content/webp-express/webp-images/uploads/2023/10/02-1.jpg.webp"},
+ {re:/^آش میوه اردبیل$/,file:"ash-miveh-ardabil.jpg",credit:"UpperSiaViaje؛ آش میوه اردبیل",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://www.uppersiaviaje.com/excursiones-de-cocina-de-un-dia/tour-de-un-dia-de-cocina-en-ardabil.html",src:"https://www.uppersiaviaje.com/images/package-tours/cooking-class/Ash-Miveh-Ardebil-cooking-tour.jpg"},
+ {re:/^آش ماش‌پیازو$/,file:"ash-mash-piyazoo-qazvin.jpg",credit:"کوکپد؛ آش ماش‌پیازو قزوین",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://cookpad.com/ir/دستور غذا/16962699",src:"https://img-global.cpcdn.com/recipes/0114c0ade237b576/680x781cq80/آش-ماش-پیازو-قزوین-غذای-وگان-دستور-اصلی-عکس.jpg"},
+ {re:/^آش پرشکه$/,file:"ash-pershkeh-lorestan.jpg",credit:"پورسن؛ آش پرشکه لرستان",license:"مجوز بازنشر مستقل مشخص نشده؛ منبع برای ارجاع ثبت شده",page:"https://purson.ir/fa/content/598694/طرز-تهیه-آش-پُرشکه-روش-سنتی-لرستان",src:"https://purson.ir/Media/Image/1402/11/11/638423078349524399.jpg"},
+
+ {re:/^آش کلم برگ تبریزی$/,file:"ash-kalam-barg-tabrizi.jpg",credit:"کتاب کاله؛ دستور آش کلم تبریزی",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://kalleh.com/book/recipe/طرز-تهیه-آش-کلم/",src:"https://img-global.cpcdn.com/recipes/1d3f4007acc5dbbb/130x160cq50/آش-کلم-برگ-تبریز-دستور-اصلی-عکس.jpg"},
+ {re:/^خوراک لوبیاپیله طالقان$/,file:"khorak-lobia-pileh-taleghan.jpg",credit:"دلگرم؛ خوراک لوبیا پیله",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.delgarm.com/khwrak-lwbya-pylh.a288427",src:"https://khordanihaa.ir/upload/product/0.90246600-1616055590.jpg"},
+ {re:/^گردوپلو شهرکردی$/,file:"gerdoo-polo-shahrekordi.jpg",credit:"ویلاجار؛ گردوپلو شهرکرد",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.vilajar.com/Place/1253",src:"https://last-cdn.com/2024/07/23/u6lsO7vrz0Ruma9m6Mq1kzkrneFdOgDnjWliYj5d.jpg"},
+ {re:/^بلغورپلو بیرجندی$/,file:"bolghoor-polo-birjandi.jpg",credit:"کجارو؛ بلغورپلوی خراسان جنوبی",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.kojaro.com/food/191448-bulgur-pilaf-recipe/",src:"https://api2.kojaro.com/media/2021-2-fe1dcf70-9f47-4bf2-b17e-19fc35522090-67c46109c1067c5ba767330a?q=75&w=1920"},
+ {re:/^اشکنه آردی بیرجند$/,file:"eshkeneh-ardi-birjand.jpg",credit:"انرجیم؛ اشکنه سنتی",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://energym.ir/mag/طرز-تهیه-اشکنه/",src:"https://energym.ir/mag/wp-content/uploads/2024/12/7ded2a4f-eaa0-4622-8a7b-80dbe3950bcc.jpg"},
+ {re:/^کمه‌جوش سبزواری$/,file:"kame-joush-sabzevari.jpg",credit:"پارسی‌دی؛ کمه‌جوش سبزواری",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://parsiday.com/12916-kame-joush/",src:"https://parsiday.com/wp-content/uploads/2021/02/kame-josh.jpg"},
+ {re:/^یتیمچه نیشابوری$/,file:"yatimcheh-neyshabouri.jpg",credit:"پارسی‌دی؛ یتیمچه نیشابوری",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://parsiday.com/34096-nishaburi-yatimcheh-recipe/",src:"https://parsiday.com/wp-content/uploads/2023/01/Nishaburi-yatimcheh.jpg"},
+ {re:/^قابلی‌پلو بجنوردی$/,file:"ghabeli-polo-bojnordi.jpg",credit:"راستین؛ غذاهای محلی بجنورد",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://rastinfood.com/iranian-cuisine/bojnord-local-dishes/",src:"https://images.kojaro.com/2017/11/9f879f46-aafa-4bce-b2fa-3c7a18dfacb1.jpg"},
+ {re:/^قاتقلی‌آش$/,file:"ghatoghli-ash-turkmen.jpg",credit:"کوکپد؛ آش ماست با اسفناج و برنج",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://cookpad.com/ir/دستور غذا/16880496",src:"https://img-global.cpcdn.com/recipes/f67223ab96f44fea/680x781cq80/آش-ماست-تبریزی-چالش-اسفناج-وبرنج-دستور-اصلی-عکس.jpg"},
+ {re:/^چرتمه‌پلو$/,file:"chertemeh-polo.jpg",credit:"شفقنا؛ چرتمه‌پلو",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://life.shafaqna.com/FA/254517/طرز-تهیه-چرتمه-پلو",src:"https://aks.ariyablog.ir/upload/2024/05/03/8f09bb5ffee708-75f072d4204-4f7cf72b8e.jpg"},
+ {re:/^تباهگ$/,file:"tabahag-baluchi.webp",credit:"دلگرم؛ تباهگ بلوچستان",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.delgarm.com/tbahg.a277112",src:"https://files.namnak.com/users/kk/aup/201701/1478_pics/تباهگ.webp"},
+ {re:/^دوغ‌پا$/,file:"doogh-pa-sistani.png",credit:"کتاب کاله؛ خورش دوغ‌پا سیستانی",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://kalleh.com/book/recipe/طرز-تهیه-خورش-دوغ-پا/",src:"https://kalleh.com/book/wp-content/uploads/sites/2/2025/11/khoresh-dooghpay-sistani-gheymeh.png"},
+ {re:/^لنجو ماهی$/,file:"lenjoo-mahi.jpg",credit:"نمناک؛ لنجو یا ماهی آب‌پز",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://namnak.com/لنجو-یا-ماهی-آب-پز.p28939",src:"https://files.namnak.com/users/mn/aup/202605/3_pics/لنجو-یا-ماهی-آب%E2%80%8Cپز.jpg"},
+ {re:/^دمپختک قمی$/,file:"dampokhtak-qomi.jpg",credit:"کجارو؛ دمپختک",license:"نمایش از نشانی تصویر منبع؛ مجوز بازنشر مستقل مشخص نشده",page:"https://www.kojaro.com/food/191479-dampokhtak-recipe/",src:"https://api2.kojaro.com/media/2021-2-75b032de-b97b-4438-8033-a348494d85c8-67c46109c1067c5ba76736b0?q=75&w=1920"},
+
 ];
-function dishPhotoInfo(title){return DISH_PHOTOS.find(x=>x.re.test(title))||null}
+function dishPhotoInfo(title){
+ let best=null,bestScore=-1;
+ for(const photo of DISH_PHOTOS){
+  if(!photo.re.test(title)) continue;
+  const source=photo.re.source;
+  const anchored=source.startsWith("^")&&source.endsWith("$");
+  const score=(anchored?100000:0)+source.length;
+  if(score>bestScore){best=photo;bestScore=score;}
+ }
+ return best;
+}
 function dishIllustration(title){
  const photo=dishPhotoInfo(title);
  if(photo) return '<img class="dish-art" src="'+photo.src+'" alt="'+title+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
@@ -1207,37 +1313,12 @@ function openSheet(raw, tag, isLocal){
   $("bd").querySelectorAll(".ing span, ol li").forEach(el => {
     el.onclick = () => el.classList.toggle("done");
   });
-  if (!$("sheet").classList.contains("open")) {
-    history.pushState({ cookingSheet: true }, "", location.href);
-    sheetHistoryEntry = true;
-  }
   $("sheet").classList.add("open");
 }
 
-let sheetHistoryEntry = false;
-let ignoreSheetPopstate = false;
-
-function closeSheet(fromPopstate = false){
-  if (!$("sheet").classList.contains("open")) return;
+function closeSheet(){
   $("sheet").classList.remove("open");
-  if (fromPopstate) {
-    sheetHistoryEntry = false;
-    return;
-  }
-  if (sheetHistoryEntry) {
-    sheetHistoryEntry = false;
-    ignoreSheetPopstate = true;
-    history.back();
-  }
 }
-
-window.__libraryHandleAndroidBack = function(){
-  if ($("sheet").classList.contains("open")) {
-    closeSheet();
-    return true;
-  }
-  return false;
-};
 
 $("sel").onchange = e => {
   search = "";
@@ -1270,20 +1351,7 @@ window.addEventListener("keydown", e => {
   if(e.key === "Escape") closeSheet();
 });
 
-window.addEventListener("popstate", () => {
-  if (ignoreSheetPopstate) {
-    ignoreSheetPopstate = false;
-    return;
-  }
-  if ($("sheet").classList.contains("open")) {
-    closeSheet(true);
-  } else {
-    sheetHistoryEntry = false;
-  }
-});
-
 renderAll();
 </script>
-<!-- [publish-apk] Khorasan bulgur soup image and Android back handling -->
 </body>
 </html>
