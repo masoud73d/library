@@ -1314,11 +1314,33 @@ function openSheet(raw, tag, isLocal){
     el.onclick = () => el.classList.toggle("done");
   });
   $("sheet").classList.add("open");
+  if (!cookingHistoryOpen) {
+    history.pushState({ cookingSheet: true }, "", "#recipe");
+    cookingHistoryOpen = true;
+  }
 }
 
-function closeSheet(){
+let cookingHistoryOpen = false;
+function closeSheet(fromPopState = false){
+  if (!$("sheet").classList.contains("open")) return;
   $("sheet").classList.remove("open");
+  if (cookingHistoryOpen) {
+    cookingHistoryOpen = false;
+    if (!fromPopState && history.state && history.state.cookingSheet) history.back();
+  }
 }
+
+window.addEventListener("popstate", () => {
+  if ($("sheet").classList.contains("open")) closeSheet(true);
+  cookingHistoryOpen = false;
+});
+window.__libraryHandleAndroidBack = function(){
+  if ($("sheet").classList.contains("open")) {
+    closeSheet();
+    return true;
+  }
+  return false;
+};
 
 $("sel").onchange = e => {
   search = "";
