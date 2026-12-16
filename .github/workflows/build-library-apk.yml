@@ -942,3 +942,5 @@ jobs:
 # Trigger signed APK publication for the Android Back bridge fix [publish-apk].
 
 # Trigger signed APK publication for Android Back fallback recovery [publish-apk].
+
+# Rebuild the signed app with the Ash Pershkeh image fallback.
