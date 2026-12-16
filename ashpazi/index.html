@@ -1388,6 +1388,14 @@ window.__libraryHandleAndroidBack = function(){
   return true;
 };
 
+// Bridge Android Back when the library shell and this page have different origins.
+window.addEventListener("message", function(event){
+  if (!event.data || event.data.type !== "LIBRARY_ANDROID_BACK") return;
+  let handled = false;
+  try { handled = window.__libraryHandleAndroidBack() === true; } catch (e) {}
+  try { event.source.postMessage({type:"LIBRARY_ANDROID_BACK_RESULT", handled:handled}, "*"); } catch (e) {}
+});
+
 $("sel").onchange = e => {
   search = "";
   $("q").value = "";
