@@ -2004,6 +2004,7 @@ window.addEventListener("message", function(event) {
   if (!event.data || event.data.type !== "LIBRARY_ANDROID_BACK_RESULT") return;
   const frame = document.getElementById("appFrame");
   if (event.source !== frame.contentWindow) return;
+  frame.dataset.libraryBackPending = "";
   if (event.data.handled !== true && document.getElementById("appOverlay").classList.contains("show")) closeApp();
 });
 
