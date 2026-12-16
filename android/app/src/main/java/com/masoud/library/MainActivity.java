@@ -1675,7 +1675,7 @@ public class MainActivity extends Activity {
             "if(child&&/\\/attari\\//i.test(String(child.location&&child.location.pathname||''))){if(typeof closeApp==='function')closeApp();return 'handled';}" +
             "if(child&&Number(child.__libraryBackDepth||0)>0){" +
             "child.history.back();return 'handled';}" +
-            "}catch(e){try{if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:"LIBRARY_ANDROID_BACK"},"*");return "handled";}}catch(e2){}}" +
+            "}catch(e){try{if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:\"LIBRARY_ANDROID_BACK\"},\"*\");return \"handled\";}}catch(e2){}}" +
             "try{" +
             "var doc=frame&&frame.contentDocument;" +
             "if(doc){" +
