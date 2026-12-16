@@ -923,3 +923,5 @@ jobs:
 # Publish the complete set of 13 corrected Iranian dish photos in the signed Library APK [publish-apk].
 
 # Publish verified ten regional dish photos with resilient loading and fallbacks [publish-apk].
+
+# Trigger signed APK publication for the Android Back bridge fix [publish-apk].
