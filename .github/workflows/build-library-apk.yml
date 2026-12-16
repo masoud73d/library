@@ -26,6 +26,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout latest cooking project with bundled dish photos
+        uses: actions/checkout@v4
+        with:
+          repository: masoud73d/ashpazkhane
+          ref: main
+          path: cooking-source
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -123,6 +130,14 @@ jobs:
           cp second-library-image.webp "$ROOT/second-library-image.webp"
           test -s "$ROOT/second-library-image.webp" || { echo "::error::Missing full-resolution second library image"; exit 1; }
           cp update.json "$ROOT/update.json"
+          # Sync the latest cooking app and its verified local dish-photo cache from its source repository.
+          test -s cooking-source/index.html
+          test -d cooking-source/images/dishes
+          cp cooking-source/index.html ashpazi/index.html
+          rm -rf ashpazi/images/dishes
+          mkdir -p ashpazi/images
+          cp -R cooking-source/images/dishes ashpazi/images/dishes
+          echo "Synced $(find ashpazi/images/dishes -type f | wc -l) dish-photo assets from cooking project."
           # Bundle cooking at the exact path used by openBook() for Android offline tools.
           mkdir -p "$ROOT/tools/ashpazi"
           cp ashpazi/index.html "$ROOT/tools/ashpazi/index.html"
