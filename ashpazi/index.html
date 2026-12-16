@@ -1378,11 +1378,14 @@ window.addEventListener("popstate", () => {
   cookingHistoryOpen = false;
 });
 window.__libraryHandleAndroidBack = function(){
-  if ($("sheet").classList.contains("open")) {
-    closeSheet();
-    return true;
-  }
-  return false;
+  const sheet = $("sheet");
+  if (!sheet || !sheet.classList.contains("open")) return false;
+  // Android handles Back natively: close the recipe without asynchronously
+  // navigating WebView history, which can swallow the next Back press.
+  sheet.classList.remove("open");
+  cookingHistoryOpen = false;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  return true;
 };
 
 $("sel").onchange = e => {
