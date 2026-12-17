@@ -5,6 +5,7 @@
         <item name="android:colorAccent">#BD8A43</item>
         <item name="android:statusBarColor">#160A06</item>
         <item name="android:navigationBarColor">#160A06</item>
+        <item name="android:windowBackground">#160A06</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>
