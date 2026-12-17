@@ -1810,6 +1810,27 @@ setInterval(() => {
   if (document.visibilityState === "visible") checkUpdateBanner();
 }, 5 * 60 * 1000);
 
+/* آماده‌سازی کم‌اولویت تصویر کتابخانه دوم پس از نمایش صفحه اصلی؛ بدون دخالت در ابزارها یا سرویس‌های پس‌زمینه */
+let secondLibraryImageWarmup = null;
+function preloadSecondLibraryImage() {
+  if (secondLibraryImageWarmup) return;
+  const image = new Image();
+  image.decoding = "async";
+  try { image.fetchPriority = "low"; } catch (error) {}
+  image.onload = () => {
+    if (typeof image.decode === "function") image.decode().catch(() => {});
+  };
+  image.src = "./second-library-image.webp";
+  secondLibraryImageWarmup = image;
+}
+function scheduleSecondLibraryImageWarmup() {
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(preloadSecondLibraryImage, { timeout: 2500 });
+  } else {
+    setTimeout(preloadSecondLibraryImage, 1200);
+  }
+}
+
 /* مدیریت صفحه شروع */
 async function finishStartup() {
   const splash = document.getElementById("splashScreen");
@@ -1840,6 +1861,7 @@ async function finishStartup() {
 
     setTimeout(() => {
       splash.remove();
+      scheduleSecondLibraryImageWarmup();
     }, 500);
   }, remaining);
 }
