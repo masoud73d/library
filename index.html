@@ -2266,71 +2266,63 @@ document.addEventListener("keydown", event => {
 function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
 function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");}
 function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="بخش‌های مرتبط: ";sources.forEach((x,i)=>{if(i)d.append("، ");const btn=document.createElement("button");btn.type="button";btn.textContent=x.label||x.name;btn.onclick=()=>{const n=books.findIndex(z=>z.name===x.name);if(n>=0){closeLibraryAI();window.libraryPendingSearchTerm=x.searchTerm||"";openBook(n);}};d.appendChild(btn);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
-function normLibrary(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[\u200c\u200f\u200e]/g," ").replace(/[^\u0600-\u06FFa-z0-9 ]/gi," ").replace(/\s+/g," ").trim();}
-const libraryStopWords=new Set("من تو او ما شما آنها این اون یک درباره برای از به با در رو را که چی چه چطور چگونه میخوام میخواهم میخوام بدونم بدونم هست است هستند کن کنم کنید لطفا لطفاً بهم بگو بگو توضیح بده اطلاعات".split(" "));
-const libraryBookKeywords={
-"جدول تناوبی":"شیمی عنصر عناصر اتم فلز نافلز گاز نجیب وزن اتمی",
-"داروشناس":"دارو داروشناسی داروها کاربرد عوارض قرص پزشکی",
-"تقویم":"تاریخ تاریخچه شمسی میلادی قمری مناسبت روز ماه سال",
-"اطلاعات سیستمی":"مشخصات گوشی موبایل اندروید سیستم باتری حافظه پردازنده",
-"جواب آزمایش":"آزمایش آزمایشگاه خون جواب نتایج پزشکی",
-"قرعه کشی":"قرعه شانس انتخاب تصادفی",
-"ماشین حساب":"محاسبه ریاضی حساب درصد",
-"اطلس خودشناسی":"خودشناسی شخصیت روانشناسی mbti رفتار",
-"عدد خوان":"عدد اعداد عددخوان تبدیل رقم",
-"تاس دیجیتال":"تاس بازی تصادفی",
-"استودیو qr code":"qr کیوآر بارکد اسکن",
-"استودیو رنگ":"رنگ کد رنگ rgb hex",
-"استخراج متن از عکس":"عکس تصویر استخراج متن ocr تشخیص نوشته",
-"مترجم چند زبانه":"ترجمه مترجم زبان انگلیسی فارسی لغت",
-"زبان های رمزی":"رمز زبان رمزی",
-"آب و هوا":"هوا آب هواشناسی دما باران پیش بینی",
-"دانشنامه جهان شناسی":"جهان کشور جغرافیا قاره اقیانوس",
-"مرکز زمان":"زمان ساعت تایم منطقه زمانی",
-"فاصله یاب":"فاصله مسافت کیلومتر مسیر",
-"گیاهان دارویی":"گیاه دارویی عرقیات طب سنتی خواص گیاه",
-"دانشنامه معین":"لغت نامه معنی واژه فرهنگ لغت املا",
-"ایران شناسی":"ایران تاریخ ایران استان شهر جغرافیا فرهنگ",
-"آشپزی ایرانی":"غذا آشپزی پخت خوراک دستور غذا مواد لازم",
-"دانشنامه جانوران":"جانور حیوان حیوانات جانورشناسی پرنده پستاندار",
-"اطلس آناتومی":"بدن انسان آناتومی اندام استخوان عضله قلب",
-"اطلس جامع کیهان":"کیهان نجوم فضا سیاره ستاره کهکشان منظومه شمسی",
-"اطلس تاریخ جهان":"تاریخ جهان تمدن باستان جنگ پادشاه سلسله",
-"دانشنامه سنگ شناسی":"سنگ کانی معدن زمین شناسی گوهر",
-"فیزیک و مدار":"فیزیک برق الکترونیک مدار مقاومت خازن ترانزیستور ولتاژ جریان",
-"کتیبه نامه":"کتیبه خط باستان خوشنویسی",
-"مترجم مورس":"مورس کد مورس چراغ پیام",
-"استودیو کدنویسی":"کدنویسی برنامه نویسی html css javascript python java کد",
-"کسب یار":"کسب و کار فروشگاه مغازه مشتری فاکتور حسابداری فروش موجودی"
-};
-const libraryFoodTitles=["زرشک‌پلو با مرغ","اکبرجوجه اصیل","ته‌چین مرغ زعفرانی","جوجه کباب زعفرانی","مرغ شکم‌پر مجلسی","چلوکوبیده","چلوگردن زعفرانی","چلوماهی سرخ‌شده","چلوگوشت مجلسی","کباب برگ","کباب چنجه","عدس‌پلو مجلسی","استامبولی‌پلو","لوبیاپلو","باقالی‌پلو با ماهیچه","کلم‌پلو شیرازی","چلو زعفرانی ایرانی","قورمه‌سبزی اصیل","قیمه مجلسی","خورشت قیمه‌بادمجان","فسنجان گردویی","خورشت بامیه","خورشت کرفس","خورشت آلو اسفناج","خورشت به","آبگوشت (دیزی)","آش رشته","آش دوغ","آش شله‌قلمکار","حلیم سنتی","کوکوسبزی","کوکو سیب‌زمینی","میرزاقاسمی","کشک‌بادمجان","کوفته تبریزی","دلمه برگ مو"];
-const libraryFoodHints=["غذا","غذای","آشپزی","خوراک","پخت","دستور پخت","مواد لازم","کباب","مرغ","ماهی","برنج","خورشت","خورش","آش","سوپ","پلو","فسنجان","قورمه","قیمه","دلمه","کوکو","کوفته","کشک بادمجان","میرزا قاسمی","زرشک پلو","ته چین","اکبرجوجه","عدس پلو","لوبیا پلو","باقالی پلو"];
-function searchLibraryBooks(q){
+function normLibrary(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[\\u200c\\u200f\\u200e]/g," ").replace(/[^\\u0600-\\u06FFa-z0-9 ]/gi," ").replace(/\\s+/g," ").trim();}
+const libraryStopWords=new Set("من تو او ما شما آنها این اون یک درباره برای از به با در رو را که چی چه چطور چگونه میخوام میخواهم هست است هستند کن کنم کنید لطفا بهم بگو توضیح بده اطلاعات".split(" "));
+let libraryContentIndex=null,libraryContentIndexPromise=null;
+async function buildLibraryContentIndex(){
+ if(libraryContentIndex)return libraryContentIndex;
+ if(libraryContentIndexPromise)return libraryContentIndexPromise;
+ libraryContentIndexPromise=(async()=>{
+  const entries=await Promise.all(books.map(async(b,index)=>{
+   try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+    const response=await fetch(b.url,{method:"GET",mode:"cors",cache:"force-cache",signal:controller.signal});
+    clearTimeout(timer);
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const html=await response.text();
+    const scripts=(html.match(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi)||[]).join(" ");
+    const visible=html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ");
+    const corpus=normLibrary(b.name+" "+visible+" "+scripts);
+    return {name:b.name,index,url:b.url,corpus,ok:true};
+   }catch(error){return {name:b.name,index,url:b.url,corpus:normLibrary(b.name),ok:false};}
+  }));
+  libraryContentIndex=entries;
+  return entries;
+ })().finally(()=>{libraryContentIndexPromise=null;});
+ return libraryContentIndexPromise;
+}
+async function searchLibraryBooks(q){
  const query=normLibrary(q),tokens=query.split(" ").filter(w=>w.length>1&&!libraryStopWords.has(w));
  if(!tokens.length)return [];
- const results=books.map((b,index)=>{
-  const name=normLibrary(b.name),key=normLibrary(b.name).replace(/[^\u0600-\u06FFa-z0-9]/g,"");
-  const extra=Object.entries(libraryBookKeywords).find(([k])=>normLibrary(k).replace(/[^\u0600-\u06FFa-z0-9]/g,"")===key)?.[1]||"";
-  const corpus=normLibrary(name+" "+extra+" "+String(b.url||"").split("/").filter(Boolean).pop());
-  let score=0;
-  if(name===query)score+=40;
-  if(query.length>2&&name.includes(query))score+=20;
-  tokens.forEach(w=>{if(corpus.includes(w))score+=w.length>3?8:3;});
-  if(tokens.length>1&&tokens.every(w=>corpus.includes(w)))score+=12;
-  return {name:b.name,index,score};
- }).filter(x=>x.score>0);
- const foodQuery=normLibrary(q);
- const compactFoodQuery=foodQuery.replace(/ /g,"");const matchingDish=libraryFoodTitles.find(t=>{const n=normLibrary(t);const compact=n.replace(/ /g,"");return n.includes(foodQuery)||foodQuery.includes(n)||compact.includes(compactFoodQuery)||compactFoodQuery.includes(compact);});
- const foodIntent=!!matchingDish||libraryFoodHints.some(w=>foodQuery.includes(normLibrary(w)));
- if(foodIntent){
-  const old=results.findIndex(x=>x.index===22);
-  const item={name:"آشپزی ایرانی",index:22,score:matchingDish?100:45,searchTerm:q,label:matchingDish?"آشپزی ایرانی · "+matchingDish:"جست‌وجو در همه غذاها"};
-  if(old>=0)results.splice(old,1);
-  results.push(item);
- }
- return results.sort((a,b)=>b.score-a.score).slice(0,8);
+ const index=await buildLibraryContentIndex();
+ const compactQuery=query.replace(/ /g,"");
+ return index.map(entry=>{
+  const compact=entry.corpus.replace(/ /g,"");
+  let score=0,matched=0;
+  if(entry.corpus.includes(query))score+=35;
+  if(compactQuery.length>2&&compact.includes(compactQuery))score+=25;
+  for(const token of tokens){
+   if(entry.corpus.includes(token)||compact.includes(token.replace(/ /g,""))){matched++;score+=token.length>3?12:5;}
+  }
+  if(tokens.length>1&&matched===tokens.length)score+=20;
+  return {...entry,score,matched};
+ }).filter(x=>x.score>0&&x.matched>0).sort((a,b)=>b.score-a.score).slice(0,12)
+ .map(x=>({name:x.name,index:x.index,score:x.score,searchTerm:q,label:x.name+(x.ok?"":" · نمایه ناموجود")}));
 }
-function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;addLibraryAIMessage("user",q);input.value="";const found=searchLibraryBooks(q);if(!found.length){addLibraryAIMessage("bot","در محتوای نمایه‌شده کتابخانه نتیجه‌ای پیدا نکردم. اگر دنبال غذا هستی، نام غذا یا ماده اولیه را بنویس تا در دانشنامه آشپزی جست‌وجو شود.");return;}const text="این بخش‌ها به جست‌وجویت مرتبط‌اند. برای دیدن نتیجه، روی نام هر مورد بزن:\n"+found.map((x,i)=>(i+1)+". "+(x.label||x.name)).join("\n")+"\n\nدر دانشنامه آشپزی، جست‌وجو روی نام غذا، مواد اولیه و متن دستورها انجام می‌شود.";addLibraryAIMessage("bot",text,found);}
+async function sendLibraryAI(event){
+ event.preventDefault();
+ const input=document.getElementById("libraryAiInput"),q=input.value.trim();
+ if(!q)return;
+ addLibraryAIMessage("user",q);input.value="";
+ const loading=addLibraryAIMessage("bot","در حال جست‌وجو در محتوای همه بخش‌های کتابخانه…");
+ try{
+  const found=await searchLibraryBooks(q);
+  loading.remove();
+  if(!found.length){addLibraryAIMessage("bot","در محتوای قابل‌دسترسی بخش‌های کتابخانه نتیجه‌ای پیدا نکردم. ممکن است بعضی سایت‌ها اجازه خواندن خودکار محتوا را نداده باشند.");return;}
+  const text="این بخش‌ها در محتوای واقعی‌شان با عبارت جست‌وجو مطابقت دارند. برای بازکردن هر بخش، روی نامش بزن:";
+  addLibraryAIMessage("bot",text,found);
+ }catch(error){loading.remove();addLibraryAIMessage("bot","جست‌وجوی سراسری با خطا روبه‌رو شد. اتصال اینترنت یا دسترسی محتوای یکی از بخش‌ها را بررسی کن.");}
+}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("libraryAiOverlay").classList.contains("show"))closeLibraryAI();});
 
 fetch("library-ai/logo.webp.b64").then(r=>r.text()).then(b=>{const img=document.getElementById("libraryAiLogo");if(img)img.src="data:image/webp;base64,"+b.trim();}).catch(()=>{});
