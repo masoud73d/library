@@ -3,12 +3,14 @@
  * Configure secrets: DEEPSEEK_API_KEY
  * Optional vars: DEEPSEEK_MODEL (default deepseek-flash)
  */
-const cors = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = new Set(["https://masoud73d.github.io","https://appassets.androidplatform.net"]);
+const corsFor = origin => ({
+  "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "null",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
+  "Vary": "Origin",
   "Content-Type": "application/json; charset=utf-8"
-};
+});
 const reply = (data, status=200, origin="") => new Response(JSON.stringify(data), {status, headers:corsFor(origin)});
 const clean = html => String(html||"")
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
@@ -38,15 +40,17 @@ function score(text, words) {
 }
 export default {
  async fetch(request, env) {
-  if (request.method==="OPTIONS") return new Response(null,{headers:cors});
-  if (request.method!=="POST") return reply({error:"فقط درخواست POST پشتیبانی می‌شود."},405);
-  if (!env.DEEPSEEK_API_KEY) return reply({error:"کلید DeepSeek روی Worker تنظیم نشده است."},503);
+  const origin=request.headers.get("Origin")||"";
+  if (!allowedOrigins.has(origin)) return reply({error:"مبدأ درخواست مجاز نیست."},403,origin);
+  if (request.method==="OPTIONS") return new Response(null,{headers:corsFor(origin)});
+  if (request.method!=="POST") return reply({error:"فقط درخواست POST پشتیبانی می‌شود."},405,origin);
+  if (!env.DEEPSEEK_API_KEY) return reply({error:"کلید DeepSeek روی Worker تنظیم نشده است."},503,origin);
   try {
    const body=await request.json();
    const question=String(body.question||"").trim().slice(0,1200);
    const books=Array.isArray(body.books)?body.books.slice(0,80):[];
    if (!question) return reply({error:"سؤال خالی است."},400,origin);
-   const safeBooks=books.filter(b=>b&&typeof b.name==="string"&&typeof b.url==="string"&&/^https:\/\//.test(b.url));
+   const safeBooks=books.filter(b=>{try{const u=new URL(b.url);return b&&typeof b.name==="string"&&u.protocol==="https:"&&u.hostname==="masoud73d.github.io";}catch{return false;}});
    // Parallel fetch with a hard cap; the client registry is sent on every request,
    // so newly added library books are automatically included without editing this Worker.
    const pages=(await Promise.all(safeBooks.map(readBook))).filter(Boolean);
