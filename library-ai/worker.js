@@ -9,7 +9,7 @@ const cors = {
   "Access-Control-Allow-Headers": "Content-Type",
   "Content-Type": "application/json; charset=utf-8"
 };
-const reply = (data, status=200) => new Response(JSON.stringify(data), {status, headers:cors});
+const reply = (data, status=200, origin="") => new Response(JSON.stringify(data), {status, headers:corsFor(origin)});
 const clean = html => String(html||"")
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
@@ -45,14 +45,14 @@ export default {
    const body=await request.json();
    const question=String(body.question||"").trim().slice(0,1200);
    const books=Array.isArray(body.books)?body.books.slice(0,80):[];
-   if (!question) return reply({error:"سؤال خالی است."},400);
+   if (!question) return reply({error:"سؤال خالی است."},400,origin);
    const safeBooks=books.filter(b=>b&&typeof b.name==="string"&&typeof b.url==="string"&&/^https:\/\//.test(b.url));
    // Parallel fetch with a hard cap; the client registry is sent on every request,
    // so newly added library books are automatically included without editing this Worker.
    const pages=(await Promise.all(safeBooks.map(readBook))).filter(Boolean);
    const words=terms(question);
    const ranked=pages.map(p=>({...p,rank:score(p.text,words)})).sort((a,b)=>b.rank-a.rank).filter(p=>p.rank>0).slice(0,5);
-   if (!ranked.length) return reply({answer:"در صفحات فعلیِ قابل‌خواندن کتابخانه، متن مرتبطی پیدا نکردم. ممکن است محتوای آن دانشنامه به‌صورت داده‌های پویا بارگذاری شود یا هنوز در نمایه جست‌وجو قرار نگرفته باشد. می‌توانی نام کتاب یا موضوع را دقیق‌تر بنویسی.",sources:[]});
+   if (!ranked.length) return reply({answer:"در صفحات فعلیِ قابل‌خواندن کتابخانه، متن مرتبطی پیدا نکردم. ممکن است محتوای آن دانشنامه به‌صورت داده‌های پویا بارگذاری شود یا هنوز در نمایه جست‌وجو قرار نگرفته باشد. می‌توانی نام کتاب یا موضوع را دقیق‌تر بنویسی.",sources:[]},200,origin);
    const context=ranked.map((p,i)=>"منبع "+(i+1)+": "+p.name+"\nنشانی: "+p.url+"\nمتن: "+p.text.slice(0,8500)).join("\n\n---\n\n");
    const api=await fetch("https://api.deepseek.com/chat/completions",{
     method:"POST",headers:{"Authorization":"Bearer "+env.DEEPSEEK_API_KEY,"Content-Type":"application/json"},
@@ -63,9 +63,9 @@ export default {
      ]})
    });
    const result=await api.json();
-   if(!api.ok) return reply({error:result.error?.message||"خطا در سرویس DeepSeek."},502);
+   if(!api.ok) return reply({error:result.error?.message||"خطا در سرویس DeepSeek."},502,origin);
    const answer=result.choices?.[0]?.message?.content||"پاسخی دریافت نشد.";
-   return reply({answer,sources:ranked.map(p=>({name:p.name,url:p.url}))});
-  } catch(e) { return reply({error:"خطای پردازش درخواست: "+(e.message||"نامشخص")},500); }
+   return reply({answer,sources:ranked.map(p=>({name:p.name,url:p.url}))},200,origin);
+  } catch(e) { return reply({error:"خطای پردازش درخواست: "+(e.message||"نامشخص")},500,origin); }
  }
 };
