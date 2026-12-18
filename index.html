@@ -1081,31 +1081,6 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   }
 }
 
-/* Library AI compact launcher and centered mini-panel; isolated from widgets and book flow */
-.library-ai-launch{position:fixed;z-index:10010;right:16px;bottom:14px;width:66px;height:76px;padding:2px;border:0;border-radius:18px;background:transparent;box-shadow:none;cursor:pointer;display:grid;place-items:center}
-.library-ai-launch img{display:block;width:66px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 8px #0007)}
-.library-ai-launch:focus-visible{outline:2px solid #36b9d1;outline-offset:3px}
-.library-ai-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:16px;background:#07131c38;backdrop-filter:none}
-.library-ai-overlay.show{display:flex}
-.library-ai-panel{width:min(410px,calc(100vw - 28px));height:min(520px,calc(100dvh - 48px));min-height:320px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #9cc8c7;border-radius:20px;background:#f4f8f7;color:#17313a;box-shadow:0 14px 44px #0004;font-family:Tahoma,Arial,sans-serif}
-.library-ai-head{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:linear-gradient(120deg,#105b58,#193b56);color:#fff}
-.library-ai-head strong{font-size:13px}.library-ai-close{border:0;background:#ffffff20;color:#fff;border-radius:9px;padding:4px 10px;font-size:19px}
-.library-ai-intro{padding:8px 12px;color:#49636b;font-size:10px;line-height:1.8;background:#e8f1ef}
-.library-ai-messages{flex:1;min-height:0;overflow:auto;padding:11px;display:flex;flex-direction:column;gap:9px}
-.library-ai-msg{max-width:94%;padding:9px 11px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.9}
-.library-ai-msg.user{align-self:flex-end;background:#d8ece8;color:#153f3c;border-bottom-right-radius:4px}
-.library-ai-msg.bot{align-self:flex-start;background:#fff;border:1px solid #dce8e5;color:#213e47;border-bottom-left-radius:4px}
-.library-ai-sources{margin-top:7px;padding-top:7px;border-top:1px solid #dce8e5;font-size:10px;color:#426b70}
-.library-ai-sources button{border:0;background:none;color:#087b75;text-decoration:underline;font:inherit;cursor:pointer;padding:3px}
-.library-ai-form{display:flex;gap:7px;padding:9px;border-top:1px solid #dce5e3;background:#fff}
-.library-ai-input{min-width:0;flex:1;border:1px solid #cbdad7;border-radius:11px;padding:10px;font:11px Tahoma;outline:none}
-.library-ai-send{border:0;border-radius:11px;padding:0 13px;background:#147d75;color:white;font-weight:700;font-size:11px}
-.library-ai-config{padding:6px 9px;border-top:1px solid #e0e9e7;background:#f8fbfa;display:flex;gap:6px;align-items:center}
-.library-ai-config input{flex:1;min-width:0;border:1px solid #d3dfdc;border-radius:8px;padding:6px;font-size:10px;direction:ltr}
-.library-ai-config button{border:0;border-radius:8px;padding:7px 8px;background:#e1eeeb;color:#174e49;font-size:10px}
-@media(max-width:520px){.library-ai-launch{right:10px;bottom:10px;width:58px;height:68px}.library-ai-launch img{width:58px;height:68px}.library-ai-panel{width:calc(100vw - 30px);height:min(500px,78dvh);border-radius:18px}}
-@media(max-height:430px){.library-ai-panel{height:calc(100dvh - 20px);min-height:0}}
-
 </style>
 </head>
 
@@ -1441,16 +1416,6 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   </div>
 </div>
 
-
-<button class="library-ai-launch" type="button" onclick="openLibraryAI()" aria-label="باز کردن دستیار هوشمند"><img id="libraryAiLogo" alt="" src="" /></button>
-<div class="library-ai-overlay" id="libraryAiOverlay" onclick="if(event.target===this)closeLibraryAI()">
- <section class="library-ai-panel" role="dialog" aria-modal="true" aria-label="دستیار هوشمند کتابخانه">
-  <header class="library-ai-head"><strong>دستیار کتابخانه</strong><button class="library-ai-close" type="button" onclick="closeLibraryAI()">×</button></header>
-  <div class="library-ai-intro">موضوع یا نام کتاب را بنویس تا کتاب‌های مرتبط را از فهرست کتابخانه پیدا کنم. بدون اینترنت و بدون نیاز به API.</div>
-  <div class="library-ai-messages" id="libraryAiMessages"><div class="library-ai-msg bot">سلام! موضوعی مثل «الکترونیک»، «تاریخ ایران» یا «آشپزی» بنویس تا کتاب‌های مرتبط را پیدا کنم.</div></div>
-  <form class="library-ai-form" onsubmit="sendLibraryAI(event)"><input class="library-ai-input" id="libraryAiInput" autocomplete="off" placeholder="مثلاً برق، جانورشناسی، تاریخ یا آشپزی" maxlength="1200"><button class="library-ai-send" id="libraryAiSend" type="submit">ارسال</button></form>
- </section>
-</div>
 
 <!-- پنجره اجرای ابزارها -->
 <div class="overlay" id="appOverlay" onclick="outsideClose(event,'appOverlay')">
@@ -1922,7 +1887,6 @@ function openBook(index) {
       }
     }
   } catch (error) {}
-  if (index === 22 && window.libraryPendingSearchTerm) { targetUrl += "?q=" + encodeURIComponent(window.libraryPendingSearchTerm); window.libraryPendingSearchTerm = ""; }
   document.getElementById("appTitle").textContent = book.name;
   const previousFrame = document.getElementById("appFrame");
   // Every tool gets a fresh browsing context; history from the previous tool cannot leak.
@@ -2262,71 +2226,6 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* Library AI: dynamically sends the current books registry so future additions are searchable. */
-function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
-function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");}
-function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="بخش‌های مرتبط: ";sources.forEach((x,i)=>{if(i)d.append("، ");const btn=document.createElement("button");btn.type="button";btn.textContent=x.label||x.name;btn.onclick=()=>{const n=books.findIndex(z=>z.name===x.name);if(n>=0){closeLibraryAI();window.libraryPendingSearchTerm=x.searchTerm||"";openBook(n);}};d.appendChild(btn);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
-function normLibrary(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[\\u200c\\u200f\\u200e]/g," ").replace(/[^\\u0600-\\u06FFa-z0-9 ]/gi," ").replace(/\\s+/g," ").trim();}
-const libraryStopWords=new Set("من تو او ما شما آنها این اون یک درباره برای از به با در رو را که چی چه چطور چگونه میخوام میخواهم هست است هستند کن کنم کنید لطفا بهم بگو توضیح بده اطلاعات".split(" "));
-let libraryContentIndex=null,libraryContentIndexPromise=null;
-async function buildLibraryContentIndex(){
- if(libraryContentIndex)return libraryContentIndex;
- if(libraryContentIndexPromise)return libraryContentIndexPromise;
- libraryContentIndexPromise=(async()=>{
-  const entries=await Promise.all(books.map(async(b,index)=>{
-   try{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
-    const response=await fetch(b.url,{method:"GET",mode:"cors",cache:"force-cache",signal:controller.signal});
-    clearTimeout(timer);
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const html=await response.text();
-    const scripts=(html.match(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi)||[]).join(" ");
-    const visible=html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ");
-    const corpus=normLibrary(b.name+" "+visible+" "+scripts);
-    return {name:b.name,index,url:b.url,corpus,ok:true};
-   }catch(error){return {name:b.name,index,url:b.url,corpus:normLibrary(b.name),ok:false};}
-  }));
-  libraryContentIndex=entries;
-  return entries;
- })().finally(()=>{libraryContentIndexPromise=null;});
- return libraryContentIndexPromise;
-}
-async function searchLibraryBooks(q){
- const query=normLibrary(q),tokens=query.split(" ").filter(w=>w.length>1&&!libraryStopWords.has(w));
- if(!tokens.length)return [];
- const index=await buildLibraryContentIndex();
- const compactQuery=query.replace(/ /g,"");
- return index.map(entry=>{
-  const compact=entry.corpus.replace(/ /g,"");
-  let score=0,matched=0;
-  if(entry.corpus.includes(query))score+=35;
-  if(compactQuery.length>2&&compact.includes(compactQuery))score+=25;
-  for(const token of tokens){
-   if(entry.corpus.includes(token)||compact.includes(token.replace(/ /g,""))){matched++;score+=token.length>3?12:5;}
-  }
-  if(tokens.length>1&&matched===tokens.length)score+=20;
-  return {...entry,score,matched};
- }).filter(x=>x.score>0&&x.matched>0).sort((a,b)=>b.score-a.score).slice(0,12)
- .map(x=>({name:x.name,index:x.index,score:x.score,searchTerm:q,label:x.name+(x.ok?"":" · نمایه ناموجود")}));
-}
-async function sendLibraryAI(event){
- event.preventDefault();
- const input=document.getElementById("libraryAiInput"),q=input.value.trim();
- if(!q)return;
- addLibraryAIMessage("user",q);input.value="";
- const loading=addLibraryAIMessage("bot","در حال جست‌وجو در محتوای همه بخش‌های کتابخانه…");
- try{
-  const found=await searchLibraryBooks(q);
-  loading.remove();
-  if(!found.length){addLibraryAIMessage("bot","در محتوای قابل‌دسترسی بخش‌های کتابخانه نتیجه‌ای پیدا نکردم. ممکن است بعضی سایت‌ها اجازه خواندن خودکار محتوا را نداده باشند.");return;}
-  const text="این بخش‌ها در محتوای واقعی‌شان با عبارت جست‌وجو مطابقت دارند. برای بازکردن هر بخش، روی نامش بزن:";
-  addLibraryAIMessage("bot",text,found);
- }catch(error){loading.remove();addLibraryAIMessage("bot","جست‌وجوی سراسری با خطا روبه‌رو شد. اتصال اینترنت یا دسترسی محتوای یکی از بخش‌ها را بررسی کن.");}
-}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("libraryAiOverlay").classList.contains("show"))closeLibraryAI();});
-
-fetch("library-ai/logo.webp.b64").then(r=>r.text()).then(b=>{const img=document.getElementById("libraryAiLogo");if(img)img.src="data:image/webp;base64,"+b.trim();}).catch(()=>{});
-
 /* شروع برنامه */
 renderList();
 checkUpdateBanner();
@@ -2338,6 +2237,4 @@ finishStartup();
 
 <!-- Trigger signed APK publication for Kasb-Yar library addition [publish-apk] -->
 
-<!-- Library AI assistant release trigger [publish-apk] -->
 
-<!-- [publish-apk] Publish full-content library search -->
