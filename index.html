@@ -2320,7 +2320,7 @@ function searchLibraryBooks(q){
   return {name:b.name,index,score};
  }).filter(x=>x.score>0);
  const foodQuery=normLibrary(q);
- const matchingDish=libraryFoodTitles.find(t=>{const n=normLibrary(t);return n.includes(foodQuery)||foodQuery.includes(n);});
+ const compactFoodQuery=foodQuery.replace(/ /g,"");const matchingDish=libraryFoodTitles.find(t=>{const n=normLibrary(t);const compact=n.replace(/ /g,"");return n.includes(foodQuery)||foodQuery.includes(n)||compact.includes(compactFoodQuery)||compactFoodQuery.includes(compact);});
  const foodIntent=!!matchingDish||libraryFoodHints.some(w=>foodQuery.includes(normLibrary(w)));
  if(foodIntent){
   const old=results.findIndex(x=>x.index===22);
