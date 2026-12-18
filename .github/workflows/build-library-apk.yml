@@ -944,3 +944,4 @@ jobs:
 # Trigger signed APK publication for Android Back fallback recovery [publish-apk].
 
 # Rebuild the signed app with the Ash Pershkeh image fallback.
+# Publish the repaired assistant-free APK build approved by the user [publish-apk].
