@@ -2265,10 +2265,59 @@ document.addEventListener("keydown", event => {
 function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
 function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");}
 function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="کتاب‌های مرتبط: ";sources.forEach((x,i)=>{if(i)d.append("، ");const btn=document.createElement("button");btn.type="button";btn.textContent=x.name;btn.onclick=()=>{const n=books.findIndex(z=>z.name===x.name);if(n>=0){closeLibraryAI();openBook(n);}};d.appendChild(btn);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
-function normLibrary(s){return String(s||"").toLowerCase().replace(/ي|ى/g,"ی").replace(/ك/g,"ک").replace(/ة|ۀ/g,"ه").replace(/[^\u0600-\u06FFa-z0-9 ]/gi," ").replace(/\s+/g," ").trim();}
-const libraryAliases={"الکترونیک":"فیزیک و الکترونیک مدار مقاومت خازن ترانزیستور","برق":"فیزیک و الکترونیک جریان ولتاژ مدار","کدنویسی":"برنامه نویسی html css javascript python java","برنامه نویسی":"کدنویسی html css javascript python java","حیوانات":"جانورشناسی","سنگ":"سنگ شناسی کانی","نجوم":"کیهان شناسی فضا سیاره ستاره","فضا":"کیهان شناسی نجوم","ایران":"ایران شناسی استان تاریخ جغرافیا","غذا":"آشپزی دستور پخت","آشپزی":"غذا دستور پخت","دارو":"داروشناس","تقویم":"تاریخ شمسی میلادی قمری","فروشگاه":"کسب و کار مدیریت فروشگاه مشتری فاکتور","کسب و کار":"فروشگاه مدیریت مشتری فاکتور","بدن":"آناتومی انسان اندام","آزمایش":"آزمایشگاه جواب آزمایش","ترجمه":"مترجم زبان","مورس":"کد مورس"};
-function searchLibraryBooks(q){const query=normLibrary(q),words=query.split(" ").filter(w=>w.length>1);let expanded=words.slice();Object.keys(libraryAliases).forEach(k=>{if(query.includes(normLibrary(k)))expanded=expanded.concat(normLibrary(libraryAliases[k]).split(" "));});expanded=[...new Set(expanded)];return books.map((b,index)=>{const name=normLibrary(b.name);let score=0;if(name===query)score+=30;if(name.includes(query)||query.includes(name))score+=12;expanded.forEach(w=>{if(name.includes(w))score+=w.length>3?5:2;});return {name:b.name,index,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6);}
-function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;addLibraryAIMessage("user",q);input.value="";const found=searchLibraryBooks(q);if(!found.length){addLibraryAIMessage("bot","در فهرست فعلی کتابی با این موضوع پیدا نکردم. عبارت کوتاه‌تر یا واژه دیگری را امتحان کن. این جست‌وجو داخل خود برنامه انجام می‌شود و به اینترنت یا API نیاز ندارد.");return;}const text="کتاب‌های مرتبط با موضوعت:\n"+found.map((x,i)=>(i+1)+". "+x.name).join("\n")+"\n\nبرای بازکردن هر کتاب روی نام آن بزن. جست‌وجو بر اساس نام کتاب‌ها و واژه‌های مرتبط است؛ هنوز متن همه فصل‌ها نمایه نشده است.";addLibraryAIMessage("bot",text,found);}
+function normLibrary(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[\u200c\u200f\u200e]/g," ").replace(/[^\u0600-\u06FFa-z0-9 ]/gi," ").replace(/\s+/g," ").trim();}
+const libraryStopWords=new Set("من تو او ما شما آنها این اون یک درباره برای از به با در رو را که چی چه چطور چگونه میخوام میخواهم میخوام بدونم بدونم هست است هستند کن کنم کنید لطفا لطفاً بهم بگو بگو توضیح بده اطلاعات".split(" "));
+const libraryBookKeywords={
+"جدول تناوبی":"شیمی عنصر عناصر اتم فلز نافلز گاز نجیب وزن اتمی",
+"داروشناس":"دارو داروشناسی داروها کاربرد عوارض قرص پزشکی",
+"تقویم":"تاریخ تاریخچه شمسی میلادی قمری مناسبت روز ماه سال",
+"اطلاعات سیستمی":"مشخصات گوشی موبایل اندروید سیستم باتری حافظه پردازنده",
+"جواب آزمایش":"آزمایش آزمایشگاه خون جواب نتایج پزشکی",
+"قرعه کشی":"قرعه شانس انتخاب تصادفی",
+"ماشین حساب":"محاسبه ریاضی حساب درصد",
+"اطلس خودشناسی":"خودشناسی شخصیت روانشناسی mbti رفتار",
+"عدد خوان":"عدد اعداد عددخوان تبدیل رقم",
+"تاس دیجیتال":"تاس بازی تصادفی",
+"استودیو qr code":"qr کیوآر بارکد اسکن",
+"استودیو رنگ":"رنگ کد رنگ rgb hex",
+"استخراج متن از عکس":"عکس تصویر استخراج متن ocr تشخیص نوشته",
+"مترجم چند زبانه":"ترجمه مترجم زبان انگلیسی فارسی لغت",
+"زبان های رمزی":"رمز زبان رمزی",
+"آب و هوا":"هوا آب هواشناسی دما باران پیش بینی",
+"دانشنامه جهان شناسی":"جهان کشور جغرافیا قاره اقیانوس",
+"مرکز زمان":"زمان ساعت تایم منطقه زمانی",
+"فاصله یاب":"فاصله مسافت کیلومتر مسیر",
+"گیاهان دارویی":"گیاه دارویی عرقیات طب سنتی خواص گیاه",
+"دانشنامه معین":"لغت نامه معنی واژه فرهنگ لغت املا",
+"ایران شناسی":"ایران تاریخ ایران استان شهر جغرافیا فرهنگ",
+"آشپزی ایرانی":"غذا آشپزی پخت خوراک دستور غذا مواد لازم",
+"دانشنامه جانوران":"جانور حیوان حیوانات جانورشناسی پرنده پستاندار",
+"اطلس آناتومی":"بدن انسان آناتومی اندام استخوان عضله قلب",
+"اطلس جامع کیهان":"کیهان نجوم فضا سیاره ستاره کهکشان منظومه شمسی",
+"اطلس تاریخ جهان":"تاریخ جهان تمدن باستان جنگ پادشاه سلسله",
+"دانشنامه سنگ شناسی":"سنگ کانی معدن زمین شناسی گوهر",
+"فیزیک و مدار":"فیزیک برق الکترونیک مدار مقاومت خازن ترانزیستور ولتاژ جریان",
+"کتیبه نامه":"کتیبه خط باستان خوشنویسی",
+"مترجم مورس":"مورس کد مورس چراغ پیام",
+"استودیو کدنویسی":"کدنویسی برنامه نویسی html css javascript python java کد",
+"کسب یار":"کسب و کار فروشگاه مغازه مشتری فاکتور حسابداری فروش موجودی"
+};
+function searchLibraryBooks(q){
+ const query=normLibrary(q),tokens=query.split(" ").filter(w=>w.length>1&&!libraryStopWords.has(w));
+ if(!tokens.length)return [];
+ return books.map((b,index)=>{
+  const name=normLibrary(b.name),key=normLibrary(b.name).replace(/[^\u0600-\u06FFa-z0-9]/g,"");
+  const extra=Object.entries(libraryBookKeywords).find(([k])=>normLibrary(k).replace(/[^\u0600-\u06FFa-z0-9]/g,"")===key)?.[1]||"";
+  const corpus=normLibrary(name+" "+extra+" "+String(b.url||"").split("/").filter(Boolean).pop());
+  let score=0;
+  if(name===query)score+=40;
+  if(query.length>2&&name.includes(query))score+=20;
+  tokens.forEach(w=>{if(corpus.includes(w))score+=w.length>3?8:3;});
+  if(tokens.length>1&&tokens.every(w=>corpus.includes(w)))score+=12;
+  return {name:b.name,index,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,8);
+}
+function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;addLibraryAIMessage("user",q);input.value="";const found=searchLibraryBooks(q);if(!found.length){addLibraryAIMessage("bot","با این عبارت نتیجه‌ای پیدا نکردم. موضوع رو با یک یا دو کلمه اصلی بنویس؛ مثلاً «تاریخ»، «دارو»، «حیوانات»، «برنامه نویسی» یا «فروشگاه».");return;}const reply="این بخش‌های کتابخانه به موضوعت نزدیک‌ترند:\n"+found.map((x,i)=>(i+1)+". "+x.name).join("\n")+"\n\nبرای ورود، روی نام هر مورد بزن. جست‌وجو علاوه بر عنوان، واژه‌های مرتبط با هر کتاب رو هم بررسی می‌کنه.";addLibraryAIMessage("bot",reply,found);}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("libraryAiOverlay").classList.contains("show"))closeLibraryAI();});
 
 fetch("library-ai/logo.webp.b64").then(r=>r.text()).then(b=>{const img=document.getElementById("libraryAiLogo");if(img)img.src="data:image/webp;base64,"+b.trim();}).catch(()=>{});
