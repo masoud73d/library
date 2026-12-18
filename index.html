@@ -1922,6 +1922,7 @@ function openBook(index) {
       }
     }
   } catch (error) {}
+  if (index === 22 && window.libraryPendingSearchTerm) { targetUrl += "?q=" + encodeURIComponent(window.libraryPendingSearchTerm); window.libraryPendingSearchTerm = ""; }
   document.getElementById("appTitle").textContent = book.name;
   const previousFrame = document.getElementById("appFrame");
   // Every tool gets a fresh browsing context; history from the previous tool cannot leak.
@@ -2264,7 +2265,7 @@ document.addEventListener("keydown", event => {
 /* Library AI: dynamically sends the current books registry so future additions are searchable. */
 function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
 function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");}
-function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="کتاب‌های مرتبط: ";sources.forEach((x,i)=>{if(i)d.append("، ");const btn=document.createElement("button");btn.type="button";btn.textContent=x.name;btn.onclick=()=>{const n=books.findIndex(z=>z.name===x.name);if(n>=0){closeLibraryAI();openBook(n);}};d.appendChild(btn);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
+function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="بخش‌های مرتبط: ";sources.forEach((x,i)=>{if(i)d.append("، ");const btn=document.createElement("button");btn.type="button";btn.textContent=x.label||x.name;btn.onclick=()=>{const n=books.findIndex(z=>z.name===x.name);if(n>=0){closeLibraryAI();window.libraryPendingSearchTerm=x.searchTerm||"";openBook(n);}};d.appendChild(btn);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
 function normLibrary(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[\u200c\u200f\u200e]/g," ").replace(/[^\u0600-\u06FFa-z0-9 ]/gi," ").replace(/\s+/g," ").trim();}
 const libraryStopWords=new Set("من تو او ما شما آنها این اون یک درباره برای از به با در رو را که چی چه چطور چگونه میخوام میخواهم میخوام بدونم بدونم هست است هستند کن کنم کنید لطفا لطفاً بهم بگو بگو توضیح بده اطلاعات".split(" "));
 const libraryBookKeywords={
@@ -2302,10 +2303,12 @@ const libraryBookKeywords={
 "استودیو کدنویسی":"کدنویسی برنامه نویسی html css javascript python java کد",
 "کسب یار":"کسب و کار فروشگاه مغازه مشتری فاکتور حسابداری فروش موجودی"
 };
+const libraryFoodTitles=["زرشک‌پلو با مرغ","اکبرجوجه اصیل","ته‌چین مرغ زعفرانی","جوجه کباب زعفرانی","مرغ شکم‌پر مجلسی","چلوکوبیده","چلوگردن زعفرانی","چلوماهی سرخ‌شده","چلوگوشت مجلسی","کباب برگ","کباب چنجه","عدس‌پلو مجلسی","استامبولی‌پلو","لوبیاپلو","باقالی‌پلو با ماهیچه","کلم‌پلو شیرازی","چلو زعفرانی ایرانی","قورمه‌سبزی اصیل","قیمه مجلسی","خورشت قیمه‌بادمجان","فسنجان گردویی","خورشت بامیه","خورشت کرفس","خورشت آلو اسفناج","خورشت به","آبگوشت (دیزی)","آش رشته","آش دوغ","آش شله‌قلمکار","حلیم سنتی","کوکوسبزی","کوکو سیب‌زمینی","میرزاقاسمی","کشک‌بادمجان","کوفته تبریزی","دلمه برگ مو"];
+const libraryFoodHints=["غذا","غذای","آشپزی","خوراک","پخت","دستور پخت","مواد لازم","کباب","مرغ","ماهی","برنج","خورشت","خورش","آش","سوپ","پلو","فسنجان","قورمه","قیمه","دلمه","کوکو","کوفته","کشک بادمجان","میرزا قاسمی","زرشک پلو","ته چین","اکبرجوجه","عدس پلو","لوبیا پلو","باقالی پلو"];
 function searchLibraryBooks(q){
  const query=normLibrary(q),tokens=query.split(" ").filter(w=>w.length>1&&!libraryStopWords.has(w));
  if(!tokens.length)return [];
- return books.map((b,index)=>{
+ const results=books.map((b,index)=>{
   const name=normLibrary(b.name),key=normLibrary(b.name).replace(/[^\u0600-\u06FFa-z0-9]/g,"");
   const extra=Object.entries(libraryBookKeywords).find(([k])=>normLibrary(k).replace(/[^\u0600-\u06FFa-z0-9]/g,"")===key)?.[1]||"";
   const corpus=normLibrary(name+" "+extra+" "+String(b.url||"").split("/").filter(Boolean).pop());
@@ -2315,9 +2318,19 @@ function searchLibraryBooks(q){
   tokens.forEach(w=>{if(corpus.includes(w))score+=w.length>3?8:3;});
   if(tokens.length>1&&tokens.every(w=>corpus.includes(w)))score+=12;
   return {name:b.name,index,score};
- }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,8);
+ }).filter(x=>x.score>0);
+ const foodQuery=normLibrary(q);
+ const matchingDish=libraryFoodTitles.find(t=>{const n=normLibrary(t);return n.includes(foodQuery)||foodQuery.includes(n);});
+ const foodIntent=!!matchingDish||libraryFoodHints.some(w=>foodQuery.includes(normLibrary(w)));
+ if(foodIntent){
+  const old=results.findIndex(x=>x.index===22);
+  const item={name:"آشپزی ایرانی",index:22,score:matchingDish?100:45,searchTerm:q,label:matchingDish?"آشپزی ایرانی · "+matchingDish:"جست‌وجو در همه غذاها"};
+  if(old>=0)results.splice(old,1);
+  results.push(item);
+ }
+ return results.sort((a,b)=>b.score-a.score).slice(0,8);
 }
-function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;addLibraryAIMessage("user",q);input.value="";const found=searchLibraryBooks(q);if(!found.length){addLibraryAIMessage("bot","با این عبارت نتیجه‌ای پیدا نکردم. موضوع رو با یک یا دو کلمه اصلی بنویس؛ مثلاً «تاریخ»، «دارو»، «حیوانات»، «برنامه نویسی» یا «فروشگاه».");return;}const reply="این بخش‌های کتابخانه به موضوعت نزدیک‌ترند:\n"+found.map((x,i)=>(i+1)+". "+x.name).join("\n")+"\n\nبرای ورود، روی نام هر مورد بزن. جست‌وجو علاوه بر عنوان، واژه‌های مرتبط با هر کتاب رو هم بررسی می‌کنه.";addLibraryAIMessage("bot",reply,found);}
+function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;addLibraryAIMessage("user",q);input.value="";const found=searchLibraryBooks(q);if(!found.length){addLibraryAIMessage("bot","در محتوای نمایه‌شده کتابخانه نتیجه‌ای پیدا نکردم. اگر دنبال غذا هستی، نام غذا یا ماده اولیه را بنویس تا در دانشنامه آشپزی جست‌وجو شود.");return;}const text="این بخش‌ها به جست‌وجویت مرتبط‌اند. برای دیدن نتیجه، روی نام هر مورد بزن:\n"+found.map((x,i)=>(i+1)+". "+(x.label||x.name)).join("\n")+"\n\nدر دانشنامه آشپزی، جست‌وجو روی نام غذا، مواد اولیه و متن دستورها انجام می‌شود.";addLibraryAIMessage("bot",text,found);}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("libraryAiOverlay").classList.contains("show"))closeLibraryAI();});
 
 fetch("library-ai/logo.webp.b64").then(r=>r.text()).then(b=>{const img=document.getElementById("libraryAiLogo");if(img)img.src="data:image/webp;base64,"+b.trim();}).catch(()=>{});
