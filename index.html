@@ -1081,27 +1081,30 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   }
 }
 
-/* Library AI assistant - isolated UI; does not touch widgets, notifications or book iframe flow */
-.library-ai-launch{position:fixed;z-index:10010;right:18px;bottom:18px;border:1px solid #ffffff55;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#126b65,#183e58);color:#fff;font:700 14px Tahoma,Arial;box-shadow:0 8px 26px #0005;cursor:pointer}
-.library-ai-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:14px;background:#06131dcc;backdrop-filter:blur(8px)}
+/* Library AI compact launcher and centered mini-panel; isolated from widgets and book flow */
+.library-ai-launch{position:fixed;z-index:10010;right:16px;bottom:14px;width:66px;height:76px;padding:2px;border:0;border-radius:18px;background:transparent;box-shadow:none;cursor:pointer;display:grid;place-items:center}
+.library-ai-launch img{display:block;width:66px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 8px #0007)}
+.library-ai-launch:focus-visible{outline:2px solid #36b9d1;outline-offset:3px}
+.library-ai-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:16px;background:#07131c38;backdrop-filter:none}
 .library-ai-overlay.show{display:flex}
-.library-ai-panel{width:min(720px,100%);height:min(790px,94dvh);display:flex;flex-direction:column;overflow:hidden;border:1px solid #9cc8c755;border-radius:22px;background:#f4f8f7;color:#17313a;box-shadow:0 24px 80px #0008;font-family:Tahoma,Arial,sans-serif}
-.library-ai-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:linear-gradient(120deg,#105b58,#193b56);color:#fff}
-.library-ai-head strong{font-size:16px}.library-ai-close{border:0;background:#ffffff20;color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
-.library-ai-intro{padding:12px 17px;color:#49636b;font-size:12px;line-height:1.9;background:#e8f1ef}
-.library-ai-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.library-ai-msg{max-width:92%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:2}
+.library-ai-panel{width:min(410px,calc(100vw - 28px));height:min(520px,calc(100dvh - 48px));min-height:320px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #9cc8c7;border-radius:20px;background:#f4f8f7;color:#17313a;box-shadow:0 14px 44px #0004;font-family:Tahoma,Arial,sans-serif}
+.library-ai-head{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:linear-gradient(120deg,#105b58,#193b56);color:#fff}
+.library-ai-head strong{font-size:13px}.library-ai-close{border:0;background:#ffffff20;color:#fff;border-radius:9px;padding:4px 10px;font-size:19px}
+.library-ai-intro{padding:8px 12px;color:#49636b;font-size:10px;line-height:1.8;background:#e8f1ef}
+.library-ai-messages{flex:1;min-height:0;overflow:auto;padding:11px;display:flex;flex-direction:column;gap:9px}
+.library-ai-msg{max-width:94%;padding:9px 11px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.9}
 .library-ai-msg.user{align-self:flex-end;background:#d8ece8;color:#153f3c;border-bottom-right-radius:4px}
 .library-ai-msg.bot{align-self:flex-start;background:#fff;border:1px solid #dce8e5;color:#213e47;border-bottom-left-radius:4px}
-.library-ai-sources{margin-top:8px;padding-top:8px;border-top:1px solid #dce8e5;font-size:11px;color:#426b70}
+.library-ai-sources{margin-top:7px;padding-top:7px;border-top:1px solid #dce8e5;font-size:10px;color:#426b70}
 .library-ai-sources button{border:0;background:none;color:#087b75;text-decoration:underline;font:inherit;cursor:pointer;padding:3px}
-.library-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #dce5e3;background:#fff}
-.library-ai-input{min-width:0;flex:1;border:1px solid #cbdad7;border-radius:13px;padding:12px;font:13px Tahoma;outline:none}
-.library-ai-send{border:0;border-radius:13px;padding:0 18px;background:#147d75;color:white;font-weight:700}
-.library-ai-config{padding:8px 14px;border-top:1px solid #e0e9e7;background:#f8fbfa;display:flex;gap:7px;align-items:center}
-.library-ai-config input{flex:1;min-width:0;border:1px solid #d3dfdc;border-radius:9px;padding:8px;font-size:11px;direction:ltr}
-.library-ai-config button{border:0;border-radius:9px;padding:8px 10px;background:#e1eeeb;color:#174e49;font-size:11px}
-@media(max-width:520px){.library-ai-overlay{padding:0}.library-ai-panel{height:100dvh;border-radius:0}.library-ai-launch{right:12px;bottom:12px}}
+.library-ai-form{display:flex;gap:7px;padding:9px;border-top:1px solid #dce5e3;background:#fff}
+.library-ai-input{min-width:0;flex:1;border:1px solid #cbdad7;border-radius:11px;padding:10px;font:11px Tahoma;outline:none}
+.library-ai-send{border:0;border-radius:11px;padding:0 13px;background:#147d75;color:white;font-weight:700;font-size:11px}
+.library-ai-config{padding:6px 9px;border-top:1px solid #e0e9e7;background:#f8fbfa;display:flex;gap:6px;align-items:center}
+.library-ai-config input{flex:1;min-width:0;border:1px solid #d3dfdc;border-radius:8px;padding:6px;font-size:10px;direction:ltr}
+.library-ai-config button{border:0;border-radius:8px;padding:7px 8px;background:#e1eeeb;color:#174e49;font-size:10px}
+@media(max-width:520px){.library-ai-launch{right:10px;bottom:10px;width:58px;height:68px}.library-ai-launch img{width:58px;height:68px}.library-ai-panel{width:calc(100vw - 30px);height:min(500px,78dvh);border-radius:18px}}
+@media(max-height:430px){.library-ai-panel{height:calc(100dvh - 20px);min-height:0}}
 
 </style>
 </head>
@@ -1439,10 +1442,10 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 </div>
 
 
-<button class="library-ai-launch" type="button" onclick="openLibraryAI()">✦ دستیار هوشمند</button>
+<button class="library-ai-launch" type="button" onclick="openLibraryAI()" aria-label="باز کردن دستیار هوشمند"><img id="libraryAiLogo" alt="" src="" /></button>
 <div class="library-ai-overlay" id="libraryAiOverlay" onclick="if(event.target===this)closeLibraryAI()">
  <section class="library-ai-panel" role="dialog" aria-modal="true" aria-label="دستیار هوشمند کتابخانه">
-  <header class="library-ai-head"><strong>✦ دستیار هوشمند کتابخانه</strong><button class="library-ai-close" type="button" onclick="closeLibraryAI()">×</button></header>
+  <header class="library-ai-head"><strong>دستیار کتابخانه</strong><button class="library-ai-close" type="button" onclick="closeLibraryAI()">×</button></header>
   <div class="library-ai-intro">از محتوای دانشنامه‌ها و کتاب‌های کتابخانه سؤال بپرس. پاسخ‌ها همراه با نام منبع ارائه می‌شوند؛ با اضافه‌شدن کتاب‌های جدید، فهرست جست‌وجو نیز خودکار به‌روز می‌شود.</div>
   <div class="library-ai-messages" id="libraryAiMessages"><div class="library-ai-msg bot">سلام! درباره موضوعی که در کتابخانه دنبالش هستی سؤال کن. می‌توانی خلاصه یک موضوع یا توضیح ساده یک مفهوم را هم بخواهی.</div></div>
   <form class="library-ai-form" onsubmit="sendLibraryAI(event)"><input class="library-ai-input" id="libraryAiInput" autocomplete="off" placeholder="مثلاً فتوسنتز چیست؟ در کدام کتاب توضیح داده شده؟" maxlength="1200"><button class="library-ai-send" id="libraryAiSend" type="submit">ارسال</button></form>
@@ -2260,12 +2263,14 @@ document.addEventListener("keydown", event => {
 
 
 /* Library AI: dynamically sends the current books registry so future additions are searchable. */
-function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");document.body.style.overflow="hidden";const f=document.getElementById("libraryAiEndpoint");try{f.value=localStorage.getItem("library_ai_endpoint")||"";}catch(e){}setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
-function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");document.body.style.overflow="";}
+function openLibraryAI(){document.getElementById("libraryAiOverlay").classList.add("show");const f=document.getElementById("libraryAiEndpoint");try{f.value=localStorage.getItem("library_ai_endpoint")||"";}catch(e){}setTimeout(()=>document.getElementById("libraryAiInput").focus(),80);}
+function closeLibraryAI(){document.getElementById("libraryAiOverlay").classList.remove("show");}
 function saveLibraryAIEndpoint(){const v=document.getElementById("libraryAiEndpoint").value.trim();if(!/^https:\/\//i.test(v)){addLibraryAIMessage("bot","آدرس سرویس باید با https:// شروع شود.");return;}try{localStorage.setItem("library_ai_endpoint",v);addLibraryAIMessage("bot","آدرس سرویس ذخیره شد. حالا می‌توانی سؤال بپرسی.");}catch(e){addLibraryAIMessage("bot","ذخیره‌سازی در این دستگاه در دسترس نیست.");}}
 function addLibraryAIMessage(kind,text,sources){const box=document.getElementById("libraryAiMessages"),m=document.createElement("div");m.className="library-ai-msg "+kind;m.textContent=text;if(sources&&sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="منابع پیدا‌شده: ";sources.forEach((x,i)=>{if(i)d.append("، ");const b=document.createElement("button");b.type="button";b.textContent=x.name||x.title||"منبع";b.addEventListener("click",()=>{const n=books.findIndex(z=>z.name===(x.name||x.title));if(n>=0){closeLibraryAI();openBook(n);}});d.appendChild(b);});m.appendChild(d);}box.appendChild(m);box.scrollTop=box.scrollHeight;return m;}
 async function sendLibraryAI(event){event.preventDefault();const input=document.getElementById("libraryAiInput"),q=input.value.trim();if(!q)return;let endpoint="";try{endpoint=localStorage.getItem("library_ai_endpoint")||"";}catch(e){}if(!endpoint){addLibraryAIMessage("user",q);addLibraryAIMessage("bot","برای فعال‌شدن پاسخ‌گویی، آدرس امن سرویس DeepSeek باید یک‌بار در کادر پایین پنجره ثبت شود. کلید API فقط روی سرویس امن نگهداری می‌شود، نه داخل برنامه.");return;}addLibraryAIMessage("user",q);input.value="";const send=document.getElementById("libraryAiSend");send.disabled=true;send.textContent="...";const pending=addLibraryAIMessage("bot","در حال جست‌وجو در منابع کتابخانه و آماده‌سازی پاسخ...");try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,books:books.map(b=>({name:b.name,url:b.url}))})});const data=await response.json();if(!response.ok)throw new Error(data.error||("خطای سرویس: "+response.status));pending.textContent=data.answer||"پاسخی دریافت نشد.";if(data.sources&&data.sources.length){const d=document.createElement("div");d.className="library-ai-sources";d.textContent="منابع: ";data.sources.forEach((x,i)=>{if(i)d.append("، ");const b=document.createElement("button");b.type="button";b.textContent=x.name||x.title||"منبع";b.onclick=()=>{const n=books.findIndex(z=>z.name===(x.name||x.title));if(n>=0){closeLibraryAI();openBook(n);}};d.appendChild(b);});pending.appendChild(d);}}catch(e){pending.textContent="ارتباط با دستیار برقرار نشد: "+(e.message||"خطای نامشخص")+". آدرس سرویس و اتصال اینترنت را بررسی کن.";}finally{send.disabled=false;send.textContent="ارسال";}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("libraryAiOverlay").classList.contains("show"))closeLibraryAI();});
+
+fetch("library-ai/logo.webp.b64").then(r=>r.text()).then(b=>{const img=document.getElementById("libraryAiLogo");if(img)img.src="data:image/webp;base64,"+b.trim();}).catch(()=>{});
 
 /* شروع برنامه */
 renderList();
