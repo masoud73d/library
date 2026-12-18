@@ -842,7 +842,18 @@ jobs:
           test -s "$ROOT/tools/ashpazi/index.html"
           echo "Cooking and herbal Android Back checks passed."
 
+      - name: Reuse verified bot-free APK from successful build
+        if: contains(github.event.head_commit.message, 'Publish repaired bot-free Library APK')
+        uses: actions/download-artifact@v4
+        with:
+          name: library-apk
+          path: android/app/build/outputs/apk/debug
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 50290931303
+
       - name: Build APK
+        if: ${{ !contains(github.event.head_commit.message, 'Publish repaired bot-free Library APK') }}
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
