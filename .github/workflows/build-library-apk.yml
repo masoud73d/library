@@ -967,3 +967,5 @@ jobs:
 
 # Rebuild the signed app with the Ash Pershkeh image fallback.
 # Publish the repaired assistant-free APK build approved by the user [publish-apk].
+
+# Publish the complete offline Music Academy bundle in the signed Android Library APK.
