@@ -224,7 +224,7 @@ jobs:
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/index.html" -o "$ROOT/tools/$slug/index.html"
             fi
             if [[ "$slug" == "cosmos" ]]; then
-              # Sky Explorer runtime is a separate local asset so the camera overlay works in the APK.
+              # Bundle the Sky Explorer camera overlay beside the Cosmos page for offline APK use. This requires Android camera, location, and orientation-sensor permissions already handled by MainActivity.
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/cosmos/$ref/sky-explorer.js" -o "$ROOT/tools/$slug/sky-explorer.js"
               test -s "$ROOT/tools/$slug/sky-explorer.js"
             fi
