@@ -83,15 +83,19 @@ jobs:
           grep -q 'public String searchDuckDuckGoHtml(String query)' "$JAVA"
           grep -q 'path.startsWith("/assets/offline/")' "$JAVA"
           grep -q 'boolean trustedAssetPath' "$JAVA"
-          grep -q 'allow="camera; clipboard-read; clipboard-write; fullscreen"' index.html
+          grep -q 'allow="microphone; camera; clipboard-read; clipboard-write; fullscreen"' index.html
           grep -q 'langPath: "https://tessdata.projectnaptha.com/4.0.0"' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/Text-reader/index.html"
           grep -q 'if (!trustedLocalPageLoaded) return "{}";' "$JAVA"
           grep -q 'WebViewCompat.addWebMessageListener' "$JAVA"
           grep -q 'private boolean isTrustedSpeechMessageSource' "$JAVA"
           grep -q 'history.pushState({ cookingSheet: true }' ashpazi/index.html
           grep -Fq '\/assets\/offline\/tools\/(?:ashpazi|attari)\/index\.html' index.html
-          grep -q 'if (window.AndroidApp && index >= 0 && index < 32)' index.html
+          grep -q 'if (window.AndroidApp && index >= 0 && index < 34)' index.html
           grep -q '"flashlight-dic"' index.html
+          grep -q '"music-academy"' index.html
+          grep -q 'RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
+          grep -q 'RESOURCE_AUDIO_CAPTURE' android/app/src/main/java/com/masoud/library/MainActivity.java
+          grep -q 'getUserMedia' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/music-academy/index.html"
           grep -Fq 'localTools[index] + "/index.html"' index.html
           ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
@@ -228,6 +232,13 @@ jobs:
               test -s "$ROOT/tools/$slug/LICENSE-MOEIN-DATA.txt"
             fi
           done
+          # Bundle the Music Academy as a single self-contained offline page.
+          MUSIC_ACADEMY_REF="bcf381e382e55dbf81df42aec961aca168f02390"
+          mkdir -p "$ROOT/tools/music-academy"
+          curl -fLsS "https://raw.githubusercontent.com/masoud73d/music-academy-/$MUSIC_ACADEMY_REF/index.html" -o "$ROOT/tools/music-academy/index.html"
+          test -s "$ROOT/tools/music-academy/index.html"
+          grep -q 'getUserMedia' "$ROOT/tools/music-academy/index.html"
+          grep -q 'آکادمی تعاملی موسیقی' "$ROOT/tools/music-academy/index.html"
           # Bundle the coding studio runtime separately so WebView never renders source as markup.
           curl -fLsS "https://raw.githubusercontent.com/masoud73d/coding-/65aa6dc7efc08d4409ca29c1e71bb63910284037/app.js" -o "$ROOT/tools/coding-/app.js"
           test -s "$ROOT/tools/coding-/app.js"

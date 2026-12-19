@@ -71,7 +71,9 @@ public class MainActivity extends Activity {
     private GeolocationPermissions.Callback pendingGeoCallback;
     private String pendingGeoOrigin;
     private PermissionRequest pendingCameraPermissionRequest;
+    private PermissionRequest pendingMicrophonePermissionRequest;
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 1003;
+    private static final int MICROPHONE_PERMISSION_REQUEST_CODE = 1006;
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1002;
     private static final int CALENDAR_NOTIFICATION_PERMISSION_REQUEST_CODE = 1005;
     private boolean pendingCalendarNotificationEnable = false;
@@ -306,40 +308,63 @@ public class MainActivity extends Activity {
                     Uri origin = request.getOrigin();
                     boolean trustedOrigin = isTrustedLocalPermissionOrigin(origin == null ? null : origin.toString());
                     boolean asksForCamera = false;
+                    boolean asksForMicrophone = false;
                     for (String resource : request.getResources()) {
-                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) {
-                            asksForCamera = true;
-                            break;
-                        }
+                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) asksForCamera = true;
+                        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) asksForMicrophone = true;
                     }
 
-                    if (!trustedOrigin || !asksForCamera) {
+                    if (!trustedOrigin || (!asksForCamera && !asksForMicrophone)) {
                         request.deny();
                         return;
                     }
 
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-                            || checkSelfPermission(android.Manifest.permission.CAMERA)
-                            == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                        request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
-                    } else {
-                        if (pendingCameraPermissionRequest != null) {
-                            pendingCameraPermissionRequest.deny();
+                    // Microphone access is granted only to trusted Library pages/assets
+                    // and only after Android's explicit RECORD_AUDIO runtime consent.
+                    if (asksForMicrophone && !asksForCamera) {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
+                                || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                                == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                        } else {
+                            if (pendingMicrophonePermissionRequest != null) {
+                                pendingMicrophonePermissionRequest.deny();
+                            }
+                            pendingMicrophonePermissionRequest = request;
+                            requestPermissions(
+                                    new String[]{android.Manifest.permission.RECORD_AUDIO},
+                                    MICROPHONE_PERMISSION_REQUEST_CODE
+                            );
                         }
-                        pendingCameraPermissionRequest = request;
-                        requestPermissions(
-                                new String[]{android.Manifest.permission.CAMERA},
-                                CAMERA_PERMISSION_REQUEST_CODE
-                        );
+                        return;
                     }
+
+                    if (asksForCamera && !asksForMicrophone) {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
+                                || checkSelfPermission(android.Manifest.permission.CAMERA)
+                                == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                        } else {
+                            if (pendingCameraPermissionRequest != null) {
+                                pendingCameraPermissionRequest.deny();
+                            }
+                            pendingCameraPermissionRequest = request;
+                            requestPermissions(
+                                    new String[]{android.Manifest.permission.CAMERA},
+                                    CAMERA_PERMISSION_REQUEST_CODE
+                            );
+                        }
+                        return;
+                    }
+
+                    request.deny();
                 });
             }
 
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
-                if (pendingCameraPermissionRequest == request) {
-                    pendingCameraPermissionRequest = null;
-                }
+                if (pendingCameraPermissionRequest == request) pendingCameraPermissionRequest = null;
+                if (pendingMicrophonePermissionRequest == request) pendingMicrophonePermissionRequest = null;
             }
 
             // Allow the weather page to request Android location permission through WebView.
@@ -1603,6 +1628,20 @@ public class MainActivity extends Activity {
                     + "var frame=document.getElementById('appFrame');"
                     + "if(frame&&frame.contentWindow&&frame.contentWindow.refreshCalendarNotificationToggle)"
                     + "frame.contentWindow.refreshCalendarNotificationToggle();}catch(e){}})();", null));
+            return;
+        }
+        if (requestCode == MICROPHONE_PERMISSION_REQUEST_CODE) {
+            PermissionRequest microphoneRequest = pendingMicrophonePermissionRequest;
+            pendingMicrophonePermissionRequest = null;
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            if (microphoneRequest != null) {
+                if (granted) {
+                    microphoneRequest.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                } else {
+                    microphoneRequest.deny();
+                }
+            }
             return;
         }
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
