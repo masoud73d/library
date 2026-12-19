@@ -309,12 +309,23 @@ public class MainActivity extends Activity {
                     boolean trustedOrigin = isTrustedLocalPermissionOrigin(origin == null ? null : origin.toString());
                     boolean asksForCamera = false;
                     boolean asksForMicrophone = false;
-                    for (String resource : request.getResources()) {
+                    String[] requestedResources = request.getResources();
+                    for (String resource : requestedResources) {
                         if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) asksForCamera = true;
                         if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) asksForMicrophone = true;
                     }
+                    boolean androidMicGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M
+                            || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                            == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                    android.util.Log.i("LibraryMic", "onPermissionRequest origin="
+                            + (origin == null ? "null" : origin.toString())
+                            + " resources=" + java.util.Arrays.toString(requestedResources)
+                            + " trusted=" + trustedOrigin
+                            + " androidMicGranted=" + androidMicGranted
+                            + " topUrl=" + (webView == null ? "null" : webView.getUrl()));
 
                     if (!trustedOrigin || (!asksForCamera && !asksForMicrophone)) {
+                        android.util.Log.e("LibraryMic", "DENY: untrusted origin or unsupported resource");
                         request.deny();
                         return;
                     }
@@ -327,8 +338,10 @@ public class MainActivity extends Activity {
                         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
                                 || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
                                 == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            android.util.Log.i("LibraryMic", "GRANT audio capture immediately");
                             request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                         } else {
+                            android.util.Log.i("LibraryMic", "REQUEST Android RECORD_AUDIO runtime permission");
                             if (pendingMicrophonePermissionRequest != null) {
                                 pendingMicrophonePermissionRequest.deny();
                             }
@@ -365,6 +378,8 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
+                android.util.Log.w("LibraryMic", "WebView permission request canceled origin="
+                        + (request.getOrigin() == null ? "null" : request.getOrigin().toString()));
                 if (pendingCameraPermissionRequest == request) pendingCameraPermissionRequest = null;
                 if (pendingMicrophonePermissionRequest == request) pendingMicrophonePermissionRequest = null;
             }
@@ -1645,10 +1660,15 @@ public class MainActivity extends Activity {
             pendingMicrophonePermissionRequest = null;
             boolean granted = grantResults.length > 0
                     && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            android.util.Log.i("LibraryMic", "Android RECORD_AUDIO result granted=" + granted
+                    + " grantResults=" + java.util.Arrays.toString(grantResults)
+                    + " pendingWebViewRequest=" + (microphoneRequest != null));
             if (microphoneRequest != null) {
                 if (granted) {
+                    android.util.Log.i("LibraryMic", "GRANT pending WebView audio capture");
                     microphoneRequest.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                 } else {
+                    android.util.Log.e("LibraryMic", "DENY pending WebView audio capture: Android permission denied");
                     microphoneRequest.deny();
                 }
             }
