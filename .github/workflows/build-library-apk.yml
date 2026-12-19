@@ -232,11 +232,13 @@ jobs:
             fi
           done
           # Bundle the Music Academy as a single self-contained offline page.
-          MUSIC_ACADEMY_REF="507db28bbdb78ee9dac17f2349b638b8a57108c3"
+          MUSIC_ACADEMY_REF="84ade456419db2a8d16530ef33fe3faf3505336b"
           mkdir -p "$ROOT/tools/music-academy"
           curl -fLsS "https://raw.githubusercontent.com/masoud73d/music-academy-/$MUSIC_ACADEMY_REF/index.html" -o "$ROOT/tools/music-academy/index.html"
           test -s "$ROOT/tools/music-academy/index.html"
           grep -q 'getUserMedia' "$ROOT/tools/music-academy/index.html"
+          grep -q 'echoCancellation:false' "$ROOT/tools/music-academy/index.html"
+          grep -q 'micStarting' "$ROOT/tools/music-academy/index.html"
           grep -q 'آکادمی تعاملی موسیقی' "$ROOT/tools/music-academy/index.html"
           # Bundle the coding studio runtime separately so WebView never renders source as markup.
           curl -fLsS "https://raw.githubusercontent.com/masoud73d/coding-/65aa6dc7efc08d4409ca29c1e71bb63910284037/app.js" -o "$ROOT/tools/coding-/app.js"
