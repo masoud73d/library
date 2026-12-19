@@ -481,6 +481,35 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
  .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
+
+/* زمین‌شناسی سه‌بعدی: جلد با نماد بالا و عنوان کوتاه، در حاشیه امن */
+.second-library-book.earth-explorer{
+  left:43.1%;top:58.0%;width:14.85%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.earth-explorer .book-emblem{
+  position:absolute;top:3px;left:50%;right:auto;transform:translateX(-50%);
+  display:block;width:27px;height:27px;min-height:27px;
+  margin:0;padding:0;overflow:hidden;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));
+}
+.second-library-book.earth-explorer .earth-icon{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+}
+.second-library-book.earth-explorer .book-title{
+  position:absolute;top:32px;left:2px;right:2px;
+  width:auto;height:20px;max-width:none;max-height:none;
+  display:flex;align-items:flex-start;justify-content:center;
+  margin:0;padding:0;font-size:11px;line-height:14px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+  .second-library-book.earth-explorer .book-emblem{top:3px;width:24px;height:24px;min-height:24px}
+  .second-library-book.earth-explorer .book-title{top:29px;font-size:10px;line-height:13px}
+}
+
 /* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
 .second-library-book.morse-atlas{
   left:26.275%;top:43.0%;width:14.85%;height:8.7%;
@@ -1401,6 +1430,22 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
         </svg>
       </span>
       <span class="book-title">کسب‌یار</span></button>
+
+    <button class="second-library-book earth-explorer" type="button" aria-label="زمین‌شناسی سه‌بعدی" onclick="openBook(34)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="earth-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="earthOcean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7f0ff"/><stop offset=".48" stop-color="#2689bd"/><stop offset="1" stop-color="#123b72"/></linearGradient>
+            <linearGradient id="earthLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5e6a0"/><stop offset="1" stop-color="#668d48"/></linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="27" fill="url(#earthOcean)" stroke="#d8f6ff" stroke-width="2"/>
+          <path d="M13 18 21 13 27 16 28 23 23 27 18 25 14 31 9 28 8 23Z M36 9 44 12 49 19 45 25 39 23 35 28 30 23 32 16Z M37 31 47 28 54 34 51 43 44 48 39 43 33 44 29 37Z M16 37 23 33 29 38 27 47 20 52 14 46Z" fill="url(#earthLand)"/>
+          <path d="M8 32h48M32 5c-8 8-11 17-11 27s3 19 11 27M32 5c8 8 11 17 11 27s-3 19-11 27" fill="none" stroke="#e6f8ff" stroke-opacity=".55" stroke-width="1.2"/>
+          <path d="M5 32a27 27 0 0 0 54 0" fill="none" stroke="#f4d18a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="book-title">زمین‌شناسی</span>
+    </button>
     <button class="second-library-book music-academy" type="button" aria-label="آکادمی موسیقی" onclick="openBook(33)">
       <span class="book-emblem" aria-hidden="true">🎼</span>
       <span class="book-title">آکادمی موسیقی</span></button>
@@ -1603,7 +1648,8 @@ const books = [
   { name: "مترجم مورس", url: "https://masoud73d.github.io/flashlight-dic/" },
   { name: "استودیو کدنویسی", url: "https://masoud73d.github.io/coding-/" },
   { name: "کسب‌یار", url: "https://masoud73d.github.io/kasb-o-kar/" },
-  { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" }
+  { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" },
+  { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" }
 ];
 
 let activeUrl = "";
