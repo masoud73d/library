@@ -173,7 +173,7 @@ jobs:
             [iran-shenasi]=2cb3df70438b4b869de6999c734a4299f4363aac
             [janevar-shenasi]=4dfb56d82de498cb6f554e0c9eb1899e751f6a2e
             [human-anatomy]=c9e0e8c447ea46df2fdec4ec00a2a8e37e2da3cc
-            [cosmos]=05f787a17d85e83dc3f16d49b1ea34c2d3d1d594
+            [cosmos]=dfda7bd17da5ea1fb568f3764a43c08db4c0812f
             [tarikh]=509bfc5a17448358573e1163cf6633ccce676eca
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
@@ -222,6 +222,11 @@ jobs:
               test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing reviewed local tool: $slug"; exit 1; }
             else
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/index.html" -o "$ROOT/tools/$slug/index.html"
+            fi
+            if [[ "$slug" == "cosmos" ]]; then
+              # Sky Explorer runtime is a separate local asset so the camera overlay works in the APK.
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/cosmos/$ref/sky-explorer.js" -o "$ROOT/tools/$slug/sky-explorer.js"
+              test -s "$ROOT/tools/$slug/sky-explorer.js"
             fi
             if [[ "$slug" == "daneshnameye-moein" ]]; then
               # The Moein page loads its complete dictionary from this adjacent data file.
