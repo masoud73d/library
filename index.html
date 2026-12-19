@@ -482,14 +482,14 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
 
-/* زمین‌شناسی سه‌بعدی: نماد و عنوان در نیمه بالایی سطح جلد، با فاصله امن از لبه‌ها */
+/* زمین‌شناسی سه‌بعدی: انتقال واقعی عناصر به بالای سطح جلد با مرکز افقی دقیق */
 .second-library-book.earth-explorer{
   left:9.55%;top:58.0%;width:14.85%;height:8.7%;
-  display:block;position:absolute;box-sizing:border-box;padding:1px 2px 2px;
+  display:block;position:absolute;box-sizing:border-box;padding:0;
   overflow:hidden;contain:paint;
 }
 .second-library-book.earth-explorer .book-emblem{
-  position:absolute!important;top:0!important;left:50%!important;right:auto!important;
+  position:absolute!important;top:-20px!important;left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
   display:block!important;width:36px!important;height:36px!important;
   min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;
@@ -502,7 +502,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   max-width:100%!important;max-height:100%!important;overflow:visible!important;
 }
 .second-library-book.earth-explorer .book-title{
-  position:absolute!important;top:30px!important;left:2px!important;right:2px!important;bottom:auto!important;
+  position:absolute!important;top:7px!important;left:2px!important;right:2px!important;bottom:auto!important;
   width:auto!important;height:26px!important;max-width:none!important;max-height:26px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
   gap:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
@@ -518,10 +518,10 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 }
 @media(max-width:380px){
   .second-library-book.earth-explorer .book-emblem{
-    top:0!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+    top:-18px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
     max-width:34px!important;max-height:34px!important;flex-basis:34px!important;
   }
-  .second-library-book.earth-explorer .book-title{top:28px!important;height:24px!important;max-height:24px!important;font-size:10.5px!important;line-height:11.5px!important}
+  .second-library-book.earth-explorer .book-title{top:6px!important;height:24px!important;max-height:24px!important;font-size:10.5px!important;line-height:11.5px!important}
   .second-library-book.earth-explorer .book-title > span{flex-basis:11.5px!important;height:11.5px!important;line-height:11.5px!important}
 }
 
