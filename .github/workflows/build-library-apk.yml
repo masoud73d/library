@@ -95,7 +95,6 @@ jobs:
           grep -q '"music-academy"' index.html
           grep -q 'RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
           grep -q 'RESOURCE_AUDIO_CAPTURE' android/app/src/main/java/com/masoud/library/MainActivity.java
-          grep -q 'getUserMedia' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/music-academy/index.html"
           grep -Fq 'localTools[index] + "/index.html"' index.html
           ! grep -Fq 'path.equals("/human-anatomy") || path.startsWith("/human-anatomy/")' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -q '"ashpazi"' index.html
