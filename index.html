@@ -482,18 +482,20 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
 
-/* زمین‌شناسی سه‌بعدی: کادر overlay دقیقاً هم‌قد جلد واقعی؛ همه اجزا داخل کادر */
+/* زمین‌شناسی سه‌بعدی: چیدمان عمودی درون ابعاد واقعی جلد، بدون موقعیت‌دهی مطلق */
 .second-library-book.earth-explorer{
-  left:9.55%;top:58.0%;width:14.85%;height:11.6%;
-  display:block;position:absolute;box-sizing:border-box;padding:0;
-  overflow:hidden;contain:paint;
+  left:9.55%;top:58.0%;width:14.85%;height:8.45%;
+  display:flex!important;position:absolute;box-sizing:border-box;
+  flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  padding:12px 3px 8px!important;gap:3px!important;
+  overflow:hidden!important;contain:paint;
 }
 .second-library-book.earth-explorer .book-emblem{
-  position:absolute!important;top:10px!important;left:50%!important;right:auto!important;
-  transform:translateX(-50%)!important;
-  display:block!important;width:38px!important;height:38px!important;
-  min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;
-  flex:0 0 38px!important;margin:0!important;padding:0!important;overflow:visible!important;
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  transform:none!important;display:block!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  max-width:36px!important;max-height:36px!important;flex:0 0 36px!important;
+  margin:0 auto!important;padding:0!important;overflow:visible!important;
   font-size:0!important;line-height:0!important;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))!important;
 }
@@ -502,32 +504,28 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   max-width:100%!important;max-height:100%!important;overflow:visible!important;
 }
 .second-library-book.earth-explorer .book-title{
-  position:absolute!important;top:58px!important;left:3px!important;right:3px!important;bottom:14px!important;
-  width:auto!important;height:29px!important;max-width:none!important;max-height:29px!important;
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  z-index:2!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:28px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
-  gap:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
-  font-size:11px!important;line-height:14px!important;font-weight:900!important;
+  flex:0 0 auto!important;gap:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  font-size:11px!important;line-height:13px!important;font-weight:900!important;
   text-align:center!important;text-align-last:center!important;direction:rtl!important;
   white-space:normal!important;overflow:hidden!important;overflow-wrap:normal!important;word-break:keep-all!important;
   text-shadow:0 1px 2px rgba(0,0,0,.95)!important;
 }
 .second-library-book.earth-explorer .book-title > span{
-  display:block!important;flex:0 0 14px!important;width:100%!important;height:14px!important;max-width:100%!important;
-  margin:0!important;padding:0!important;line-height:14px!important;
+  display:block!important;flex:0 0 13px!important;width:100%!important;height:13px!important;max-width:100%!important;
+  margin:0!important;padding:0!important;line-height:13px!important;
   text-align:center!important;text-align-last:center!important;direction:rtl!important;white-space:nowrap!important;overflow:hidden!important;
 }
 @media(max-width:380px){
+  .second-library-book.earth-explorer{padding-top:10px!important;gap:2px!important}
   .second-library-book.earth-explorer .book-emblem{
-    top:9px!important;width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important;
-    max-width:35px!important;max-height:35px!important;flex-basis:35px!important;
+    width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;
+    max-width:33px!important;max-height:33px!important;flex-basis:33px!important;
   }
-  .second-library-book.earth-explorer .book-title{
-    top:53px!important;bottom:12px!important;height:27px!important;max-height:27px!important;
-    font-size:10.5px!important;line-height:13px!important
-  }
-  .second-library-book.earth-explorer .book-title > span{
-    flex-basis:13px!important;height:13px!important;line-height:13px!important
-  }
+  .second-library-book.earth-explorer .book-title{font-size:10.5px!important;line-height:12px!important;max-height:25px!important}
+  .second-library-book.earth-explorer .book-title > span{flex-basis:12px!important;height:12px!important;line-height:12px!important}
 }
 
 /* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
