@@ -232,7 +232,7 @@ jobs:
             fi
           done
           # Bundle the Music Academy as a single self-contained offline page.
-          MUSIC_ACADEMY_REF="560a138bf340939fb5238592f3c9c437d057a6ab"
+          MUSIC_ACADEMY_REF="65b5e9f84439fa1f128669e260dbeda740869b55"
           mkdir -p "$ROOT/tools/music-academy"
           curl -fLsS "https://raw.githubusercontent.com/masoud73d/music-academy-/$MUSIC_ACADEMY_REF/index.html" -o "$ROOT/tools/music-academy/index.html"
           test -s "$ROOT/tools/music-academy/index.html"
