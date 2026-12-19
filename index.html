@@ -488,33 +488,35 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   display:block;position:absolute;box-sizing:border-box;padding:0;
   overflow:hidden;contain:paint;
 }
+/* چیدمان مستقل و کاملاً داخل سطح جلد؛ اندازه‌ها نسبت به خود جلد */
 .second-library-book.earth-explorer .book-emblem{
-  position:absolute;top:4%;left:50%;right:auto;
+  position:absolute;top:7%;left:50%;right:auto;
   transform:translateX(-50%);
-  display:block;width:28px;height:28px;min-height:28px;
-  margin:0;padding:0;overflow:hidden;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.42));
+  display:block;width:38px;height:38px;min-height:38px;
+  margin:0;padding:0;overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));
 }
 .second-library-book.earth-explorer .earth-icon{
-  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  display:block;width:100%;height:100%;max-width:none;max-height:none;
 }
 .second-library-book.earth-explorer .book-title{
-  position:absolute;top:43%;left:0;right:0;bottom:3%;
-  width:100%;height:auto;max-width:100%;max-height:none;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:0;margin:0;padding:0 1px;box-sizing:border-box;
-  font-size:11px;line-height:1.15;font-weight:900;
+  position:absolute;top:57%;left:5%;right:5%;bottom:13%;
+  width:90%;height:auto;max-width:90%;max-height:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;margin:0;padding:0;box-sizing:border-box;
+  font-size:11.5px;line-height:1.12;font-weight:900;
   text-align:center;text-align-last:center;direction:rtl;
   white-space:normal;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
 }
 .second-library-book.earth-explorer .book-title > span{
   display:block;flex:0 0 auto;width:100%;max-width:100%;height:auto;
-  margin:0;padding:0;line-height:1.15;text-align:center;text-align-last:center;
+  margin:0;padding:0;line-height:1.12;text-align:center;text-align-last:center;
   direction:rtl;white-space:nowrap;overflow:hidden;
 }
 @media(max-width:380px){
-  .second-library-book.earth-explorer .book-emblem{top:4%;width:27px;height:27px;min-height:27px}
-  .second-library-book.earth-explorer .book-title{top:43%;bottom:3%;font-size:10.5px;line-height:1.15}
+  .second-library-book.earth-explorer .book-emblem{top:7%;width:36px;height:36px;min-height:36px}
+  .second-library-book.earth-explorer .book-title{top:56%;bottom:13%;font-size:11px;line-height:1.12}
 }
 
 /* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
@@ -1440,15 +1442,22 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 
     <button class="second-library-book earth-explorer" type="button" aria-label="زمین‌شناسی سه‌بعدی" onclick="openBook(34)">
       <span class="book-emblem" aria-hidden="true">
-        <svg class="earth-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <svg class="earth-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="کره زمین سه‌بعدی">
           <defs>
-            <linearGradient id="earthOcean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7f0ff"/><stop offset=".48" stop-color="#2689bd"/><stop offset="1" stop-color="#123b72"/></linearGradient>
-            <linearGradient id="earthLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5e6a0"/><stop offset="1" stop-color="#668d48"/></linearGradient>
+            <radialGradient id="earthOcean3d" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#d9fbff"/><stop offset=".22" stop-color="#68c9ed"/><stop offset=".62" stop-color="#1677b4"/><stop offset="1" stop-color="#062b58"/></radialGradient>
+            <linearGradient id="earthContinent3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7edb0"/><stop offset=".48" stop-color="#8fbd62"/><stop offset="1" stop-color="#426b39"/></linearGradient>
+            <radialGradient id="earthGloss3d" cx="24%" cy="15%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <clipPath id="earthClip3d"><circle cx="40" cy="40" r="33"/></clipPath>
           </defs>
-          <circle cx="32" cy="32" r="27" fill="url(#earthOcean)" stroke="#d8f6ff" stroke-width="2"/>
-          <path d="M13 18 21 13 27 16 28 23 23 27 18 25 14 31 9 28 8 23Z M36 9 44 12 49 19 45 25 39 23 35 28 30 23 32 16Z M37 31 47 28 54 34 51 43 44 48 39 43 33 44 29 37Z M16 37 23 33 29 38 27 47 20 52 14 46Z" fill="url(#earthLand)"/>
-          <path d="M8 32h48M32 5c-8 8-11 17-11 27s3 19 11 27M32 5c8 8 11 17 11 27s-3 19-11 27" fill="none" stroke="#e6f8ff" stroke-opacity=".55" stroke-width="1.2"/>
-          <path d="M5 32a27 27 0 0 0 54 0" fill="none" stroke="#f4d18a" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="36" fill="#061b35" opacity=".45"/>
+          <circle cx="40" cy="40" r="34" fill="url(#earthOcean3d)" stroke="#d9f5ff" stroke-width="2.2"/>
+          <g clip-path="url(#earthClip3d)">
+            <path d="M12 21 20 15 28 17 31 23 27 29 20 31 17 38 11 35 8 28Z M38 12 47 14 52 20 59 23 57 30 50 32 46 28 40 31 35 25Z M43 35 52 31 62 35 67 43 61 49 55 48 51 57 44 61 39 54 34 51 36 43Z M17 42 25 37 32 40 34 48 29 54 22 58 16 52Z" fill="url(#earthContinent3d)" stroke="#d8e9a1" stroke-width=".8"/>
+            <path d="M7 40h66M40 6c-10 10-14 21-14 34s4 24 14 34M40 6c10 10 14 21 14 34s-4 24-14 34" fill="none" stroke="#e5f8ff" stroke-opacity=".38" stroke-width="1.4"/>
+            <circle cx="29" cy="23" r="24" fill="url(#earthGloss3d)"/>
+          </g>
+          <path d="M15 17A34 34 0 0 1 66 27" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="#f5d58e" stroke-opacity=".9" stroke-width="1.4"/>
         </svg>
       </span>
       <span class="book-title"><span>زمین</span><span>شناسی</span></span>
