@@ -561,8 +561,33 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 }
 .second-library-book.music-academy{
   left:76.0%;top:43.0%;width:13.5%;height:8.7%;
-  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  display:block;box-sizing:border-box;padding:0 2px 2px;
   overflow:hidden;contain:paint;
+}
+.second-library-book.music-academy .book-emblem{
+  position:absolute;top:0;left:50%;right:auto;
+  transform:translateX(-50%);
+  display:block;width:31px;height:31px;min-height:31px;
+  margin:0;padding:0;overflow:visible;
+  font-size:29px;line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.second-library-book.music-academy .book-title{
+  position:absolute;top:32px;left:1px;right:1px;
+  width:auto;height:26px;max-width:none;max-height:none;
+  display:-webkit-box;margin:0;padding:0;
+  font-size:clamp(9px,2.7vw,11px);line-height:12px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:normal;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+@media(max-width:380px){
+  .second-library-book.music-academy .book-emblem{
+    top:0;width:28px;height:28px;min-height:28px;font-size:26px;
+  }
+  .second-library-book.music-academy .book-title{
+    top:29px;height:25px;font-size:9px;line-height:11px;
+  }
 }
 .second-library-book.business-hub .book-emblem{
   position:absolute;top:3px;left:50%;right:auto;
