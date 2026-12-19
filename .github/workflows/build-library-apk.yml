@@ -174,7 +174,7 @@ jobs:
             [janevar-shenasi]=4dfb56d82de498cb6f554e0c9eb1899e751f6a2e
             [human-anatomy]=c9e0e8c447ea46df2fdec4ec00a2a8e37e2da3cc
             [cosmos]=dfda7bd17da5ea1fb568f3764a43c08db4c0812f
-            [tarikh]=509bfc5a17448358573e1163cf6633ccce676eca
+            [tarikh]=10c6956c38ce099064883b0f6e04201d12d68e24
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=55ef443032db2b54849229700584bb61649836ec
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
@@ -222,6 +222,10 @@ jobs:
               test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing reviewed local tool: $slug"; exit 1; }
             else
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/$slug/$ref/index.html" -o "$ROOT/tools/$slug/index.html"
+            fi
+            if [[ "$slug" == "tarikh" ]]; then
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/tarikh/$ref/world-map.js" -o "$ROOT/tools/tarikh/world-map.js"
+              test -s "$ROOT/tools/tarikh/world-map.js"
             fi
             if [[ "$slug" == "cosmos" ]]; then
               # Bundle the Sky Explorer camera overlay beside the Cosmos page for offline APK use. This requires Android camera, location, and orientation-sensor permissions already handled by MainActivity.
@@ -793,6 +797,7 @@ jobs:
           echo "All 30 tool entry points verified."
           test -s "$ROOT/tools/fasle-yab/cities.json"
           test -s "$ROOT/tools/taghvim/index.html"
+          test -s "$ROOT/tools/tarikh/world-map.js"
           test -s "$ROOT/tools/sang-shenasi/index.html"
           grep -Fq "const CATALOG_PAGE_SIZE = 20;" "$ROOT/tools/sang-shenasi/index.html"
           grep -Fq "function closeSpecimenModal(fromPopState = false)" "$ROOT/tools/sang-shenasi/index.html"
