@@ -482,15 +482,15 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
 
 
-/* زمین‌شناسی سه‌بعدی: نماد کامل و عنوان تک‌خطی، هر دو داخل محدوده واقعی جلد */
+/* زمین‌شناسی سه‌بعدی: کره کامل در بالای جلد و عنوان بالاتر، داخل محدوده جلد */
 .second-library-book.earth-explorer{
   left:9.55%;top:58.0%;width:14.85%;height:8.7%;
   display:block!important;position:absolute;box-sizing:border-box;
-  padding:1px 2px 2px!important;margin:0!important;
+  padding:0 2px 2px!important;margin:0!important;
   overflow:hidden!important;contain:paint;
 }
 .second-library-book.earth-explorer .book-emblem{
-  position:absolute!important;top:1px!important;left:50%!important;right:auto!important;
+  position:absolute!important;top:0!important;left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
   display:block!important;width:30px!important;height:30px!important;
   min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;
@@ -503,7 +503,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   max-width:100%!important;max-height:100%!important;overflow:visible!important;
 }
 .second-library-book.earth-explorer .book-title{
-  position:absolute!important;top:32px!important;bottom:auto!important;left:1px!important;right:1px!important;
+  position:absolute!important;top:26px!important;bottom:auto!important;left:1px!important;right:1px!important;
   transform:none!important;z-index:2!important;width:auto!important;height:15px!important;max-width:none!important;max-height:15px!important;
   display:block!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
   font-size:10px!important;line-height:14px!important;font-weight:900!important;
@@ -517,11 +517,11 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 }
 @media(max-width:380px){
   .second-library-book.earth-explorer .book-emblem{
-    top:1px!important;width:28px!important;height:28px!important;
+    top:0!important;width:28px!important;height:28px!important;
     min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;
   }
   .second-library-book.earth-explorer .book-title{
-    top:30px!important;font-size:9px!important;line-height:12px!important;height:13px!important;max-height:13px!important;
+    top:24px!important;font-size:9px!important;line-height:12px!important;height:13px!important;max-height:13px!important;
   }
 }
 /* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
