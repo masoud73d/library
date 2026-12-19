@@ -321,7 +321,9 @@ public class MainActivity extends Activity {
 
                     // Microphone access is granted only to trusted Library pages/assets
                     // and only after Android's explicit RECORD_AUDIO runtime consent.
-                    if (asksForMicrophone && !asksForCamera) {
+                    if (asksForMicrophone) {
+                        // The tuner requests audio capture only. Do not reject it merely
+                        // because WebView reports an additional resource in the same request.
                         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
                                 || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
                                 == android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -752,13 +754,21 @@ public class MainActivity extends Activity {
                     && "masoud73d.github.io".equalsIgnoreCase(uri.getHost())
                     && isLibraryWebsiteUrl(topLevelUrl);
 
+            // The music academy runs as a same-WebView iframe inside the Library app.
+            // Trust its microphone origin only while the top-level page is the Library.
+            boolean trustedMusicAcademy =
+                    https
+                    && "masoud73d.github.io".equalsIgnoreCase(uri.getHost())
+                    && "/music-academy-/".equals(path)
+                    && isLibraryWebsiteUrl(topLevelUrl);
+
             // Packaged offline pages are also allowed, but only inside the
             // appassets offline directory.
             boolean trustedAssetHost = https
                     && "appassets.androidplatform.net".equalsIgnoreCase(uri.getHost());
             boolean trustedAssetPath = path == null || path.isEmpty() || "/".equals(path)
                     || path.startsWith("/assets/offline/");
-            return trustedHostedLibrary || (trustedAssetHost && trustedAssetPath);
+            return trustedHostedLibrary || trustedMusicAcademy || (trustedAssetHost && trustedAssetPath);
         } catch (Exception ignored) { return false; }
     }
 
