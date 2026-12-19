@@ -485,29 +485,36 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 /* زمین‌شناسی سه‌بعدی: جلد با نماد بالا و عنوان کوتاه، در حاشیه امن */
 .second-library-book.earth-explorer{
   left:9.55%;top:58.0%;width:14.85%;height:8.7%;
-  display:block;box-sizing:border-box;padding:2px 2px;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
   overflow:hidden;contain:paint;
 }
 .second-library-book.earth-explorer .book-emblem{
-  position:absolute;top:7%;left:50%;right:auto;transform:translateX(-50%);
-  display:block;width:54%;height:auto;aspect-ratio:1;min-height:0;
-  max-width:18px;max-height:18px;margin:0;padding:0;overflow:hidden;
-  filter:drop-shadow(0 1px 1px rgba(0,0,0,.42));
+  position:absolute;top:3px;left:50%;right:auto;transform:translateX(-50%);
+  display:block;width:25px;height:25px;min-height:25px;
+  margin:0;padding:0;overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.42));
 }
 .second-library-book.earth-explorer .earth-icon{
   display:block;width:100%;height:100%;max-width:100%;max-height:100%;
 }
 .second-library-book.earth-explorer .book-title{
-  position:absolute;top:57%;left:1px;right:1px;bottom:2px;
-  width:auto;height:auto;max-width:none;max-height:none;
-  display:flex;align-items:center;justify-content:center;
-  margin:0;padding:0;font-size:clamp(7px,2.1vw,8.5px);line-height:1.05;font-weight:900;
+  position:absolute;top:30px;left:2px;right:2px;
+  width:auto;height:28px;max-width:none;max-height:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;margin:0;padding:0;
+  font-size:11px;line-height:13px;font-weight:900;
   text-align:center;text-align-last:center;direction:rtl;
-  white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;word-break:keep-all;
+  white-space:normal;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+.second-library-book.earth-explorer .book-title > span{
+  display:block;flex:0 0 13px;width:100%;height:13px;
+  margin:0;padding:0;line-height:13px;text-align:center;text-align-last:center;
+  direction:rtl;white-space:nowrap;
 }
 @media(max-width:380px){
-  .second-library-book.earth-explorer .book-emblem{width:50%;max-width:15px}
-  .second-library-book.earth-explorer .book-title{font-size:7px;line-height:1.05}
+  .second-library-book.earth-explorer .book-emblem{top:3px;width:23px;height:23px;min-height:23px}
+  .second-library-book.earth-explorer .book-title{top:28px;font-size:10px;line-height:12px}
+  .second-library-book.earth-explorer .book-title > span{flex-basis:12px;height:12px;line-height:12px}
 }
 
 /* مترجم مورس: جلد هم‌سبک کتابخانه دوم، نماد اختصاصی در بالا و عنوان دوخطی زیر آن */
@@ -1444,7 +1451,7 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
           <path d="M5 32a27 27 0 0 0 54 0" fill="none" stroke="#f4d18a" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="book-title">زمین‌شناسی</span>
+      <span class="book-title"><span>زمین</span><span>شناسی</span></span>
     </button>
     <button class="second-library-book music-academy" type="button" aria-label="آکادمی موسیقی" onclick="openBook(33)">
       <span class="book-emblem" aria-hidden="true">🎼</span>
