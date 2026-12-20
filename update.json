@@ -1,7 +1,7 @@
 {
-  "version": "1.0.854",
+  "version": "1.0.855",
   "published": true,
   "downloadUrl": "https://github.com/masoud73d/library/releases/download/v1.0.854/library-1.0.854.apk",
-  "releaseNotes": "افزودن کتاب حافظ به قفسه دوم کتابخانه و طراحی جلد اختصاصی آن.",
-  "updatedAt": "2026-12-19T23:26:55Z"
+  "releaseNotes": "تنظیم جای نماد و عنوان کتاب حافظ؛ هر دو کمی بالاتر و با حفظ اندازه و مرکز افقی.",
+  "updatedAt": "2026-12-20T20:00:00Z"
 }
