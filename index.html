@@ -2053,6 +2053,18 @@ function openBook(index) {
   const frame = previousFrame.cloneNode(false);
   previousFrame.replaceWith(frame);
   frame.dataset.backBase = "";
+  if (!window.__libraryBackAckInstalled) {
+    window.__libraryBackAckInstalled = true;
+    window.addEventListener("message", function (event) {
+      try {
+        const frame = document.getElementById("appFrame");
+        if (frame && event.source === frame.contentWindow &&
+            event.data && event.data.type === "LIBRARY_ANDROID_BACK_HANDLED") {
+          frame.dataset.libraryBackPending = "";
+        }
+      } catch (e) {}
+    });
+  }
   frame.onload = function () {
     try {
       const child = frame.contentWindow;
