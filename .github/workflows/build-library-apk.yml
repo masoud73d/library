@@ -985,3 +985,5 @@ jobs:
 # Publish the complete set of Persian music theory, Iranian instruments, and avaz lessons in the signed APK [publish-apk].
 # Rebuild the signed APK with the latest custom parchment-style history dropdowns [publish-apk].
 # Publish Hafez book-cover alignment update in the signed Android app [publish-apk]
+
+# Publish the Android hardware Back bridge fix for the Hafez project in the signed in-app APK [publish-apk].
