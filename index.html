@@ -435,6 +435,36 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
 }
 
 /* دانشنامه سنگ‌شناسی: نماد بلور سه‌بعدی و عنوان دوخطی با همان چینش جلدهای تأییدشده */
+/* کتاب حافظ: نماد آرامگاه حافظ همراه کتاب، در مرکز جلد؛ عنوان کوتاه دقیقاً زیر نماد */
+.second-library-book.hafez-book{
+  left:26.275%;top:58.0%;width:14.85%;height:8.7%;
+  display:block;box-sizing:border-box;padding:0 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.hafez-book .book-emblem{
+  position:absolute;top:1px;left:50%;right:auto;
+  transform:translateX(-50%);
+  display:block;width:32px;height:32px;min-width:32px;min-height:32px;
+  margin:0;padding:0;overflow:visible;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.second-library-book.hafez-book .hafez-icon{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+}
+.second-library-book.hafez-book .book-title{
+  position:absolute;top:36px;left:2px;right:2px;
+  width:auto;height:17px;max-width:none;max-height:none;
+  display:flex;align-items:flex-start;justify-content:center;
+  margin:0;padding:0;
+  font-size:12px;line-height:15px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+  .second-library-book.hafez-book .book-emblem{top:1px;width:29px;height:29px;min-width:29px;min-height:29px}
+  .second-library-book.hafez-book .book-title{top:33px;font-size:11px;line-height:14px}
+}
+
 .second-library-book.geology-atlas{
   left:60.1%;top:28.2%;width:13.5%;height:8.7%;
   display:block;box-sizing:border-box;padding:1px 2px 2px;
@@ -1254,6 +1284,33 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   <div class="second-library-scene">
     <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
     <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)">
+    <button class="second-library-book hafez-book" type="button" aria-label="حافظ" onclick="openBook(35)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="hafez-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hafezGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3c4"/>
+              <stop offset=".48" stop-color="#e7b85f"/>
+              <stop offset="1" stop-color="#9b5b28"/>
+            </linearGradient>
+            <linearGradient id="hafezBook" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff8df"/>
+              <stop offset="1" stop-color="#d5a85c"/>
+            </linearGradient>
+          </defs>
+          <path d="M11 49h42" fill="none" stroke="#f8dfa0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M17 45V28c0-9 7-16 15-16s15 7 15 16v17" fill="url(#hafezGold)" stroke="#fff0bd" stroke-width="2"/>
+          <path d="M23 45V29c0-5 4-9 9-9s9 4 9 9v16" fill="#6c3e22" stroke="#f9dda0" stroke-width="1.7"/>
+          <path d="M27 29c0-3 2-5 5-5s5 2 5 5" fill="none" stroke="#fff0bd" stroke-width="1.5"/>
+          <path d="M13 46h38l-3 5H16z" fill="url(#hafezGold)" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M8 53c8-4 16-4 24 0 8-4 16-4 24 0v5c-8-4-16-4-24 0-8-4-16-4-24 0z" fill="url(#hafezBook)" stroke="#fff0bd" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M32 53v5M14 54l12 2M50 54l-12 2" stroke="#98602d" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="m32 3 2 4 4 .6-3 2.8.7 4-3.7-1.9-3.7 1.9.7-4-3-2.8 4-.6z" fill="#fff0b4"/>
+        </svg>
+      </span>
+      <span class="book-title">حافظ</span>
+    </button>
+
       <span class="book-emblem" aria-hidden="true">🌿</span>
       <span class="book-title">گیاهان دارویی</span></button>
     <button class="second-library-book moein" type="button" aria-label="دانشنامه معین" onclick="openBook(20)">
@@ -1670,7 +1727,8 @@ const books = [
   { name: "استودیو کدنویسی", url: "https://masoud73d.github.io/coding-/" },
   { name: "کسب‌یار", url: "https://masoud73d.github.io/kasb-o-kar/" },
   { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" },
-  { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" }
+  { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" },
+  { name: "حافظ", url: "https://masoud73d.github.io/hafez/" }
 ];
 
 let activeUrl = "";
