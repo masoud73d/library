@@ -1205,9 +1205,14 @@ align-items: center;
 <body>
 
 <!-- صفحه خوش‌آمدگویی -->
-<div class="splash-screen" id="splashScreen" role="status" aria-label="در حال بارگذاری کتابخانه">
-  <img class="splash-art" src="./splash-screen.webp" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+<div class="splash-screen" id="splashScreen" role="status" aria-live="polite">
+  <div class="splash-emblem">
+    <div class="splash-book" aria-hidden="true">📖</div>
+  </div>
+  <h1 class="splash-title">درحال ورود به کتابخانه</h1>
+  <p class="splash-subtitle">کتابخانه‌ای از ابزارهای کاربردی</p>
   <div class="splash-loader" aria-hidden="true"><span></span></div>
+  <small class="splash-status">در حال آماده‌سازی کتابخانه...</small>
 </div>
 
 <main class="page">
