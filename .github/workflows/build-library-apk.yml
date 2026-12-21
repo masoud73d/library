@@ -128,6 +128,8 @@ jobs:
           ROOT="android/app/src/main/assets/offline"
           mkdir -p "$ROOT/tools" "$ROOT/vendor"
           cp index.html "$ROOT/index.html"
+          cp splash-screen.webp "$ROOT/splash-screen.webp"
+          test -s "$ROOT/splash-screen.webp" || { echo "::error::Missing splash-screen.webp"; exit 1; }
           # The source index.html already checks live release metadata before the bundled fallback.
           cp library-bg.png "$ROOT/library-bg.png"
           cp second-library-image.webp "$ROOT/second-library-image.webp"
