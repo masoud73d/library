@@ -182,7 +182,7 @@ jobs:
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
-            [internet]=760c6d1b84e5576db2fd465134d2af24bc14bf9b
+            [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
