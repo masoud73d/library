@@ -871,30 +871,19 @@ jobs:
           test -s "$ROOT/tools/ashpazi/index.html"
           echo "Cooking and herbal Android Back checks passed."
 
-      - name: Reuse verified bot-free APK from successful build
-        if: contains(github.event.head_commit.message, 'Publish repaired bot-free Library APK')
-        uses: actions/download-artifact@v4
-        with:
-          name: library-apk
-          path: android/app/build/outputs/apk/debug
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: 50290931303
-
-      - name: Build APK
-        if: ${{ !contains(github.event.head_commit.message, 'Publish repaired bot-free Library APK') }}
+      - name: Build signed non-debuggable Release APK
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: gradle --no-daemon --stacktrace :app:assembleRelease
 
       - name: Verify online OCR configuration is packaged in APK
         run: |
           set -Eeuo pipefail
-          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           unzip -p "$APK" assets/offline/tools/Text-reader/index.html | grep -F 'https://tessdata.projectnaptha.com/4.0.0'
           echo "Online OCR configuration is present in the APK."
@@ -903,7 +892,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: library-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
 
       - name: Publish approved APK release and update in-app updater
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish-apk]')
@@ -913,7 +902,7 @@ jobs:
           set -euo pipefail
           VERSION="1.0.${GITHUB_RUN_NUMBER}"
           TAG="v${VERSION}"
-          APK_SOURCE="android/app/build/outputs/apk/debug/app-debug.apk"
+          APK_SOURCE="android/app/build/outputs/apk/release/app-release.apk"
           APK_NAME="library-${VERSION}.apk"
           cp "$APK_SOURCE" "$APK_NAME"
 
