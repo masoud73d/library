@@ -1565,6 +1565,25 @@ align-items: center;
         </svg>
       </span>
       <span class="book-title"><span>مترجم</span><span>مورس</span></span></button>
+    <button class="second-library-book netban" type="button" aria-label="اینترنت" onclick="openBook(36)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="netban-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="نشان امنیت اینترنت">
+<defs>
+<linearGradient id="netbanOrb" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0" stop-color="#e8fbff"/><stop offset=".22" stop-color="#75d4ef"/><stop offset=".58" stop-color="#197eae"/><stop offset="1" stop-color="#082f59"/></linearGradient>
+<linearGradient id="netbanMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#d8b66c"/><stop offset=".72" stop-color="#a97832"/><stop offset="1" stop-color="#f6dfa0"/></linearGradient>
+<clipPath id="netbanClip"><circle cx="29" cy="28" r="21.5"/></clipPath>
+<filter id="netbanShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feOffset dy="1.3"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#netbanShadow)">
+<circle cx="29" cy="28" r="22.8" fill="#061d35" opacity=".72"/><circle cx="29" cy="28" r="21.5" fill="url(#netbanOrb)" stroke="#d8f6ff" stroke-width="1.25"/>
+<g clip-path="url(#netbanClip)" fill="none" stroke="#d9f7ff" stroke-opacity=".62"><ellipse cx="29" cy="28" rx="9" ry="21" stroke-width="1.05"/><ellipse cx="29" cy="28" rx="17" ry="21" stroke-width=".8" opacity=".65"/><path d="M7.5 28h43M11 18.5c10 5 26 5 36 0M11 37.5c10-5 26-5 36 0" stroke-width=".9"/></g>
+<path d="M14 20.5 19 16l5 1 2.5 4-3 3.5-5 .5-2.5 4-4-2zM31 11.5l6 1.5 3.5 4-2 4-5-1-3-3zM31 31l5-3 6 2 2 5-4 5-5-1-3-4z" fill="#b9e8d0" stroke="#e9fff4" stroke-width=".65" opacity=".94"/>
+</g>
+<g filter="url(#netbanShadow)"><path d="M45 26 58 31.3v10.1c0 7.8-4.9 13.3-13 17.1-8.1-3.8-13-9.3-13-17.1V31.3z" fill="url(#netbanMetal)" stroke="#fff1c8" stroke-width="1.15" stroke-linejoin="round"/><path d="M45 29.5 54.8 33.5v7.8c0 5.8-3.5 10.1-9.8 13.3-6.3-3.2-9.8-7.5-9.8-13.3v-7.8z" fill="#123d5b" stroke="#f6e1aa" stroke-opacity=".8" stroke-width=".65"/><path d="m39.2 41.1 4.1 4.1 8-9.1" fill="none" stroke="#f8e7bd" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+      </span>
+      <span class="book-title">اینترنت</span>
+    </button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1738,6 +1757,7 @@ const books = [
   { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" },
   { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" },
   { name: "حافظ", url: "https://masoud73d.github.io/hafez/" },
+  { name: "اینترنت", url: "https://masoud73d.github.io/internet/" }
 ];
 
 let activeUrl = "";
@@ -2048,8 +2068,8 @@ function openBook(index) {
   // به این ترتیب هر بارگذاری نسخه اندروید نیز همان فایل منتشرشده در مخزن را نمایش می‌دهد.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 36) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null];
+    if (window.AndroidApp && index >= 0 && index < 37) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet"];
       if (localTools[index] && index !== 22) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
