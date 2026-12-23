@@ -239,7 +239,7 @@ jobs:
               test -s "$ROOT/tools/$slug/sky-explorer.js"
               test -s "$ROOT/tools/$slug/sky-stars.json"
               test -s "$ROOT/tools/$slug/sky-constellation-lines.json"
-              python3 -c 'import json; from pathlib import Path; root=Path("android/app/src/main/assets/offline/tools/cosmos"); stars=json.loads((root/"sky-stars.json").read_text(encoding="utf-8")); lines=json.loads((root/"sky-constellation-lines.json").read_text(encoding="utf-8")); assert len(stars["stars"]) >= 4000, "Hipparcos star catalog is incomplete"; assert len(lines["lines"]) >= 600, "Constellation line catalog is incomplete"; print(f"Cosmos sky assets verified: {len(stars[\x27stars\x27])} stars, {len(lines[\x27lines\x27])} line segments.")'
+              python3 -c 'import json; from pathlib import Path; root=Path("android/app/src/main/assets/offline/tools/cosmos"); stars=json.loads((root/"sky-stars.json").read_text(encoding="utf-8")); lines=json.loads((root/"sky-constellation-lines.json").read_text(encoding="utf-8")); assert len(stars["stars"]) >= 4000, "Hipparcos star catalog is incomplete"; assert len(lines["lines"]) >= 600, "Constellation line catalog is incomplete"; print("Cosmos sky assets verified:", len(stars["stars"]), "stars,", len(lines["lines"]), "line segments.")'
             fi
             if [[ "$slug" == "daneshnameye-moein" ]]; then
               # The Moein page loads its complete dictionary from this adjacent data file.
