@@ -175,7 +175,7 @@ jobs:
             [iran-shenasi]=2cb3df70438b4b869de6999c734a4299f4363aac
             [janevar-shenasi]=4dfb56d82de498cb6f554e0c9eb1899e751f6a2e
             [human-anatomy]=c9e0e8c447ea46df2fdec4ec00a2a8e37e2da3cc
-            [cosmos]=dfda7bd17da5ea1fb568f3764a43c08db4c0812f
+            [cosmos]=7473f1d5d883f95d8c59b33ea7ec403e0eb65b07
             [tarikh]=ec4e01a44ca878bd5d2b487f9acaf19f2d12c714
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=03704e8bc936e04cbf428ff3977f782183ba86ca
@@ -234,7 +234,21 @@ jobs:
             if [[ "$slug" == "cosmos" ]]; then
               # Bundle the Sky Explorer camera overlay beside the Cosmos page for offline APK use. This requires Android camera, location, and orientation-sensor permissions already handled by MainActivity.
               curl -fLsS "https://raw.githubusercontent.com/masoud73d/cosmos/$ref/sky-explorer.js" -o "$ROOT/tools/$slug/sky-explorer.js"
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/cosmos/$ref/sky-stars.json" -o "$ROOT/tools/$slug/sky-stars.json"
+              curl -fLsS "https://raw.githubusercontent.com/masoud73d/cosmos/$ref/sky-constellation-lines.json" -o "$ROOT/tools/$slug/sky-constellation-lines.json"
               test -s "$ROOT/tools/$slug/sky-explorer.js"
+              test -s "$ROOT/tools/$slug/sky-stars.json"
+              test -s "$ROOT/tools/$slug/sky-constellation-lines.json"
+              python3 - <<'PY'
+              import json
+              from pathlib import Path
+              root = Path("android/app/src/main/assets/offline/tools/cosmos")
+              stars = json.loads((root / "sky-stars.json").read_text(encoding="utf-8"))
+              lines = json.loads((root / "sky-constellation-lines.json").read_text(encoding="utf-8"))
+              assert len(stars["stars"]) >= 4000, "Hipparcos star catalog is incomplete"
+              assert len(lines["lines"]) >= 600, "Constellation line catalog is incomplete"
+              print(f"Cosmos sky assets verified: {len(stars['stars'])} stars, {len(lines['lines'])} line segments.")
+              PY
             fi
             if [[ "$slug" == "daneshnameye-moein" ]]; then
               # The Moein page loads its complete dictionary from this adjacent data file.
