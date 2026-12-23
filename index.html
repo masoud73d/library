@@ -2094,6 +2094,28 @@ function openBook(index) {
     });
   }
   frame.onload = function () {
+    // The packaged cooking page must render its recipe grid. If its local copy
+    // fails to initialize, fall back once to the hosted page instead of leaving
+    // the user with a blank WebView.
+    if (index === 22 && targetUrl.includes("/assets/offline/tools/ashpazi/") &&
+        !frame.dataset.cookingFallbackTried) {
+      frame.dataset.cookingCheckPending = "1";
+      setTimeout(() => {
+        if (frame.dataset.cookingCheckPending !== "1" ||
+            frame.dataset.cookingFallbackTried === "1") return;
+        try {
+          const doc = frame.contentDocument;
+          const grid = doc && doc.getElementById("grid");
+          if (grid && grid.children.length > 0) {
+            frame.dataset.cookingCheckPending = "";
+            return;
+          }
+        } catch (error) {}
+        frame.dataset.cookingFallbackTried = "1";
+        frame.dataset.cookingCheckPending = "";
+        frame.src = book.url;
+      }, 1200);
+    }
     try {
       const child = frame.contentWindow;
       if (!child || child.location.href === "about:blank") return;
