@@ -990,3 +990,5 @@ jobs:
 # Publish the Android hardware Back bridge fix for the Hafez project in the signed in-app APK [publish-apk].
 
 # Trigger publication of the repaired splash-screen APK [publish-apk].
+
+# Publish the verified astronomy sky viewer catalog and constellation rendering update [publish-apk].
