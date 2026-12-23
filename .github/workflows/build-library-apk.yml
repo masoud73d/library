@@ -919,7 +919,7 @@ jobs:
 
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
           UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"انتشار نسخه جدید کتابخانه؛ بهبودها و اصلاحات ابزارها.",updatedAt:$date}')"
+          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"بازبینی و بازنویسی دستورهای آشپزی؛ حذف عنوان منبع عکس از صفحه دستور غذاها.",updatedAt:$date}')"
           CONTENT="$(printf '%s' "$JSON" | base64 -w 0)"
           FILE_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/contents/update.json" --jq '.sha')"
 
