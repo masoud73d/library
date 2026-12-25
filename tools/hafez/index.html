@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیوان حافظ و فال حافظ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        title: ['Lalezar', 'cursive'],
+                    },
+                    colors: {
+                        lapis: {
+                            DEFAULT: '#163A5F',
+                            dark: '#0B1D33',
+                            light: '#245282'
+                        },
+                        turquoise: {
+                            DEFAULT: '#1D8A99',
+                            light: '#3AB0BF'
+                        },
+                        gold: {
+                            DEFAULT: '#C8A045',
+                            light: '#E6C875',
+                            dark: '#9A7828'
+                        },
+                        parchment: {
+                            DEFAULT: '#F9F3E5',
+                            dark: '#EFE5CE',
+                            card: '#FFFDF8'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        .persian-bg {
+            background-image: radial-gradient(rgba(200, 160, 69, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(22, 58, 95, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .dark .persian-bg {
+            background-image: radial-gradient(rgba(230, 200, 117, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(29, 138, 153, 0.12) 1px, transparent 1px);
+        }
+
+        .tazhib-border {
+            position: relative;
+            border: 2px solid rgba(200, 160, 69, 0.45);
+        }
+
+        .tazhib-border::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(200, 160, 69, 0.3);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-reveal {
+            animation: fadeInScale 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes goldPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(200, 160, 69, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(200, 160, 69, 0);
+            }
+        }
+
+        .btn-gold-pulse {
+            animation: goldPulse 2.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-parchment dark:bg-lapis-dark text-lapis-dark dark:text-parchment min-h-screen persian-bg selection:bg-gold/30 selection:text-lapis-dark dark:selection:text-white">
+
+    <div class="app-shell min-h-screen flex flex-col bg-parchment dark:bg-lapis-dark sm:shadow-2xl sm:border-x border-gold/25 relative">
+
+        <!-- هدر برنامه -->
+        <header class="sticky top-0 z-40 backdrop-blur-md bg-parchment/95 dark:bg-lapis-dark/95 border-b border-gold/30 shadow-sm">
+            <div class="px-3.5 py-2.5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchTab('fal')">
+                        <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-lapis text-gold shadow-md border border-gold/50 shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+                                <path d="M32 6L38 22L54 16L42 30L58 32L42 34L54 48L38 42L32 58L26 42L10 48L22 34L6 32L22 30L10 16L26 22L32 6Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="32" cy="32" r="6" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="font-title text-xl text-lapis dark:text-gold-light tracking-wide leading-none truncate">دیوان و فال حافظ</h1>
+                            <p class="text-[10px] text-lapis/70 dark:text-parchment/70 mt-0.5 truncate">لسان‌الغیب خواجه شمس‌الدین محمد شیرازی</p>
+                        </div>
+                    </div>
+
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم" class="p-2 rounded-xl border border-gold/30 bg-parchment-card dark:bg-lapis text-lapis dark:text-gold-light hover:bg-gold/15 transition-colors shadow-sm shrink-0 cursor-pointer" title="حالت روز / شب">
+                        <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        </svg>
+                        <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- تب‌های ناوبری -->
+                <nav class="grid grid-cols-3 gap-1 bg-parchment-dark/70 dark:bg-lapis/60 p-1 rounded-2xl border border-gold/25">
+                    <button id="tab-fal" onclick="switchTab('fal')" class="nav-btn py-1.5 px-2 rounded-xl text-xs font-bold transition-all duration-200 bg-lapis text-gold-light shadow-sm flex items-center justify-center cursor-pointer">
+                        فال حافظ
+                    </button>
+                    <button id="tab-divan" onclick="switchTab('divan')" class="nav-btn py-1.5 px-2 rounded-xl text-xs font-medium transition-all duration-200 text-lapis dark:text-parchment hover:bg-gold/15 flex items-center justify-center cursor-pointer">
+                        دیوان غزلیات
+                    </button>
+                    <button id="tab-bookmarks" onclick="switchTab('bookmarks')" class="nav-btn py-1.5 px-2 rounded-xl text-xs font-medium transition-all duration-200 text-lapis dark:text-parchment hover:bg-gold/15 flex items-center justify-center gap-1 cursor-pointer">
+                        <span>نشان‌شده‌ها</span>
+                        <span id="bookmark-count" class="inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full text-[10px] bg-gold text-lapis-dark font-bold">۰</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- محتوای اصلی -->
+        <main class="flex-1 w-full px-3.5 py-5">
+
+            <!-- تب ۱: فال حافظ -->
+            <section id="view-fal" class="animate-reveal">
+                <div id="niyat-card" class="tazhib-border bg-parchment-card dark:bg-lapis rounded-3xl p-5 shadow-xl text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-turquoise/10 dark:bg-turquoise/20 text-turquoise dark:text-turquoise-light text-[11px] font-bold mb-4 border border-turquoise/20">
+                        <span>✦</span>
+                        <span>آداب تفأل به دیوان خواجه</span>
+                        <span>✦</span>
+                    </div>
+
+                    <h2 class="font-title text-2xl sm:text-3xl text-lapis dark:text-gold-light mb-3 leading-tight">
+                        ای حافظ شیرازی، تو محرم هر رازی
+                    </h2>
+
+                    <p class="text-xs sm:text-sm text-lapis/80 dark:text-parchment/85 leading-relaxed mb-5">
+                        پیش از گرفتن فال، لحظه‌ای آرام بگیرید، چشم‌ها را ببندید و نیت خود را در دل مرور کنید. سپس دکمه زیر را لمس کنید تا لسان‌الغیب با کلام جان‌فزایش پاسخگوی دل شما باشد.
+                    </p>
+
+                    <div class="bg-parchment/70 dark:bg-lapis-dark/50 rounded-2xl p-3.5 mb-6 border border-gold/25">
+                        <p class="text-xs sm:text-sm font-medium text-lapis dark:text-gold-light/90 leading-loose">
+                            «تو را به حق شاخه نباتت قسم آنچه صلاح و خیر من است بر من آشکار کن.»
+                        </p>
+                    </div>
+
+                    <button onclick="takeRandomFal()" class="btn-gold-pulse group relative w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-lapis to-lapis-light dark:from-gold-dark dark:to-gold text-gold-light dark:text-lapis-dark font-bold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-gold/50">
+                        <svg class="w-5 h-5 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span>نیت کنید و فال بگیرید</span>
+                    </button>
+                </div>
+
+                <div id="poem-display-container" class="hidden mt-2"></div>
+            </section>
+
+            <!-- تب ۲: دیوان غزلیات -->
+            <section id="view-divan" class="hidden animate-reveal">
+                <div class="text-center mb-5">
+                    <h2 class="font-title text-2xl sm:text-3xl text-lapis dark:text-gold-light mb-1.5">دیوان کامل غزلیات حافظ</h2>
+                    <p id="divan-status" class="text-xs text-lapis/75 dark:text-parchment/75">در حال دریافت فهرست کامل غزل‌ها…</p>
+                </div>
+
+                <div class="mb-5">
+                    <div class="relative flex items-center">
+                        <svg class="w-4 h-4 text-gold absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                        </svg>
+                        <input id="search-input" type="text" oninput="filterDivan()" placeholder="جستجو بر اساس شماره غزل، شعر یا تفسیر..." class="w-full pr-10 pl-3.5 py-2.5 rounded-2xl bg-parchment-card dark:bg-lapis border border-gold/40 text-lapis-dark dark:text-parchment placeholder-lapis/50 dark:placeholder-parchment/50 focus:outline-none focus:ring-2 focus:ring-gold shadow-sm text-xs sm:text-sm">
+                    </div>
+                </div>
+
+                <div id="divan-grid" class="grid grid-cols-1 gap-3.5"></div>
+                <div id="divan-pagination" class="flex flex-wrap items-center justify-center gap-2 mt-5" aria-label="صفحه‌بندی دیوان"></div>
+
+                <div id="no-results" class="hidden text-center py-10 text-lapis/70 dark:text-parchment/70">
+                    <p class="text-base font-medium">غزلی با این عبارت یافت نشد.</p>
+                    <p class="text-xs mt-1">لطفاً عبارت دیگری را جستجو کنید.</p>
+                </div>
+            </section>
+
+            <!-- تب ۳: نشان‌شده‌ها -->
+            <section id="view-bookmarks" class="hidden animate-reveal">
+                <div class="text-center mb-5">
+                    <h2 class="font-title text-2xl sm:text-3xl text-lapis dark:text-gold-light mb-1.5">غزل‌ها و فال‌های نشان‌شده</h2>
+                    <p class="text-xs text-lapis/75 dark:text-parchment/75">غزل‌هایی که دوست داشته‌اید اینجا ذخیره شده‌اند.</p>
+                </div>
+
+                <div id="bookmarks-grid" class="grid grid-cols-1 gap-3.5"></div>
+
+                <div id="empty-bookmarks" class="hidden tazhib-border bg-parchment-card dark:bg-lapis rounded-3xl p-7 text-center">
+                    <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-gold/15 text-gold flex items-center justify-center">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-lapis dark:text-gold-light mb-1.5">هنوز غزلی نشانه‌گذاری نکرده‌اید</h3>
+                    <p class="text-xs text-lapis/75 dark:text-parchment/75 mb-5">هنگام خواندن فال یا مرور دیوان، روی دکمه «نشانه‌گذاری» بزنید تا در این بخش ذخیره شود.</p>
+                    <button onclick="switchTab('fal')" class="px-5 py-2.5 rounded-xl bg-lapis text-gold-light text-xs font-bold hover:bg-lapis-light transition-colors cursor-pointer">
+                        گرفتن فال حافظ
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- اعلان Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-[380px]">
+        <div class="px-4 py-2.5 rounded-2xl shadow-2xl border border-gold/40 bg-lapis text-parchment dark:bg-gold dark:text-lapis-dark text-xs font-medium flex items-center justify-center gap-2 text-center">
+            <span id="toast-icon">✦</span>
+            <span id="toast-message">پیام</span>
+        </div>
+    </div>
+
+    <script>
+        let HAFEZ_GHAZALS = [
+            {
+                number: 1,
+                audioUrl: "audio/ghazal-1.mp3",
+                matla: "الا یا ایها الساقی ادر کاسا و ناولها",
+                verses: [
+                              [
+                                        "الا یا ایها الساقی ادر کاسا و ناولها",
+                                        "که عشق آسان نمود اول ولی افتاد مشکل‌ها"
+                              ],
+                              [
+                                        "به بوی نافه‌ای کاخر صبا زان طره بگشاید",
+                                        "ز تاب جعد مشکینش چه خون افتاد در دل‌ها"
+                              ],
+                              [
+                                        "مرا در منزل جانان چه امن عیش چون هر دم",
+                                        "جرس فریاد می‌دارد که بربندید محمل‌ها"
+                              ],
+                              [
+                                        "به می سجاده رنگین کن گرت پیر مغان گوید",
+                                        "که سالک بی‌خبر نبود ز راه و رسم منزل‌ها"
+                              ],
+                              [
+                                        "شب تاریک و بیم موج و گردابی چنین هایل",
+                                        "کجا دانند حال ما سبکباران ساحل‌ها"
+                              ],
+                              [
+                                        "همه کارم ز خودکامی به بدنامی کشید آخر",
+                                        "نهان کی ماند آن رازی کز او سازند محفل‌ها"
+                              ],
+                              [
+                                        "حضوری گر همی‌خواهی از او غایب مشو حافظ",
+                                        "متی ما تلق من تهوی دع الدنیا و اهملها"
+                              ]
+                    ],
+                interpretation: "ای صاحب فال! آغاز راهی که در پیش گرفته‌ای بسیار شیرین و آسان به نظر می‌رسد، اما در ادامه با سختی‌ها و آزمایش‌هایی روبه‌رو خواهی شد که صبر و استقامت می‌طلبد. دل‌سرد مشو؛ اگر با آگاهی، توکل و مشورت با اهل تجربه پیش بروی، از گرداب مشکلات به سلامت عبور می‌کنی و آرامش در انتظار توست. حضور قلب و صداقت کلید گشایش کار توست."
+            },
+            {
+                number: 2,
+                audioUrl: "audio/ghazal-2.mp3",
+                matla: "صلاح کار کجا و من خراب کجا",
+                verses: [
+                              [
+                                        "صلاح کار کجا و من خراب کجا",
+                                        "ببین تفاوت ره کز کجاست تا به کجا"
+                              ],
+                              [
+                                        "دلم ز صومعه بگرفت و خرقه سالوس",
+                                        "کجاست دیر مغان و شراب ناب کجا"
+                              ],
+                              [
+                                        "چه نسبت است به رندی صلاح و تقوا را",
+                                        "سماع وعظ کجا نغمه رباب کجا"
+                              ],
+                              [
+                                        "ز روی دوست دل دشمنان چه دریابد",
+                                        "چراغ مرده کجا شمع آفتاب کجا"
+                              ],
+                              [
+                                        "چو کحل بینش ما خاک آستان شماست",
+                                        "کجا رویم بفرما از این جناب کجا"
+                              ],
+                              [
+                                        "مبین به سیب زنخدان که چاه در راه است",
+                                        "کجا همی‌روی ای دل بدین شتاب کجا"
+                              ],
+                              [
+                                        "بشد که یاد خوشش باد روزگار وصال",
+                                        "خود آن کرشمه کجا رفت و آن عتاب کجا"
+                              ],
+                              [
+                                        "قرار و خواب ز حافظ طمع مدار ای دوست",
+                                        "قرار چیست صبوری کدام و خواب کجا"
+                              ]
+                    ],
+                interpretation: "در کاری که قصد انجام آن را داری شتاب‌زده عمل نکن. ظواهر فریبنده ممکن است تو را از مسیر درست منحرف کند. بین آرزو و واقعیت فاصله‌ای هست که تنها با سنجیدگی، پرهیز از ریا و تکیه بر صداقت پر می‌شود. پیش از برداشتن گام بعدی، همه جوانب را با آرامش بررسی کن تا دچار پشیمانی نشوی."
+            },
+            {
+                number: 3,
+                audioUrl: "audio/ghazal-3.mp3",
+                matla: "اگر آن ترک شیرازی به دست آرد دل ما را",
+                verses: [
+                              [
+                                        "اگر آن ترک شیرازی به دست آرد دل ما را",
+                                        "به خال هندویش بخشم سمرقند و بخارا را"
+                              ],
+                              [
+                                        "بده ساقی می باقی که در جنت نخواهی یافت",
+                                        "کنار آب رکن‌آباد و گلگشت مصلا را"
+                              ],
+                              [
+                                        "فغان کاین لولیان شوخ شیرین‌کار شهرآشوب",
+                                        "چنان بردند صبر از دل که ترکان خوان یغما را"
+                              ],
+                              [
+                                        "ز عشق ناتمام ما جمال یار مستغنی است",
+                                        "به آب و رنگ و خال و خط چه حاجت روی زیبا را"
+                              ],
+                              [
+                                        "من از آن حسن روزافزون که یوسف داشت دانستم",
+                                        "که عشق از پرده عصمت برون آرد زلیخا را"
+                              ],
+                              [
+                                        "اگر دشنام فرمایی و گر نفرین دعا گویم",
+                                        "جواب تلخ می‌زیبد لب لعل شکرخا را"
+                              ],
+                              [
+                                        "نصیحت گوش کن جانا که از جان دوست‌تر دارند",
+                                        "جوانان سعادتمند پند پیر دانا را"
+                              ],
+                              [
+                                        "حدیث از مطرب و می گو و راز دهر کمتر جو",
+                                        "که کس نگشود و نگشاید به حکمت این معما را"
+                              ],
+                              [
+                                        "غزل گفتی و در سفتی بیا و خوش بخوان حافظ",
+                                        "که بر نظم تو افشاند فلک عقد ثریا را"
+                              ]
+                    ],
+                interpretation: "بخت با تو یار است و محبت و گشایش بزرگی در راه است. قدر لحظه‌های خوش امروز را بدان و از نصیحت بزرگان و افراد باتجربه بهره ببر. نیت تو خیر است و اگر با سخاوت، مهربانی و دلی بی‌کینه قدم برداری، پاداشی شیرین و غیرمنتظره نصیبت خواهد شد."
+            },
+            {
+                number: 5,
+                audioUrl: "audio/ghazal-5.mp3",
+                matla: "دل می‌رود ز دستم صاحبدلان خدا را",
+                verses: [
+                              [
+                                        "دل می‌رود ز دستم صاحبدلان خدا را",
+                                        "دردا که راز پنهان خواهد شد آشکارا"
+                              ],
+                              [
+                                        "کشتی‌شکستگانیم ای باد شرطه برخیز",
+                                        "باشد که باز بینم دیدار آشنا را"
+                              ],
+                              [
+                                        "ده‌روز مهر گردون افسانه است و افسون",
+                                        "نیکی به‌جای یاران فرصت شمار یارا"
+                              ],
+                              [
+                                        "در حلقه گل و مل خوش خواند دوش بلبل",
+                                        "هات الصبوح هبوا یا ایها السکارا"
+                              ],
+                              [
+                                        "ای صاحب کرامت شکرانه سلامت",
+                                        "روزی تفقدی کن درویش بی‌نوا را"
+                              ],
+                              [
+                                        "آسایش دو گیتی تفسیر این دو حرف است",
+                                        "با دوستان مروت با دشمنان مدارا"
+                              ],
+                              [
+                                        "در کوی نیک‌نامی ما را گذر ندادند",
+                                        "گر تو نمی‌پسندی تغییر کن قضا را"
+                              ],
+                              [
+                                        "آن تلخ‌وش که صوفی ام‌الخبائثش خواند",
+                                        "اشهی لنا و احلی من قبلة العذارا"
+                              ],
+                              [
+                                        "هنگام تنگ‌دستی در عیش کوش و مستی",
+                                        "کاین کیمیای هستی قارون کند گدا را"
+                              ],
+                              [
+                                        "سرکش مشو که چون شمع از غیرتت بسوزد",
+                                        "دلبر که در کف او موم است سنگ خارا"
+                              ],
+                              [
+                                        "آیینه سکندر جام می است بنگر",
+                                        "تا بر تو عرضه دارد احوال ملک دارا"
+                              ],
+                              [
+                                        "خوبان پارسی‌گو بخشندگان عمرند",
+                                        "ساقی بده بشارت رندان پارسا را"
+                              ],
+                              [
+                                        "حافظ به خود نپوشید این خرقه می‌آلود",
+                                        "ای شیخ پاکدامن معذور دار ما را"
+                              ]
+                    ],
+                interpretation: "اگر در تنگنا و آشفتگی به سر می‌بری، بدان که باد موافق در راه است و اوضاع به نفع تو تغییر می‌کند. کلید آرامش و پیروزی تو در دو چیز نهفته است: مروت و وفاداری با دوستان، و مدارا و خویشتن‌داری در برابر مخالفان. فرصت نیکی کردن را غنیمت شمار."
+            },
+            {
+                number: 6,
+                audioUrl: "audio/ghazal-6.mp3",
+                matla: "به ملازمان سلطان که رساند این دعا را",
+                verses: [
+                              [
+                                        "به ملازمان سلطان که رساند این دعا را",
+                                        "که به شکر پادشاهی ز نظر مران گدا را"
+                              ],
+                              [
+                                        "ز رقیب دیوسیرت به خدای خود پناهم",
+                                        "مگر آن شهاب ثاقب مددی دهد خدا را"
+                              ],
+                              [
+                                        "مژه سیاهت ار کرد به خون ما اشارت",
+                                        "ز فریب او بیندیش و غلط مکن نگارا"
+                              ],
+                              [
+                                        "دل عالمی بسوزی چو عذار برفروزی",
+                                        "تو از این چه سود داری که نمی‌کنی مدارا"
+                              ],
+                              [
+                                        "همه شب در این امیدم که نسیم صبحگاهی",
+                                        "به پیام آشنایان بنوازد آشنا را"
+                              ],
+                              [
+                                        "چه قیامت است جانا که به عاشقان نمودی",
+                                        "دل و جان فدای رویت بنما عذار ما را"
+                              ],
+                              [
+                                        "به خدا که جرعه‌ای ده تو به حافظ سحرخیز",
+                                        "که دعای صبحگاهی اثری کند شما را"
+                              ]
+                    ],
+                interpretation: "مدتی است نگران و منتظر خبری خوش هستی. دعاها و تلاش‌های خالصانه‌ات بی‌اثر نمانده و به زودی نسیم گشایش خواهد وزید. از حسودان و بدخواهان نترس و با توکل به خداوند راه خود را ادامه بده. سحرخیزی، آرامش ذهن و مدارا با اطرافیان گره از کارت می‌گشاید."
+            },
+            {
+                number: 8,
+                audioUrl: "audio/ghazal-8.mp3",
+                matla: "ساقیا برخیز و درده جام را",
+                verses: [
+                              [
+                                        "ساقیا برخیز و درده جام را",
+                                        "خاک بر سر کن غم ایام را"
+                              ],
+                              [
+                                        "ساغر می بر کفم نه تا ز بر",
+                                        "برکشم این دلق ازرق‌فام را"
+                              ],
+                              [
+                                        "گرچه بدنامی‌ست نزد عاقلان",
+                                        "ما نمی‌خواهیم ننگ و نام را"
+                              ],
+                              [
+                                        "باده درده چند از این باد غرور",
+                                        "خاک بر سر نفس نافرجام را"
+                              ],
+                              [
+                                        "دود آه سینه نالان من",
+                                        "سوخت این افسردگان خام را"
+                              ],
+                              [
+                                        "محرم راز دل شیدای خود",
+                                        "کس نمی‌بینم ز خاص و عام را"
+                              ],
+                              [
+                                        "با دلارامی مرا خاطر خوش است",
+                                        "کز دلم یک باره برد آرام را"
+                              ],
+                              [
+                                        "ننْگرد دیگر به سرو اندر چمن",
+                                        "هر که دید آن سرو سیم‌اندام را"
+                              ],
+                              [
+                                        "صبر کن حافظ به سختی روز و شب",
+                                        "عاقبت روزی بیابی کام را"
+                              ]
+                    ],
+                interpretation: "غم و غصه‌های گذشته را رها کن و با امید و روحیه‌ای تازه به آینده بنگر. غرور و دلبستگی به قضاوت دیگران را کنار بگذار تا آرامش به دلت بازگردد. اگر در سختی‌ها صبوری کنی، سرانجام به مقصود و آرزوی قلبی خود خواهی رسید."
+            },
+            {
+                number: 10,
+                audioUrl: "audio/ghazal-10.mp3",
+                matla: "دوش از مسجد سوی میخانه آمد پیر ما",
+                verses: [
+                              [
+                                        "دوش از مسجد سوی میخانه آمد پیر ما",
+                                        "چیست یاران طریقت بعد از این تدبیر ما"
+                              ],
+                              [
+                                        "ما مریدان روی سوی قبله چون آریم چون",
+                                        "روی سوی خانه خمار دارد پیر ما"
+                              ],
+                              [
+                                        "در خرابات طریقت ما به هم منزل شویم",
+                                        "کاین چنین رفته‌ست در عهد ازل تقدیر ما"
+                              ],
+                              [
+                                        "عقل اگر داند که دل در بند زلفش چون خوش است",
+                                        "عاقلان دیوانه گردند از پی زنجیر ما"
+                              ],
+                              [
+                                        "روی خوبت آیتی از لطف بر ما کشف کرد",
+                                        "زان زمان جز لطف و خوبی نیست در تفسیر ما"
+                              ],
+                              [
+                                        "با دل سنگینت آیا هیچ درگیرد شبی",
+                                        "آه آتشناک و سوز سینه شبگیر ما"
+                              ],
+                              [
+                                        "تیر آه ما ز گردون بگذرد حافظ خموش",
+                                        "رحم کن بر جان خود پرهیز کن از تیر ما"
+                              ]
+                    ],
+                interpretation: "تغییری بزرگ و غیرمنتظره در زندگی یا تصمیمات تو در حال شکل‌گیری است. نگران تغییر مسیر نباش؛ این دگرگونی به سود تو و مطابق با خیر توست. در قضاوت نسبت به دیگران عجله نکن و با دلی سرشار از لطف و گذشت با مسائل برخورد کن."
+            },
+            {
+                number: 90,
+                audioUrl: "audio/ghazal-90.mp3",
+                matla: "ای هدهد صبا به سبا می‌فرستمت",
+                verses: [
+                              [
+                                        "ای هدهد صبا به سبا می‌فرستمت",
+                                        "بنگر که از کجا به کجا می‌فرستمت"
+                              ],
+                              [
+                                        "حیف است طایری چو تو در خاک‌دان غم",
+                                        "زین جا به آشیان وفا می‌فرستمت"
+                              ],
+                              [
+                                        "در راه عشق مرحله قرب و بعد نیست",
+                                        "می‌بینمت عیان و دعا می‌فرستمت"
+                              ],
+                              [
+                                        "هر صبح و شام قافله‌ای از دعای خیر",
+                                        "در صحبت شمال و صبا می‌فرستمت"
+                              ],
+                              [
+                                        "تا لشکر غمت نکند ملک دل خراب",
+                                        "جان عزیز خود به نوا می‌فرستمت"
+                              ],
+                              [
+                                        "ای غایب از نظر که شدی همنشین دل",
+                                        "می‌گویمت دعا و ثنا می‌فرستمت"
+                              ],
+                              [
+                                        "در روی خود تفرج صنع خدای کن",
+                                        "کآیینه خدای‌نما می‌فرستمت"
+                              ],
+                              [
+                                        "تا مطربان ز شوق منت آگهی دهند",
+                                        "قول و غزل به ساز و نوا می‌فرستمت"
+                              ],
+                              [
+                                        "ساقی بیا که هاتف غیبم به مژده گفت",
+                                        "با درد صبر کن که دوا می‌فرستمت"
+                              ],
+                              [
+                                        "حافظ سرود مجلس ما ذکر خیر توست",
+                                        "بشتاب هان که اسب و قبا می‌فرستمت"
+                              ]
+                    ],
+                interpretation: "دور شدن از غم و پیوستن به روزهای روشن در تقدیر توست. اگر دلتنگ کسی هستی یا منتظر خبری از راه دور می‌مانی، بدان که فاصله‌ها در برابر محبت و دعای خیر معنایی ندارند. با صبر و شکیبایی همراه شو، زیرا پیام گشایش و درمان رنج‌هایت به زودی می‌رسد."
+            },
+            {
+                number: 149,
+                audioUrl: "audio/ghazal-149.mp3",
+                matla: "دلم جز مهر مهرویان طریقی برنمی‌گیرد",
+                verses: [
+                              [
+                                        "دلم جز مهر مهرویان طریقی برنمی‌گیرد",
+                                        "ز هر در می‌دهم پندش ولیکن درنمی‌گیرد"
+                              ],
+                              [
+                                        "خدا را ای نصیحت‌گو حدیث ساغر و می گو",
+                                        "که نقشی در خیال ما از این خوش‌تر نمی‌گیرد"
+                              ],
+                              [
+                                        "بیا ای ساقی گلرخ بیاور باده رنگین",
+                                        "که فکری در درون ما از این بهتر نمی‌گیرد"
+                              ],
+                              [
+                                        "صراحی می‌کشم پنهان و مردم دفتر انگارند",
+                                        "عجب گر آتش این زرق در دفتر نمی‌گیرد"
+                              ],
+                              [
+                                        "من این دلق مرقع را بخواهم سوختن روزی",
+                                        "که پیر می‌فروشانش به جامی برنمی‌گیرد"
+                              ],
+                              [
+                                        "از آن رو هست یاران را صفاها با می لعلش",
+                                        "که غیر از راستی نقشی در آن جوهر نمی‌گیرد"
+                              ],
+                              [
+                                        "سر و چشمی چنین دلکش تو گویی چشم از او بردوز",
+                                        "برو کاین وعظ بی‌معنی مرا در سر نمی‌گیرد"
+                              ],
+                              [
+                                        "نصیحتگوی رندان را که با حکم قضا جنگ است",
+                                        "دلش بس تنگ می‌بینم مگر ساغر نمی‌گیرد"
+                              ],
+                              [
+                                        "میان گریه می‌خندم که چون شمع اندر این مجلس",
+                                        "زبان آتشینم هست لیکن درنمی‌گیرد"
+                              ],
+                              [
+                                        "چه خوش صید دلم کردی بنازم چشم مستت را",
+                                        "که کس مرغان وحشی را از این خوش‌تر نمی‌گیرد"
+                              ],
+                              [
+                                        "سخن در احتیاج ما و استغنای معشوق است",
+                                        "چه سود افسونگری ای دل که در دلبر نمی‌گیرد"
+                              ],
+                              [
+                                        "من آن آیینه را روزی به دست آرم سکندروار",
+                                        "اگر می‌گیرد این آتش زمانی ور نمی‌گیرد"
+                              ],
+                              [
+                                        "خدا را رحمی ای منعم که درویش سر کویت",
+                                        "دری دیگر نمی‌داند رهی دیگر نمی‌گیرد"
+                              ],
+                              [
+                                        "بدین شعر تر شیرین ز شاهنشه عجب دارم",
+                                        "که سر تا پای حافظ را چرا در زر نمی‌گیرد"
+                              ]
+                    ],
+                interpretation: "تو تصمیم خود را گرفته‌ای و دل و جانت در پی هدفی است که برایت ارزش فراوان دارد. با تمام دشواری‌ها، اگر نیتت صادقانه و به دور از تزویر باشد، سرانجام با تلاش و پافشاری به آرزویت دست می‌یابی. میان گریه و سختی هم لبخند امید بر لب داشته باش."
+            },
+            {
+                number: 167,
+                audioUrl: "audio/ghazal-167.mp3",
+                matla: "ستاره‌ای بدرخشید و ماه مجلس شد",
+                verses: [
+                              [
+                                        "ستاره‌ای بدرخشید و ماه مجلس شد",
+                                        "دل رمیده ما را رفیق و مونس شد"
+                              ],
+                              [
+                                        "نگار من که به مکتب نرفت و خط ننوشت",
+                                        "به غمزه مسئله‌آموز صد مدرس شد"
+                              ],
+                              [
+                                        "به بوی او دل بیمار عاشقان چو صبا",
+                                        "فدای عارض نسرین و چشم نرگس شد"
+                              ],
+                              [
+                                        "به صدر مصطبه‌ام می‌نشاند اکنون دوست",
+                                        "گدای شهر نگه کن که میر مجلس شد"
+                              ],
+                              [
+                                        "خیال آب خضر بست و جام اسکندر",
+                                        "به جرعه‌نوشی سلطان ابوالفوارس شد"
+                              ],
+                              [
+                                        "طرب‌سرای محبت کنون شود معمور",
+                                        "که طاق ابروی یار منَش مهندس شد"
+                              ],
+                              [
+                                        "لب از ترشح می پاک کن برای خدا",
+                                        "که خاطرم به هزاران گنه موسوس شد"
+                              ],
+                              [
+                                        "کرشمه تو شرابی به عاشقان پیمود",
+                                        "که علم بی‌خبر افتاد و عقل بی‌حس شد"
+                              ],
+                              [
+                                        "چو زر عزیز وجود است نظم من آری",
+                                        "قبول دولتیان کیمیای این مس شد"
+                              ],
+                              [
+                                        "ز راه میکده یاران عنان بگردانید",
+                                        "چرا که حافظ از این راه رفت و مفلس شد"
+                              ]
+                    ],
+                interpretation: "ستاره اقبال تو در آسمان زندگی درخشیدن گرفته است. دوستی، همکاری یا فرصتی ارزشمند سر راهت قرار می‌گیرد که تنهایی و نگرانی‌ات را برطرف می‌کند و جایگاهت را ارتقا می‌دهد. قدر این موقعیت ناب را بدان و از مسیرهای اشتباه و زیان‌بار دوری کن."
+            },
+            {
+                number: 176,
+                audioUrl: "audio/ghazal-176.mp3",
+                matla: "سحرم دولت بیدار به بالین آمد",
+                verses: [
+                              [
+                                        "سحرم دولت بیدار به بالین آمد",
+                                        "گفت برخیز که آن خسرو شیرین آمد"
+                              ],
+                              [
+                                        "قدحی درکش و سرخوش به تماشا بخرام",
+                                        "تا ببینی که نگارت به چه آیین آمد"
+                              ],
+                              [
+                                        "مژدگانی بده ای خلوتی نافه‌گشای",
+                                        "که ز صحرای ختن آهوی مشکین آمد"
+                              ],
+                              [
+                                        "گریه آبی به رخ سوختگان بازآورد",
+                                        "ناله فریادرس عاشق مسکین آمد"
+                              ],
+                              [
+                                        "مرغ دل باز هوادار کمان‌ابروییست",
+                                        "ای کبوتر نگران باش که شاهین آمد"
+                              ],
+                              [
+                                        "ساقیا می بده و غم مخور از دشمن و دوست",
+                                        "که به کام دل ما آن بشد و این آمد"
+                              ],
+                              [
+                                        "رسم بدعهدی ایام چو دید ابر بهار",
+                                        "گریه‌اش بر سمن و سنبل و نسرین آمد"
+                              ],
+                              [
+                                        "چون صبا گفته حافظ بشنید از بلبل",
+                                        "عنبرافشان به تماشای ریاحین آمد"
+                              ]
+                    ],
+                interpretation: "مژده باد که بخت و اقبال بیدار به سراغت آمده است! زمان انتظار و دلتنگی به سر رسیده و خبری بسیار خوشحال‌کننده در راه است که لبخند و آرامش را به زندگی‌ات بازمی‌گرداند. نگران بدخواهی دیگران نباش؛ اوضاع دقیقاً به کام دل تو پیش می‌رود."
+            },
+            {
+                number: 184,
+                audioUrl: "audio/ghazal-184.mp3",
+                matla: "دوش دیدم که ملائک در میخانه زدند",
+                verses: [
+                              [
+                                        "دوش دیدم که ملائک در میخانه زدند",
+                                        "گل آدم بسرشتند و به پیمانه زدند"
+                              ],
+                              [
+                                        "ساکنان حرم ستر و عفاف ملکوت",
+                                        "با من راه‌نشین باده مستانه زدند"
+                              ],
+                              [
+                                        "آسمان بار امانت نتوانست کشید",
+                                        "قرعه کار به نام من دیوانه زدند"
+                              ],
+                              [
+                                        "جنگ هفتاد و دو ملت همه را عذر بنه",
+                                        "چون ندیدند حقیقت ره افسانه زدند"
+                              ],
+                              [
+                                        "شکر ایزد که میان من و او صلح افتاد",
+                                        "صوفیان رقص‌کنان ساغر شکرانه زدند"
+                              ],
+                              [
+                                        "آتش آن نیست که از شعله او خندد شمع",
+                                        "آتش آن است که در خرمن پروانه زدند"
+                              ],
+                              [
+                                        "کس چو حافظ نگشاد از رخ اندیشه نقاب",
+                                        "تا سر زلف سخن را به قلم شانه زدند"
+                              ]
+                    ],
+                interpretation: "قرعه خوشبختی و مسئولیتی مهم به نام تو افتاده است. اگر چه ممکن است بار آن سنگین به نظر برسد، اما تو توانایی به سرانجام رساندنش را داری. از بحث‌های بی‌فایده و اختلافات روزمره فاصله بگیر؛ چرا که صلح، آرامش و آشتی بزرگ به زندگی‌ات بازگشته است. شکرگزار این نعمت باش."
+            },
+            {
+                number: 255,
+                audioUrl: "audio/ghazal-255.mp3",
+                matla: "یوسف گمگشته بازآید به کنعان غم مخور",
+                verses: [
+                              [
+                                        "یوسف گمگشته بازآید به کنعان غم مخور",
+                                        "کلبه احزان شود روزی گلستان غم مخور"
+                              ],
+                              [
+                                        "ای دل غمدیده حالت به شود دل بد مکن",
+                                        "وین سر شوریده بازآید به سامان غم مخور"
+                              ],
+                              [
+                                        "گر بهار عمر باشد باز بر تخت چمن",
+                                        "چتر گل در سر کشی ای مرغ خوشخوان غم مخور"
+                              ],
+                              [
+                                        "دور گردون گر دو روزی بر مراد ما نرفت",
+                                        "دائما یکسان نباشد حال دوران غم مخور"
+                              ],
+                              [
+                                        "هان مشو نومید چون واقف نه‌ای از سر غیب",
+                                        "باشد اندر پرده بازی‌های پنهان غم مخور"
+                              ],
+                              [
+                                        "ای دل ار سیل فنا بنیاد هستی برکند",
+                                        "چون تو را نوح است کشتیبان ز طوفان غم مخور"
+                              ],
+                              [
+                                        "در بیابان گر به شوق کعبه خواهی زد قدم",
+                                        "سرزنش‌ها گر کند خار مغیلان غم مخور"
+                              ],
+                              [
+                                        "گرچه منزل بس خطرناک است و مقصد بس بعید",
+                                        "هیچ راهی نیست کان را نیست پایان غم مخور"
+                              ],
+                              [
+                                        "حال ما در فرقت جانان و ابرام رقیب",
+                                        "جمله می‌داند خدای حال‌گردان غم مخور"
+                              ],
+                              [
+                                        "حافظا در کنج فقر و خلوت شب‌های تار",
+                                        "تا بود وردت دعا و درس قرآن غم مخور"
+                              ]
+                    ],
+                interpretation: "این غزل یکی از امیدبخش‌ترین فال‌های دیوان حافظ است! هر غمی، هر جدایی و هر سختی‌ای که اکنون بر دلت سنگینی می‌کند، گذراست. ورق روزگار به نفع تو برمی‌گردد و به زودی دل نگرانت آرام می‌گیرد و گمشده‌ات به تو بازمی‌گردد. تنها کافی است امیدت را از دست ندهی و به خداوند توکل کنی."
+            },
+            {
+                number: 268,
+                audioUrl: "audio/ghazal-268.mp3",
+                matla: "گلعذاری ز گلستان جهان ما را بس",
+                verses: [
+                              [
+                                        "گلعذاری ز گلستان جهان ما را بس",
+                                        "زین چمن سایه آن سرو روان ما را بس"
+                              ],
+                              [
+                                        "من و همصحبتی اهل ریا دورم باد",
+                                        "از گرانان جهان رطل گران ما را بس"
+                              ],
+                              [
+                                        "قصر فردوس به پاداش عمل می‌بخشند",
+                                        "ما که رندیم و گدا دیر مغان ما را بس"
+                              ],
+                              [
+                                        "بنشین بر لب جوی و گذر عمر ببین",
+                                        "کاین اشارت ز جهان گذران ما را بس"
+                              ],
+                              [
+                                        "نقد بازار جهان بنگر و آزار جهان",
+                                        "گر شما را نه بس این سود و زیان ما را بس"
+                              ],
+                              [
+                                        "یار با ماست چه حاجت که زیادت طلبیم",
+                                        "دولت صحبت آن مونس جان ما را بس"
+                              ],
+                              [
+                                        "از در خویش خدا را به بهشتم مفرست",
+                                        "که سر کوی تو از کون و مکان ما را بس"
+                              ],
+                              [
+                                        "حافظ از مشرب قسمت گله بی‌انصافیست",
+                                        "طبع چون آب و غزل‌های روان ما را بس"
+                              ]
+                    ],
+                interpretation: "قناعت، آرامش خاطر و قدرشناسی از داشته‌ها راز خوشبختی توست. از مقایسه کردن خود با دیگران دست بردار و از همنشینی با افراد ظاهرساز دوری کن. آنچه اکنون در اختیار داری و عزیزانی که کنارت هستند، سرمایه‌ای گرانبهاست؛ شاکر باش تا برکتش دوچندان شود."
+            },
+            {
+                number: 407,
+                audioUrl: "audio/ghazal-407.mp3",
+                matla: "مزرع سبز فلک دیدم و داس مه نو",
+                verses: [
+                              [
+                                        "مزرع سبز فلک دیدم و داس مه نو",
+                                        "یادم از کشته خویش آمد و هنگام درو"
+                              ],
+                              [
+                                        "گفتم ای بخت بخفتیدی و خورشید دمید",
+                                        "گفت با این همه از سابقه نومید مشو"
+                              ],
+                              [
+                                        "گر روی پاک و مجرد چو مسیحا به فلک",
+                                        "از چراغ تو به خورشید رسد صد پرتو"
+                              ],
+                              [
+                                        "تکیه بر اختر شب‌دزد مکن کاین عیار",
+                                        "تاج کاووس ببرد و کمر کیخسرو"
+                              ],
+                              [
+                                        "گوشوار زر و لعل ار چه گران دارد گوش",
+                                        "دور خوبی گذران است نصیحت بشنو"
+                              ],
+                              [
+                                        "چشم بد دور ز خال تو که در عرصه حسن",
+                                        "بیدقی راند که برد از مه و خورشید گرو"
+                              ],
+                              [
+                                        "آسمان گو مفروش این عظمت کاندر عشق",
+                                        "خرمن مه به جوی خوشه پروین به دو جو"
+                              ],
+                              [
+                                        "آتش زهد و ریا خرمن دین خواهد سوخت",
+                                        "حافظ این خرقه پشمینه بینداز و برو"
+                              ]
+                    ],
+                interpretation: "زمانی است که نتیجه تلاش‌ها و کارهای گذشته‌ات را برداشت می‌کنی. اگر احساس می‌کنی بختت کمی دیر یاری کرده، هرگز ناامید نشو که خورشید پیروزی در حال طلوع است. به شانس‌های زودگذر تکیه نکن، بلکه با پاکی، تلاش و صداقت پیش برو تا درخشش واقعی را تجربه کنی."
+            },
+            {
+                number: 470,
+                audioUrl: "audio/ghazal-470.mp3",
+                matla: "سینه مالامال درد است ای دریغا مرهمی",
+                verses: [
+                              [
+                                        "سینه مالامال درد است ای دریغا مرهمی",
+                                        "دل ز تنهایی به جان آمد خدا را همدمی"
+                              ],
+                              [
+                                        "چشم آسایش که دارد از سپهر تیزرو",
+                                        "ساقیا جامی به من ده تا بیاسایم دمی"
+                              ],
+                              [
+                                        "زیرکی را گفتم این احوال بین خندید و گفت",
+                                        "صعب‌روزی بوالعجب‌کاری پریشان‌عالمی"
+                              ],
+                              [
+                                        "سوختم در چاه صبر از بهر آن شمع چگل",
+                                        "شاه ترکان فارغ است از حال ما کو رستمی"
+                              ],
+                              [
+                                        "در طریق عشق‌بازی امن و آسایش بلاست",
+                                        "ریش باد آن دل که با درد تو خواهد مرهمی"
+                              ],
+                              [
+                                        "اهل کام و ناز را در کوی رندی راه نیست",
+                                        "رهروی باید جهان‌سوزی نه خامی بی‌غمی"
+                              ],
+                              [
+                                        "آدمی در عالم خاکی نمی‌آید به دست",
+                                        "عالمی دیگر بباید ساخت وز نو آدمی"
+                              ],
+                              [
+                                        "خیز تا خاطر بدان ترک سمرقندی دهیم",
+                                        "کز نسیمش بوی جوی مولیان آید همی"
+                              ],
+                              [
+                                        "گریه حافظ چه سنجد پیش استغنای عشق",
+                                        "کاندر این دریا نماید هفت دریا شبنمی"
+                              ]
+                    ],
+                interpretation: "به نظر می‌رسد این روزها احساس تنهایی و خستگی می‌کنی و دنبال همدمی صادق هستی. بدان که این دوره گذر به سوی رشد و پختگی بیشتر توست. برای حل مسئله‌ات باید از نو بیندیشی، دیدگاهت را تغییر دهی و با شهامت گام برداری. آرامش واقعی درون خود توست."
+            }
+        ];
+
+        let currentTab = 'fal';
+        let currentGhazal = null;
+        let bookmarks = [];
+        try {
+            bookmarks = JSON.parse(localStorage.getItem('hafez_bookmarks') || '[]');
+            if (!Array.isArray(bookmarks)) bookmarks = [];
+        } catch (e) {
+            bookmarks = [];
+        }
+
+        let isSpeaking = false;
+        let isAudioPlaying = false;
+        let audioFallbackActive = false;
+        let remoteTtsActive = false;
+        let audioPlayer = null;
+        let localObjectUrl = null;
+        let speechQueue = [];
+        let speechSessionId = 0;
+        let toastTimeout = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            updateBookmarkCount();
+            renderDivanList([]);
+            renderBookmarksList();
+        });
+
+
+        const GANJOOR_API = 'https://api.ganjoor.net/api/ganjoor';
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
+
+        function plainTextToVerses(plainText) {
+            const lines = String(plainText || '').replace(/\r/g, '')
+                .split('\n').map(line => line.trim()).filter(Boolean);
+            const pairs = [];
+            for (let i = 0; i < lines.length; i += 2) {
+                if (lines[i + 1]) pairs.push([lines[i], lines[i + 1]]);
+                else pairs.push([lines[i], '']);
+            }
+            return pairs;
+        }
+
+        async function loadFullDivan() {
+            const status = document.getElementById('divan-status');
+            if (status) status.textContent = 'در حال بارگذاری فهرست کامل دیوان...';
+            try {
+                const response = await fetch('./divan-list.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Divan list HTTP ' + response.status);
+                const items = await response.json();
+                if (!Array.isArray(items) || items.length !== 495) {
+                    throw new Error('Expected 495 ghazal entries; received ' + (items?.length || 0));
+                }
+
+                const curated = new Map(HAFEZ_GHAZALS.map(g => [g.number, g]));
+                DIVAN_GHAZALS = items.map(item => {
+                    const number = Number(item.number);
+                    const saved = curated.get(number);
+                    return saved
+                        ? { ...item, ...saved, fullUrl: item.fullUrl }
+                        : {
+                            ...item,
+                            number,
+                            matla: item.title || ('غزل شماره ' + number),
+                            interpretation: 'برای مشاهده متن کامل این غزل، آن را انتخاب کن.'
+                        };
+                });
+                renderDivanList(DIVAN_GHAZALS);
+                renderBookmarksList();
+                if (status) status.textContent = 'تمام ۴۹۵ غزل دیوان حافظ آماده است';
+            } catch (error) {
+                console.error('Complete Hafez ghazal index could not be loaded:', error);
+                if (status) status.textContent = 'بارگذاری فهرست کامل دیوان انجام نشد؛ صفحه را تازه‌سازی کن.';
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('hafez_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icon-moon').classList.add('hidden');
+                document.getElementById('icon-sun').classList.remove('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('hafez_theme', isDark ? 'dark' : 'light');
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+        }
+
+        let fullDivanLoadStarted = false;
+        let DIVAN_GHAZALS = [];
+        const divanPoemCache = new Map();
+        // Persistent cache for public Hafez poem text. It stores only the poem payload
+        // keyed by ghazal number; bookmarks and user data remain in their own storage.
+        const HAFEZ_CACHE_DB = 'library-hafez-poems-v1';
+        function openHafezCacheDb() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) { reject(new Error('IndexedDB unavailable')); return; }
+                const request = indexedDB.open(HAFEZ_CACHE_DB, 1);
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains('poems')) db.createObjectStore('poems', { keyPath: 'number' });
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error || new Error('Hafez cache open failed'));
+            });
+        }
+        async function readCachedHafezPoem(number) {
+            try {
+                const db = await openHafezCacheDb();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction('poems', 'readonly');
+                    const request = tx.objectStore('poems').get(Number(number));
+                    request.onsuccess = () => resolve(request.result ? request.result.payload : null);
+                    request.onerror = () => reject(request.error);
+                    tx.oncomplete = () => db.close();
+                    tx.onerror = () => { db.close(); reject(tx.error); };
+                });
+            } catch (error) { console.warn('Hafez persistent cache read:', error); return null; }
+        }
+        async function saveCachedHafezPoem(number, payload) {
+            try {
+                const db = await openHafezCacheDb();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction('poems', 'readwrite');
+                    tx.objectStore('poems').put({ number: Number(number), payload, savedAt: Date.now() });
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                    tx.onabort = () => reject(tx.error || new Error('Hafez cache write aborted'));
+                });
+                db.close();
+                try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (error) {}
+            } catch (error) { console.warn('Hafez persistent cache write:', error); }
+        }
+
+
+        function switchTab(tab) {
+            if (!['fal', 'divan', 'bookmarks'].includes(tab)) return;
+            try { stopAudioAndSpeech(); } catch (e) { console.warn(e); }
+            currentTab = tab;
+
+            ['fal', 'divan', 'bookmarks'].forEach(t => {
+                const view = document.getElementById('view-' + t);
+                const btn = document.getElementById('tab-' + t);
+                if (view) view.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'nav-btn py-1.5 px-2 rounded-xl text-xs font-bold transition-all duration-200 bg-lapis text-gold-light shadow-sm flex items-center justify-center gap-1 cursor-pointer'
+                        : 'nav-btn py-1.5 px-2 rounded-xl text-xs font-medium transition-all duration-200 text-lapis dark:text-parchment hover:bg-gold/15 flex items-center justify-center gap-1 cursor-pointer';
+                }
+            });
+
+            if (tab === 'divan') {
+                if (!fullDivanLoadStarted) {
+                    fullDivanLoadStarted = true;
+                    loadFullDivan();
+                } else if (DIVAN_GHAZALS.length) {
+                    renderDivanList(DIVAN_GHAZALS);
+                }
+            }
+            if (tab === 'bookmarks') renderBookmarksList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function takeRandomFal() {
+            stopAudioAndSpeech();
+
+            // فال باید از فهرست کامل ۴۹۵ غزل انتخاب شود، نه مجموعه‌ی اولیه‌ی ۱۶تایی.
+            if (DIVAN_GHAZALS.length !== 495) {
+                const status = document.getElementById('divan-status');
+                try {
+                    const response = await fetch('./divan-list.json', { cache: 'no-store' });
+                    if (!response.ok) throw new Error('Divan list HTTP ' + response.status);
+                    const items = await response.json();
+                    if (!Array.isArray(items) || items.length !== 495) {
+                        throw new Error('فهرست کامل ۴۹۵ غزل در دسترس نیست');
+                    }
+                    const curated = new Map(HAFEZ_GHAZALS.map(g => [g.number, g]));
+                    DIVAN_GHAZALS = items.map(item => {
+                        const number = Number(item.number);
+                        const saved = curated.get(number);
+                        return saved
+                            ? { ...item, ...saved, fullUrl: item.fullUrl }
+                            : {
+                                ...item,
+                                number,
+                                matla: item.title || ('غزل شماره ' + number),
+                                interpretation: 'برای مشاهده متن کامل این غزل، آن را انتخاب کن.'
+                            };
+                    });
+                    if (status) status.textContent = 'تمام ۴۹۵ غزل برای گرفتن فال آماده است';
+                } catch (error) {
+                    console.error('Could not load the complete divan for fal:', error);
+                    showToast('فهرست کامل غزل‌ها بارگذاری نشد؛ دوباره تلاش کن.', true);
+                    return;
+                }
+            }
+
+            let pool = DIVAN_GHAZALS;
+            if (currentGhazal && pool.length > 1) {
+                pool = pool.filter(g => Number(g.number) !== Number(currentGhazal.number));
+            }
+            if (!pool.length) {
+                showToast('غزلی برای انتخاب فال پیدا نشد.', true);
+                return;
+            }
+            const selected = pool[Math.floor(Math.random() * pool.length)];
+            await openGhazalByNumber(selected.number, true);
+        }
+
+        function showPoem(ghazal, isFalMode = false) {
+            stopAudioAndSpeech();
+            currentGhazal = ghazal;
+
+            if (currentTab !== 'fal') {
+                switchTab('fal');
+            }
+
+            const niyatCard = document.getElementById('niyat-card');
+            const container = document.getElementById('poem-display-container');
+            niyatCard.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            const isBookmarked = bookmarks.includes(ghazal.number);
+
+            const versesHTML = ghazal.verses.map(([h1, h2], idx) => `
+                <div class="flex flex-col gap-1.5 py-2.5 ${idx !== ghazal.verses.length - 1 ? 'border-b border-gold/15' : ''}">
+                    <p class="text-center text-sm sm:text-base font-medium text-lapis-dark dark:text-parchment leading-relaxed">${escapeHtml(h1)}</p>
+                    <p class="text-center text-sm sm:text-base font-medium text-lapis-dark dark:text-parchment leading-relaxed">${escapeHtml(h2)}</p>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="tazhib-border bg-parchment-card dark:bg-lapis rounded-3xl p-4 sm:p-5 shadow-xl animate-reveal">
+                    <div class="flex flex-col gap-3 mb-4 pb-3 border-b border-gold/30">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-full bg-gold/20 text-gold-dark dark:text-gold-light text-[11px] font-bold border border-gold/30">
+                                ${isFalMode ? '✦ فال شما آمد' : 'غزل برگزیده'}
+                            </span>
+                            <span class="font-title text-xl text-lapis dark:text-gold-light">
+                                غزل شماره ${toPersianDigits(ghazal.number)}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="toggleBookmark(${ghazal.number})" id="btn-bookmark" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl ${isBookmarked ? 'bg-gold text-lapis-dark border-gold' : 'bg-gold/10 text-lapis dark:text-gold-light border-gold/30 hover:bg-gold/20'} border text-[11px] font-bold transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                </svg>
+                                <span>${isBookmarked ? 'نشان‌شده' : 'نشانه‌گذاری'}</span>
+                            </button>
+
+                            <button onclick="copyPoem()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-parchment-dark/80 dark:bg-lapis-dark/70 hover:bg-gold/20 text-lapis dark:text-parchment border border-gold/30 text-[11px] font-medium transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>کپی فال</span>
+                            </button>
+                        </div>
+
+                        <!-- پخش‌کننده صوتی -->
+                        <div class="bg-parchment/85 dark:bg-lapis-dark/65 rounded-2xl p-3 border border-gold/35 shadow-inner flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <button id="btn-audio-play" onclick="toggleAudioPlayback()" class="w-9 h-9 rounded-full bg-lapis text-gold-light dark:bg-gold dark:text-lapis-dark flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-transform cursor-pointer shrink-0" aria-label="پخش یا توقف دکلمه">
+                                        <svg id="audio-play-icon" class="w-4 h-4 mr-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z"/>
+                                        </svg>
+                                        <svg id="audio-pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                        </svg>
+                                    </button>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-bold text-lapis dark:text-gold-light">خواندن غزل</span>
+                                        <span id="audio-source-badge" class="text-[10px] font-medium text-turquoise dark:text-turquoise-light">آماده پخش</span>
+                                    </div>
+                                </div>
+                                <div class="text-[11px] font-medium text-lapis/80 dark:text-parchment/80 tabular-nums" dir="ltr">
+                                    <span id="audio-current-time">۰:۰۰</span>
+                                    <span class="opacity-50"> / </span>
+                                    <span id="audio-duration">۰:۰۰</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <input id="audio-seek-bar" type="range" min="0" max="100" value="0" oninput="seekAudio(this.value)" class="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-gold/25 accent-turquoise">
+                            </div>
+
+                            <audio id="ghazal-audio" preload="metadata" playsinline></audio>
+
+                            <div class="flex items-center justify-between gap-2 pt-1 border-t border-gold/20">
+                                <label for="local-audio-input" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-lapis dark:text-parchment hover:text-turquoise dark:hover:text-turquoise-light cursor-pointer transition-colors">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                    <span>انتخاب فایل صوتی از دستگاه</span>
+                                </label>
+                                <input id="local-audio-input" type="file" accept="audio/*" onchange="handleLocalAudioFile(event)" class="hidden">
+                                <span id="local-audio-name" class="text-[10px] text-lapis/60 dark:text-parchment/60 truncate max-w-[150px]"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6 px-1">
+                        ${versesHTML}
+                    </div>
+
+                    <div class="bg-parchment/80 dark:bg-lapis-dark/60 rounded-2xl p-4 border border-gold/35 shadow-inner mb-6">
+                        <div class="flex items-center justify-between gap-2 mb-2 text-lapis dark:text-gold-light">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-turquoise inline-block"></span>
+                                <h3 class="font-title text-lg">مفهوم غزل و برداشت فال</h3>
+                            </div>
+                        </div>
+                        <p class="text-[13px] text-lapis-dark/90 dark:text-parchment/90 leading-loose text-justify">
+                            ${escapeHtml(ghazal.interpretation || 'برای این غزل هنوز خلاصه و برداشت اختصاصی ثبت نشده است.')}
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-2.5">
+                        <button onclick="takeRandomFal()" class="w-full px-5 py-3 rounded-2xl bg-lapis text-gold-light dark:bg-gold dark:text-lapis-dark font-bold text-sm hover:opacity-95 transition-opacity shadow-md cursor-pointer flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>گرفتن فال جدید</span>
+                        </button>
+                        <button onclick="resetToNiyat()" class="w-full px-5 py-2.5 rounded-2xl border border-gold/40 text-lapis dark:text-parchment font-medium text-xs hover:bg-gold/15 transition-colors cursor-pointer">
+                            بازگشت به صفحه نیت
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            setupAudioEvents();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetToNiyat() {
+            stopAudioAndSpeech();
+            document.getElementById('poem-display-container').classList.add('hidden');
+            document.getElementById('niyat-card').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           تابع استخراج متن خالص شعر (بدون شماره، عنوان یا انگلیسی)
+           ========================================================= */
+        function buildPoemSpeechText(poem) {
+            if (!poem || !Array.isArray(poem.verses)) return '';
+            const lines = [];
+            poem.verses.forEach(verse => {
+                if (Array.isArray(verse)) {
+                    verse.forEach(hemistich => {
+                        const cleaned = String(hemistich || '').trim();
+                        if (cleaned) lines.push(cleaned);
+                    });
+                } else if (typeof verse === 'string') {
+                    const cleaned = verse.trim();
+                    if (cleaned) lines.push(cleaned);
+                }
+            });
+            return lines.join(' ... ');
+        }
+
+        function splitTextIntoChunks(text, maxLen = 180) {
+            const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!normalized) return [];
+
+            const rawParts = normalized
+                .split(/(?<=[.!?؟…؛\n])|\s*\.\.\.\s*/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const chunks = [];
+            for (const part of rawParts) {
+                if (part.length <= maxLen) {
+                    chunks.push(part);
+                } else {
+                    const words = part.split(' ');
+                    let current = '';
+                    for (const word of words) {
+                        if ((current + ' ' + word).trim().length > maxLen) {
+                            if (current) chunks.push(current.trim());
+                            current = word;
+                        } else {
+                            current = (current + ' ' + word).trim();
+                        }
+                    }
+                    if (current) chunks.push(current.trim());
+                }
+            }
+            return chunks;
+        }
+
+        function getStrictPersianVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa')) || null;
+        }
+
+        function handleLocalAudioFile(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            stopAudioAndSpeech();
+
+            if (localObjectUrl) {
+                try { URL.revokeObjectURL(localObjectUrl); } catch (e) {}
+                localObjectUrl = null;
+            }
+
+            localObjectUrl = URL.createObjectURL(file);
+            audioFallbackActive = false;
+
+            const nameEl = document.getElementById('local-audio-name');
+            if (nameEl) nameEl.textContent = file.name;
+
+            if (audioPlayer) {
+                audioPlayer.src = localObjectUrl;
+                audioPlayer.load();
+                isAudioPlaying = true;
+                updateAudioUI(true, 'در حال پخش فایل محلی');
+                audioPlayer.play().catch(() => {
+                    isAudioPlaying = false;
+                    updateAudioUI(false, 'خطا در پخش فایل محلی');
+                    showToast('امکان پخش فایل صوتی انتخاب‌شده وجود نداشت.', true);
+                });
+            }
+        }
+
+        function setupAudioEvents() {
+            audioPlayer = document.getElementById('ghazal-audio');
+            audioFallbackActive = false;
+            remoteTtsActive = false;
+            isAudioPlaying = false;
+            if (localObjectUrl) {
+                try { URL.revokeObjectURL(localObjectUrl); } catch (e) {}
+                localObjectUrl = null;
+            }
+            if (!audioPlayer) return;
+
+            audioPlayer.addEventListener('loadedmetadata', () => {
+                const durEl = document.getElementById('audio-duration');
+                if (durEl && Number.isFinite(audioPlayer.duration)) durEl.textContent = formatTimePersian(audioPlayer.duration);
+            });
+            audioPlayer.addEventListener('timeupdate', () => {
+                const curEl = document.getElementById('audio-current-time');
+                const seekBar = document.getElementById('audio-seek-bar');
+                if (curEl) curEl.textContent = formatTimePersian(audioPlayer.currentTime);
+                if (seekBar && audioPlayer.duration > 0) seekBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            });
+            audioPlayer.addEventListener('ended', () => {
+                if (remoteTtsActive) return;
+                isAudioPlaying = false;
+                updateAudioUI(false, 'پایان پخش');
+                const seekBar = document.getElementById('audio-seek-bar');
+                if (seekBar) seekBar.value = 0;
+            });
+            audioPlayer.addEventListener('error', () => {
+                if (!remoteTtsActive && isAudioPlaying) {
+                    isAudioPlaying = false;
+                    isSpeaking = false;
+                    updateAudioUI(false, 'خطا در دریافت فایل صوتی');
+                    showToast('پخش فایل صوتی گنجور ناموفق بود. اتصال اینترنت را بررسی کن.', true);
+                }
+            });
+            ganjoorRequestId += 1;
+            ganjoorAudioPromise = null;
+            ganjoorAudioUrl = null;
+            ganjoorAudioForNumber = null;
+            prepareGanjoorAudio(currentGhazal);
+        }
+
+        // دریافت فایل دکلمه از API رسمی گنجور؛ فایل صوتی روی سرور گنجور می‌ماند.
+        let ganjoorAudioPromise = null;
+        let ganjoorAudioUrl = null;
+        let ganjoorAudioForNumber = null;
+        let ganjoorRequestId = 0;
+
+        function normalizePoemText(value) {
+            return String(value || '')
+                .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[،؛.!؟…ـ]/g, ' ')
+                .replace(/\s+/g, ' ').trim();
+        }
+
+        async function prepareGanjoorAudio(ghazal) {
+            if (!ghazal || !audioPlayer) return null;
+            if (ganjoorAudioForNumber === ghazal.number && ganjoorAudioPromise) return ganjoorAudioPromise;
+
+            const requestId = ++ganjoorRequestId;
+            const playerForRequest = audioPlayer;
+            ganjoorAudioForNumber = ghazal.number;
+            ganjoorAudioUrl = null;
+            ganjoorAudioPromise = null;
+            updateAudioUI(false, 'در حال جستجوی صدای همین غزل…');
+
+            const task = (async () => {
+                try {
+                    const poemUrl = '/hafez/ghazal/sh' + encodeURIComponent(ghazal.number);
+                    const poemEndpoint = 'https://api.ganjoor.net/api/ganjoor/poem?url=' +
+                        encodeURIComponent(poemUrl) + '&recitations=false';
+                    const poemResponse = await fetch(poemEndpoint, { method: 'GET', mode: 'cors', cache: 'no-store' });
+                    if (!poemResponse.ok) throw new Error('Ganjoor poem API HTTP ' + poemResponse.status);
+                    const poem = await poemResponse.json();
+
+                    const returnedUrl = String(poem.fullUrl || poem.FullUrl || '').replace(/^\/+/, '');
+                    if (returnedUrl && returnedUrl !== poemUrl.replace(/^\/+/, '')) {
+                        throw new Error('Ganjoor returned a different poem URL: ' + returnedUrl);
+                    }
+                    const poemId = poem.id || poem.Id;
+                    if (!poemId) throw new Error('Ganjoor poem ID missing');
+
+                    // دریافت خوانش‌ها فقط با شناسه همان شعر؛ از انتخاب صوت عمومی یا تصادفی جلوگیری می‌شود.
+                    const recResponse = await fetch(
+                        'https://api.ganjoor.net/api/ganjoor/poem/' + encodeURIComponent(poemId) + '/recitations',
+                        { method: 'GET', mode: 'cors', cache: 'no-store' }
+                    );
+                    if (!recResponse.ok) throw new Error('Ganjoor recitations API HTTP ' + recResponse.status);
+                    const recData = await recResponse.json();
+                    let recitations = Array.isArray(recData) ? recData :
+                        (recData.items || recData.Items || recData.recitations || recData.Recitations || []);
+                    if (!Array.isArray(recitations)) recitations = [];
+
+                    const exactRecitations = recitations.filter(item => {
+                        if (!item) return false;
+                        const linkedPoemId = item.poemId ?? item.PoemId;
+                        const linkedPoemUrl = item.poemFullUrl || item.PoemFullUrl || item.fullUrl || item.FullUrl;
+                        if (linkedPoemId == null || Number(linkedPoemId) !== Number(poemId)) return false;
+                        if (!linkedPoemUrl || String(linkedPoemUrl).replace(/^\/+/, '') !== poemUrl.replace(/^\/+/, '')) return false;
+                        return true;
+                    });
+
+                    // Only play a recording explicitly marked by Ganjoor as synchronized with this poem.
+                    const verifiedRecitations = exactRecitations.filter(item =>
+                        item.inSyncWithText === true || item.InSyncWithText === true
+                    ).sort((a, b) => Number(a.audioOrder ?? a.AudioOrder ?? 999) - Number(b.audioOrder ?? b.AudioOrder ?? 999));
+
+                    const rec = verifiedRecitations.find(item => item.mp3Url || item.Mp3Url || item.id || item.Id);
+                    if (requestId !== ganjoorRequestId || !currentGhazal || currentGhazal.number !== ghazal.number) return null;
+
+                    if (!rec) {
+                        updateAudioUI(false, 'برای این غزل فایل صوتیِ تأییدشده و منطبق با متن در گنجور پیدا نشد');
+                        return null;
+                    }
+
+                    const recId = rec.id || rec.Id;
+                    let audioUrl = rec.mp3Url || rec.Mp3Url;
+                    if (!audioUrl && recId) audioUrl = 'https://api.ganjoor.net/api/audio/file/' + encodeURIComponent(recId) + '.mp3';
+                    if (!audioUrl) throw new Error('Ganjoor MP3 URL missing');
+
+                    ganjoorAudioUrl = new URL(audioUrl, 'https://api.ganjoor.net/').href;
+                    playerForRequest.src = ganjoorAudioUrl;
+                    playerForRequest.load();
+                    updateAudioUI(false, 'صدای همین غزل آماده پخش است');
+                    return ganjoorAudioUrl;
+                } catch (error) {
+                    if (requestId !== ganjoorRequestId) return null;
+                    console.warn('Ganjoor exact poem audio lookup failed:', error);
+                    updateAudioUI(false, 'صدای این غزل پیدا نشد');
+                    showToast('صدای تأییدشده و منطبق با متن این غزل پیدا نشد یا سرویس گنجور پاسخ نداد.', true);
+                    return null;
+                }
+            })();
+
+            ganjoorAudioPromise = task;
+            return task;
+        }
+
+        function toggleAudioPlayback() {
+            if (!currentGhazal || !audioPlayer) return;
+            if (!audioPlayer.paused) {
+                audioPlayer.pause();
+                isAudioPlaying = false;
+                isSpeaking = false;
+                updateAudioUI(false, 'پخش متوقف شد');
+                return;
+            }
+            if (!ganjoorAudioUrl) {
+                updateAudioUI(false, 'در حال جستجوی صدای گنجور…');
+                if (!ganjoorAudioPromise) prepareGanjoorAudio(currentGhazal);
+                showToast('در حال پیدا کردن فایل صوتی گنجور؛ چند لحظه بعد دوباره پخش را بزن.');
+                return;
+            }
+            audioPlayer.play().then(() => {
+                isAudioPlaying = true;
+                isSpeaking = true;
+                updateAudioUI(true, 'در حال پخش از گنجور');
+            }).catch(error => {
+                isAudioPlaying = false;
+                isSpeaking = false;
+                updateAudioUI(false, 'شروع پخش ناموفق بود');
+                showToast('گوشی یا اتصال اینترنت اجازه پخش این فایل را نداد.', true);
+                console.warn('Ganjoor MP3 playback failed:', error);
+            });
+        }
+
+        function fallbackToSpeech() {
+            audioFallbackActive = true;
+            isAudioPlaying = false;
+            updateAudioUI(false, 'فایل صوتی در دسترس نیست');
+            showToast('فایل صوتی این غزل در دسترس نیست.', true);
+        }
+
+        function seekAudio(value) {
+            if (!audioPlayer || isNaN(audioPlayer.duration) || audioPlayer.duration === 0) return;
+            audioPlayer.currentTime = (value / 100) * audioPlayer.duration;
+        }
+
+        function formatTimePersian(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return toPersianDigits(`${mins}:${secs < 10 ? '0' : ''}${secs}`);
+        }
+
+        function updateAudioUI(playing, badgeText) {
+            const playIcon = document.getElementById('audio-play-icon');
+            const pauseIcon = document.getElementById('audio-pause-icon');
+            const badgeEl = document.getElementById('audio-source-badge');
+
+            if (playIcon && pauseIcon) {
+                playIcon.classList.toggle('hidden', playing);
+                pauseIcon.classList.toggle('hidden', !playing);
+            }
+            if (badgeEl && badgeText) {
+                badgeEl.textContent = badgeText;
+            }
+        }
+
+        function startSpeechForText(text, activeLabel) {
+            const cleanedText = String(text || '').trim();
+            if (!cleanedText || !audioPlayer) {
+                showToast('متن یا پخش‌کننده صوتی در دسترس نیست.', true);
+                return;
+            }
+            const chunks = splitTextIntoChunks(cleanedText, 150);
+            if (!chunks.length) return;
+
+            speechSessionId += 1;
+            const sessionId = speechSessionId;
+            speechQueue = chunks.slice();
+            isSpeaking = true;
+            isAudioPlaying = true;
+            remoteTtsActive = true;
+            updateAudioUI(true, activeLabel);
+            audioPlayer.pause();
+            audioPlayer.onended = () => {
+                if (sessionId !== speechSessionId || !isSpeaking) return;
+                if (!speechQueue.length) {
+                    isSpeaking = false;
+                    isAudioPlaying = false;
+                    remoteTtsActive = false;
+                    updateAudioUI(false, 'پایان خواندن غزل');
+                    return;
+                }
+                playNextRemoteTtsChunk(sessionId);
+            };
+            audioPlayer.onerror = () => {
+                if (sessionId !== speechSessionId) return;
+                isSpeaking = false;
+                isAudioPlaying = false;
+                remoteTtsActive = false;
+                speechQueue = [];
+                updateAudioUI(false, 'خطا در دریافت صدای آنلاین');
+                showToast('دریافت صدای آنلاین ناموفق بود؛ اتصال اینترنت یا دسترسی به سرویس صوتی را بررسی کن.', true);
+            };
+            playNextRemoteTtsChunk(sessionId);
+        }
+
+        function playNextRemoteTtsChunk(sessionId) {
+            if (sessionId !== speechSessionId || !isSpeaking || !audioPlayer) return;
+            const chunk = speechQueue.shift();
+            if (!chunk) {
+                isSpeaking = false;
+                isAudioPlaying = false;
+                remoteTtsActive = false;
+                updateAudioUI(false, 'پایان خواندن غزل');
+                return;
+            }
+            const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fa&q=' + encodeURIComponent(chunk);
+            audioPlayer.pause();
+            audioPlayer.src = url;
+            // در WebView اندروید، فراخوانی load() پیش از play ممکن است مجوز پخش ناشی از لمس کاربر را از بین ببرد.
+            // بنابراین play را مستقیماً پس از تنظیم src اجرا می‌کنیم.
+            let playResult;
+            try {
+                playResult = audioPlayer.play();
+            } catch (error) {
+                isSpeaking = false;
+                isAudioPlaying = false;
+                remoteTtsActive = false;
+                speechQueue = [];
+                updateAudioUI(false, 'شروع پخش ناموفق بود');
+                showToast('پخش صدا شروع نشد. اتصال اینترنت یا دسترسی صوتی را بررسی کن.', true);
+                return;
+            }
+            if (playResult && typeof playResult.catch === 'function') {
+                playResult.catch((error) => {
+                    if (sessionId !== speechSessionId) return;
+                    isSpeaking = false;
+                    isAudioPlaying = false;
+                    remoteTtsActive = false;
+                    speechQueue = [];
+                    updateAudioUI(false, 'پخش آنلاین ناموفق بود');
+                    showToast('پخش صدا انجام نشد؛ احتمالاً سرویس صوتی از این اتصال در دسترس نیست.', true);
+                    console.warn('Hafez audio playback failed:', error);
+                });
+            }
+        }
+
+        function stopAudioAndSpeech() {
+            speechSessionId += 1;
+            speechQueue = [];
+            remoteTtsActive = false;
+            isSpeaking = false;
+            if (audioPlayer) {
+                try {
+                    audioPlayer.pause();
+                    audioPlayer.removeAttribute('src');
+                    audioPlayer.load();
+                    audioPlayer.currentTime = 0;
+                    audioPlayer.onended = null;
+                    audioPlayer.onerror = null;
+                } catch (e) {}
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            isAudioPlaying = false;
+            isSpeaking = false;
+            updateAudioUI(false, 'آماده پخش');
+        }
+
+        let divanCurrentPage = 1;
+        const DIVAN_PAGE_SIZE = 15;
+        let divanFilteredList = null;
+
+        function renderDivanList(list) {
+            const grid = document.getElementById('divan-grid');
+            const noResults = document.getElementById('no-results');
+            const pagination = document.getElementById('divan-pagination');
+            const source = Array.isArray(list) ? list : [];
+            divanFilteredList = source;
+
+            if (!grid || !pagination || !noResults) {
+                console.error('Divan UI elements are missing');
+                return;
+            }
+            if (!source.length) {
+                grid.innerHTML = '';
+                pagination.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            const pageCount = Math.max(1, Math.ceil(source.length / DIVAN_PAGE_SIZE));
+            divanCurrentPage = Math.min(Math.max(1, divanCurrentPage), pageCount);
+            const start = (divanCurrentPage - 1) * DIVAN_PAGE_SIZE;
+            const visible = source.slice(start, start + DIVAN_PAGE_SIZE);
+            grid.innerHTML = visible.map(g => createGhazalCardHTML(g)).join('');
+
+            if (pagination) {
+                const buttonClass = 'min-w-9 h-9 px-3 rounded-xl border border-gold/40 text-xs font-bold transition-colors';
+                let html = '';
+                html += '<button type="button" class="' + buttonClass + ' ' + (divanCurrentPage === 1 ? 'opacity-40' : 'hover:bg-gold/15') + '" ' +
+                    (divanCurrentPage === 1 ? 'disabled' : 'onclick="changeDivanPage(' + (divanCurrentPage - 1) + ')"') + '>قبلی</button>';
+                const first = Math.max(1, divanCurrentPage - 2);
+                const last = Math.min(pageCount, first + 4);
+                for (let p = first; p <= last; p++) {
+                    html += '<button type="button" class="' + buttonClass + ' ' +
+                        (p === divanCurrentPage ? 'bg-lapis text-white dark:bg-gold dark:text-lapis' : 'hover:bg-gold/15') +
+                        '" onclick="changeDivanPage(' + p + ')">' + toPersianDigits(p) + '</button>';
+                }
+                html += '<button type="button" class="' + buttonClass + ' ' + (divanCurrentPage === pageCount ? 'opacity-40' : 'hover:bg-gold/15') + '" ' +
+                    (divanCurrentPage === pageCount ? 'disabled' : 'onclick="changeDivanPage(' + (divanCurrentPage + 1) + ')"') + '>بعدی</button>';
+                html += '<span class="w-full text-center text-[11px] text-lapis/65 dark:text-parchment/65 mt-1">' +
+                    'نمایش ' + toPersianDigits(start + 1) + ' تا ' + toPersianDigits(Math.min(start + DIVAN_PAGE_SIZE, source.length)) +
+                    ' از ' + toPersianDigits(source.length) + ' غزل</span>';
+                pagination.innerHTML = html;
+            }
+        }
+
+        function changeDivanPage(page) {
+            divanCurrentPage = page;
+            renderDivanList(divanFilteredList || DIVAN_GHAZALS);
+            const section = document.getElementById('view-divan');
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function createGhazalCardHTML(g) {
+            const isBookmarked = bookmarks.includes(g.number);
+            return `
+                <article onclick="openGhazalByNumber(${g.number})" class="group cursor-pointer tazhib-border bg-parchment-card dark:bg-lapis rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-lapis/10 dark:bg-gold/20 text-lapis dark:text-gold-light text-[11px] font-bold">
+                                غزل ${toPersianDigits(g.number)}
+                            </span>
+                            ${isBookmarked ? '<span class="text-gold text-sm" title="نشان‌شده">★</span>' : ''}
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-lapis-dark dark:text-parchment group-hover:text-turquoise dark:group-hover:text-gold-light transition-colors mb-1.5 leading-relaxed">
+                            ${escapeHtml(g.matla || g.title || ('غزل شماره ' + g.number))}${g.verses ? ' ...' : ''}
+                        </h3>
+                        <p class="text-xs text-lapis/70 dark:text-parchment/70 line-clamp-2 leading-relaxed">
+                            ${escapeHtml(g.interpretation || 'برای خواندن متن کامل، غزل را انتخاب کن.')}
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-gold/15 flex items-center justify-between text-[11px] font-bold text-turquoise dark:text-turquoise-light">
+                        <span>مشاهده غزل و تفسیر</span>
+                        <span class="group-hover:-translate-x-1 transition-transform">←</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function normalizePoemSummary(value) {
+            return String(value || '')
+                .replace(/^\s*(?:هوش مصنوعی\s*[:：]\s*)/u, '')
+                .replace(/\r/g, '')
+                .replace(/[ \t]+\n/g, '\n')
+                .trim() || 'برای این غزل هنوز خلاصه و برداشت اختصاصی ثبت نشده است.';
+        }
+
+        async function openGhazalByNumber(num, isFalMode = false) {
+            const number = Number(num);
+            const saved = HAFEZ_GHAZALS.find(g => g.number === number);
+            if (saved) {
+                showPoem(saved, isFalMode);
+                return;
+            }
+
+            const cached = divanPoemCache.get(number);
+            if (cached) {
+                showPoem(cached, isFalMode);
+                return;
+            }
+
+            const status = document.getElementById('divan-status');
+            if (status) status.textContent = 'در حال دریافت متن غزل ' + toPersianDigits(number) + '...';
+            const slug = 'sh' + number + '.json';
+            const urls = [
+                'https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/poets/hafez/ghazal/' + slug,
+                'https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/poets/hafez/ghazal/' + slug,
+                'https://api.ganjoor.net/api/ganjoor/poem?url=%2Fhafez%2Fghazal%2Fsh' + number + '&verseDetails=true'
+            ];
+
+            try {
+                let data = null;
+                let lastError = null;
+                for (const url of urls) {
+                    try {
+                        const response = await fetch(url, { cache: 'force-cache' });
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        data = await response.json();
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                    }
+                }
+                // If offline, use the last successfully fetched public poem immediately.
+                if (!data) data = await readCachedHafezPoem(number);
+                if (!data) throw lastError || new Error('Poem data unavailable');
+                await saveCachedHafezPoem(number, data);
+
+                const sections = data.Sections || data.sections || [];
+                const section = sections.find(x => (x.SectionType || x.sectionType) === 'WholePoem') || sections[0];
+                const verses = plainTextToVerses(
+                    section?.PlainText || section?.plainText || data.PlainText || data.plainText || ''
+                );
+                if (!verses.length) throw new Error('Poem text is empty');
+
+                const base = DIVAN_GHAZALS.find(g => g.number === number) || {};
+                const ghazal = {
+                    ...base,
+                    number,
+                    title: data.Title || base.title || ('غزل شماره ' + number),
+                    fullUrl: data.FullUrl || base.fullUrl,
+                    matla: verses[0][0],
+                    verses,
+                    interpretation: normalizePoemSummary(data.PoemSummary || data.poemSummary || data.Summary || data.summary || '')
+                };
+                divanPoemCache.set(number, ghazal);
+                if (status) status.textContent = 'تمام ۴۹۵ غزل در فهرست موجود است؛ متن غزل‌های انتخابی جداگانه دریافت می‌شود.';
+                showPoem(ghazal, isFalMode);
+            } catch (error) {
+                console.error('Could not load Hafez poem ' + number, error);
+                if (status) status.textContent = 'متن این غزل دریافت نشد؛ اتصال اینترنت را بررسی کن.';
+                showToast('دریافت متن غزل ممکن نشد. دوباره امتحان کن.', true);
+            }
+        }
+
+        function filterDivan() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            divanCurrentPage = 1;
+            if (!query) {
+                renderDivanList(DIVAN_GHAZALS);
+                return;
+            }
+            const filtered = DIVAN_GHAZALS.filter(g => {
+                const inNumber = String(g.number).includes(query) || toPersianDigits(g.number).includes(query);
+                const inMatla = String(g.matla || '').toLowerCase().includes(query) || String(g.title || '').toLowerCase().includes(query);
+                const inInterp = String(g.interpretation || '').toLowerCase().includes(query);
+                const inVerses = (g.verses || []).some(([h1, h2]) =>
+                    String(h1 || '').toLowerCase().includes(query) || String(h2 || '').toLowerCase().includes(query));
+                return inNumber || inMatla || inInterp || inVerses;
+            });
+            renderDivanList(filtered);
+        }
+
+        function toggleBookmark(num) {
+            const idx = bookmarks.indexOf(num);
+            if (idx > -1) {
+                bookmarks.splice(idx, 1);
+                showToast('از نشان‌شده‌ها حذف شد.');
+            } else {
+                bookmarks.push(num);
+                showToast('به نشان‌شده‌ها افزوده شد.');
+            }
+            try {
+                localStorage.setItem('hafez_bookmarks', JSON.stringify(bookmarks));
+            } catch (e) {}
+            updateBookmarkCount();
+
+            if (currentGhazal && currentGhazal.number === num) {
+                showPoem(currentGhazal, false);
+            }
+            renderDivanList(DIVAN_GHAZALS);
+            renderBookmarksList();
+        }
+
+        function updateBookmarkCount() {
+            const el = document.getElementById('bookmark-count');
+            if (el) el.textContent = toPersianDigits(bookmarks.length);
+        }
+
+        function renderBookmarksList() {
+            const grid = document.getElementById('bookmarks-grid');
+            const empty = document.getElementById('empty-bookmarks');
+            const all = [...DIVAN_GHAZALS, ...HAFEZ_GHAZALS];
+            const unique = new Map(all.map(g => [g.number, g]));
+            const list = [...unique.values()].filter(g => bookmarks.includes(g.number));
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = list.map(g => createGhazalCardHTML(g)).join('');
+            }
+        }
+
+        function copyPoem() {
+            if (!currentGhazal) return;
+            const versesText = currentGhazal.verses.map(([h1, h2]) => `${h1}\n${h2}`).join('\n\n');
+            const copyContent = `فال حافظ - غزل شماره ${currentGhazal.number}\n\n${versesText}\n\nتفسیر و تعبیر فال:\n${currentGhazal.interpretation}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = copyContent;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('متن شعر و تفسیر با موفقیت کپی شد!');
+            } catch (err) {
+                showToast('امکان کپی کردن وجود نداشت.', true);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function toPersianDigits(num) {
+            const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return String(num).replace(/\d/g, d => persianDigits[d]);
+        }
+
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.textContent = isWarning ? '⚠' : '✦';
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+    
+        // مدیریت استاندارد دکمه Back اندروید برای تب‌ها و صفحه جزئیات غزل
+        (function installHafezBackNavigation() {
+            if (window.__hafezBackNavigationInstalled) return;
+            window.__hafezBackNavigationInstalled = true;
+            try { history.replaceState({ hafezNav: true, type: 'base', tab: 'fal' }, '', location.href); } catch (e) {}
+            const originalSwitchTab = window.switchTab;
+            const originalShowPoem = window.showPoem;
+            const originalResetToNiyat = window.resetToNiyat;
+            let handlingPop = false;
+
+            window.switchTab = function(tab) {
+                if (!handlingPop && ['fal', 'divan', 'bookmarks'].includes(tab) && tab !== currentTab) {
+                    try { history.pushState({ hafezNav: true, type: 'tab', tab }, '', location.href); } catch (e) {}
+                }
+                return originalSwitchTab.apply(this, arguments);
+            };
+            window.showPoem = function(ghazal, isFalMode = false) {
+                if (!handlingPop && ghazal) {
+                    try { history.pushState({ hafezNav: true, type: 'poem', tab: currentTab || 'fal', number: Number(ghazal.number), isFalMode: !!isFalMode }, '', location.href); } catch (e) {}
+                }
+                return originalShowPoem.apply(this, arguments);
+            };
+            window.resetToNiyat = function() {
+                if (!handlingPop) {
+                    try { history.pushState({ hafezNav: true, type: 'tab', tab: 'fal' }, '', location.href); } catch (e) {}
+                }
+                return originalResetToNiyat.apply(this, arguments);
+            };
+            // Bridge Android hardware Back requests from the parent Library WebView.
+            window.addEventListener('message', function(event) {
+                if (!event.data || event.data.type !== 'LIBRARY_ANDROID_BACK') return;
+                try {
+                    if (history.state && history.state.hafezNav) history.back();
+                    else if (currentTab && currentTab !== 'fal') originalSwitchTab('fal');
+                    else originalResetToNiyat();
+                } catch (e) { try { originalResetToNiyat(); } catch (_) {} }
+                try { window.parent.postMessage({ type: 'LIBRARY_ANDROID_BACK_HANDLED' }, '*'); } catch (e) {}
+            }, false);
+            window.addEventListener('popstate', function(event) {
+                const state = event.state;
+                if (!state || !state.hafezNav) return;
+                handlingPop = true;
+                try {
+                    if (state.type === 'poem') {
+                        const number = Number(state.number);
+                        const poem = HAFEZ_GHAZALS.find(x => Number(x.number) === number)
+                            || divanPoemCache.get(number)
+                            || DIVAN_GHAZALS.find(x => Number(x.number) === number);
+                        if (poem) originalShowPoem(poem, !!state.isFalMode);
+                        else originalResetToNiyat();
+                    } else if (state.type === 'tab') {
+                        if (state.tab === 'fal') originalResetToNiyat();
+                        originalSwitchTab(state.tab || 'fal');
+                    } else {
+                        originalResetToNiyat();
+                        originalSwitchTab('fal');
+                    }
+                } finally { handlingPop = false; }
+            }, false);
+        })();
+</script>
+</body>
+</html>
