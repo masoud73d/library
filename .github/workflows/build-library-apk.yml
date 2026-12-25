@@ -199,7 +199,7 @@ jobs:
             [sang-shenasi]=7383486e09f9786edba6850b80c8f922d6f8c2c7
             [physics-and-electronic]=03704e8bc936e04cbf428ff3977f782183ba86ca
             [katibe]=52ae1d0a1d137c29f01e1c07cf3477a6f691c31b
-            [flashlight-dic]=f67b989e245e40072585d2c449df738daeaa440e
+            [flashlight-dic]=0147fdb9215ed65c5a81c0e1f4fe10d76d79d3b1
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
             [notebook-]=0be3540318e246ee86e8b299043ae1835e4f1576
@@ -963,11 +963,11 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Library ${VERSION}" \
-            --notes "بهبود وضوح ارسال کد مورس با چراغ‌قوه؛ مدت خط چهار برابر نقطه و مکث داخل حرف کمی بیشتر شد."
+            --notes "بهبود وضوح ارسال کد مورس با چراغ‌قوه؛ مدت خط چهار برابر نقطه و مکث بین علامت‌های یک حرف ۳۵۰ میلی‌ثانیه شد."
 
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
           UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"بهبود وضوح ارسال کد مورس با چراغ‌قوه؛ مدت خط چهار برابر نقطه و مکث داخل حرف کمی بیشتر شد.",updatedAt:$date}')"
+          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"بهبود وضوح ارسال کد مورس با چراغ‌قوه؛ مدت خط چهار برابر نقطه و مکث بین علامت‌های یک حرف ۳۵۰ میلی‌ثانیه شد.",updatedAt:$date}')"
           CONTENT="$(printf '%s' "$JSON" | base64 -w 0)"
           FILE_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/contents/update.json" --jq '.sha')"
 
