@@ -1031,6 +1031,25 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   line-height: 2;
   overflow-y: auto;
 }
+
+/* پنجره به‌روزرسانی روی همان صفحه اول و فقط به اندازه محتوای واقعی نمایش داده شود. */
+#updateOverlay {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#updateOverlay > .dialog {
+  width: min(100%, 560px);
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 32px);
+  flex: 0 1 auto;
+  align-self: center;
+}
+#updateOverlay .update-content {
+  flex: 0 1 auto;
+  overflow-y: auto;
+}
 .update-version {
   color: #f5d293;
   font-weight: bold;
