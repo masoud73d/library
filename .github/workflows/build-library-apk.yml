@@ -184,7 +184,7 @@ jobs:
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
-            [notebook-]=8b7db66db019796d2de85f0fadf9eb99ca65b467
+            [notebook-]=e0a86ed6c9170b6ec23f42fffc0bf0e7b48495bc
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -809,6 +809,7 @@ jobs:
           echo "All 31 tool entry points verified."
           test -s "$ROOT/tools/notebook-/index.html"
           grep -q 'id="noteTextarea"' "$ROOT/tools/notebook-/index.html"
+          grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/notebook-/index.html"
                     test -s "$ROOT/tools/internet/index.html"
           grep -q "بررسی امنیت و اعتبار وب‌سایت" "$ROOT/tools/internet/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/internet/index.html"
