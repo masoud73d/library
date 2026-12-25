@@ -94,6 +94,14 @@ jobs:
           grep -q '"flashlight-dic"' index.html
           grep -q '"music-academy"' index.html
           grep -q '"qotb-nama"' index.html
+          grep -q '"kasb-o-kar"' index.html
+          grep -q '"earth-"' index.html
+          grep -q '"hafez"' index.html
+          grep -q 'library-hafez-poems-v1' tools/hafez/index.html
+          grep -q 'navigator.storage' tools/kasb-o-kar/index.html
+          test -s tools/earth-/index.html
+          test -s tools/hafez/divan-list.json
+          python3 -c 'import json; from pathlib import Path; x=json.loads(Path("tools/hafez/divan-list.json").read_text(encoding="utf-8")); assert len(x)==495, f"Expected 495 ghazals, got {len(x)}"'
           grep -q 'RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
           grep -q 'RESOURCE_AUDIO_CAPTURE' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -Fq 'localTools[index] + "/index.html"' index.html
@@ -959,7 +967,7 @@ jobs:
 
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
           UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"افزوده‌شدن قطب‌نما و قبله‌نمای آفلاین به کتابخانه دوم؛ بسته‌بندی نسخه اصلاح‌شده برای اندروید.",updatedAt:$date}')"
+          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"یکپارچه‌سازی کسب‌یار، زمین‌شناسی سه‌بعدی و حافظ در پروژه واحد؛ ذخیره پایدار متن غزل‌های دریافت‌شده و بسته‌بندی دارایی‌های زمین‌شناسی برای استفاده آفلاین.",updatedAt:$date}')"
           CONTENT="$(printf '%s' "$JSON" | base64 -w 0)"
           FILE_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/contents/update.json" --jq '.sha')"
 
