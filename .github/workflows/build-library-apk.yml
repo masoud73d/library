@@ -809,12 +809,12 @@ jobs:
           for slug in "${!TOOLS[@]}"; do
             test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing tool entry point: $slug"; exit 1; }
           done
-          echo "All 32 tool entry points verified."
+          echo "All 34 tool entry points verified."
           test -s "$ROOT/tools/notebook-/index.html"
           grep -q 'id="noteTextarea"' "$ROOT/tools/notebook-/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/notebook-/index.html"
           test -s "$ROOT/tools/qotb-nama/index.html"
-          grep -q "function qibla" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "const qibla=" "$ROOT/tools/qotb-nama/index.html"
           grep -q "navigator.geolocation.getCurrentPosition" "$ROOT/tools/qotb-nama/index.html"
           grep -q "navigator.mediaDevices" "$ROOT/tools/qotb-nama/index.html"
                     test -s "$ROOT/tools/internet/index.html"
@@ -932,7 +932,7 @@ jobs:
 
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
           UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"بازبینی و بازنویسی دستورهای آشپزی؛ حذف عنوان منبع عکس از صفحه دستور غذاها.",updatedAt:$date}')"
+          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"افزوده‌شدن قطب‌نما و قبله‌نمای آفلاین به کتابخانه دوم؛ بسته‌بندی نسخه اصلاح‌شده برای اندروید.",updatedAt:$date}')"
           CONTENT="$(printf '%s' "$JSON" | base64 -w 0)"
           FILE_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/contents/update.json" --jq '.sha')"
 
