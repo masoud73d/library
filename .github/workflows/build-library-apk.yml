@@ -93,6 +93,7 @@ jobs:
           grep -q 'if (window.AndroidApp && index >= 0 && index < 38)' index.html
           grep -q '"flashlight-dic"' index.html
           grep -q '"music-academy"' index.html
+          grep -q '"qotb-nama"' index.html
           grep -q 'RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
           grep -q 'RESOURCE_AUDIO_CAPTURE' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -Fq 'localTools[index] + "/index.html"' index.html
@@ -185,6 +186,7 @@ jobs:
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
             [notebook-]=0be3540318e246ee86e8b299043ae1835e4f1576
+            [qotb-nama]=fb8f7d67eee8b9615cc2dcf95c938bd92ea284a5
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -220,6 +222,7 @@ jobs:
             [coding-]=coding-
             [internet]=internet
             [notebook-]=notebook-
+            [qotb-nama]=qotb-nama
           )
           for slug in "${!TOOLS[@]}"; do
             mkdir -p "$ROOT/tools/$slug"
@@ -806,10 +809,14 @@ jobs:
           for slug in "${!TOOLS[@]}"; do
             test -s "$ROOT/tools/$slug/index.html" || { echo "::error::Missing tool entry point: $slug"; exit 1; }
           done
-          echo "All 31 tool entry points verified."
+          echo "All 32 tool entry points verified."
           test -s "$ROOT/tools/notebook-/index.html"
           grep -q 'id="noteTextarea"' "$ROOT/tools/notebook-/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/notebook-/index.html"
+          test -s "$ROOT/tools/qotb-nama/index.html"
+          grep -q "function qibla" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "navigator.geolocation.getCurrentPosition" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "navigator.mediaDevices" "$ROOT/tools/qotb-nama/index.html"
                     test -s "$ROOT/tools/internet/index.html"
           grep -q "بررسی امنیت و اعتبار وب‌سایت" "$ROOT/tools/internet/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/internet/index.html"
