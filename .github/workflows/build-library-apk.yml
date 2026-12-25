@@ -94,6 +94,14 @@ jobs:
           grep -q '"flashlight-dic"' index.html
           grep -q '"music-academy"' index.html
           grep -q '"qotb-nama"' index.html
+          grep -q '"kasb-o-kar"' index.html
+          grep -q '"earth-"' index.html
+          grep -q '"hafez"' index.html
+          grep -q 'library-hafez-poems-v1' tools/hafez/index.html
+          grep -q 'navigator.storage' tools/kasb-o-kar/index.html
+          test -s tools/earth-/index.html
+          test -s tools/hafez/divan-list.json
+          python3 -c 'import json; from pathlib import Path; x=json.loads(Path("tools/hafez/divan-list.json").read_text(encoding="utf-8")); assert len(x)==495, f"Expected 495 ghazals, got {len(x)}"'
           grep -q 'RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
           grep -q 'RESOURCE_AUDIO_CAPTURE' android/app/src/main/java/com/masoud/library/MainActivity.java
           grep -Fq 'localTools[index] + "/index.html"' index.html
@@ -137,6 +145,15 @@ jobs:
           cp second-library-image.webp "$ROOT/second-library-image.webp"
           test -s "$ROOT/second-library-image.webp" || { echo "::error::Missing full-resolution second library image"; exit 1; }
           cp update.json "$ROOT/update.json"
+          # The three remaining hosted books now live in this repository as part of the
+          # single Library project; copy the same source into the Android offline package.
+          for slug in kasb-o-kar earth- hafez; do
+            mkdir -p "$ROOT/tools/$slug"
+            cp -R "tools/$slug/." "$ROOT/tools/$slug/"
+          done
+          # Keep the 495-entry Hafez index bundled so its complete catalogue opens offline.
+          test -s "$ROOT/tools/hafez/divan-list.json"
+          python3 -c 'import json; from pathlib import Path; x=json.loads(Path("android/app/src/main/assets/offline/tools/hafez/divan-list.json").read_text(encoding="utf-8")); assert len(x)==495, f"Expected 495 ghazals, got {len(x)}"'
           # Sync the latest cooking app and its verified local dish-photo cache from its source repository.
           test -s cooking-source/index.html
           test -d cooking-source/images/dishes
@@ -271,6 +288,19 @@ jobs:
           # remains styled when the tool is opened from the APK without network access.
           curl -fLsS "https://cdn.tailwindcss.com" -o "$ROOT/vendor/tailwindcss.js"
           test -s "$ROOT/vendor/tailwindcss.js"
+          # Bundle Earth Explorer's exact Three.js runtime and planet textures for offline use.
+          mkdir -p "$ROOT/tools/earth-/vendor" "$ROOT/tools/earth-/assets"
+          curl -fLsS "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" -o "$ROOT/tools/earth-/vendor/three.module.js"
+          curl -fLsS "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg" -o "$ROOT/tools/earth-/assets/earth_atmos_2048.jpg"
+          curl -fLsS "https://threejs.org/examples/textures/planets/earth_clouds_1024.png" -o "$ROOT/tools/earth-/assets/earth_clouds_1024.png"
+          test -s "$ROOT/tools/earth-/vendor/three.module.js"
+          test -s "$ROOT/tools/earth-/assets/earth_atmos_2048.jpg"
+          test -s "$ROOT/tools/earth-/assets/earth_clouds_1024.png"
+          sed -i 's|https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js|./vendor/three.module.js|g' "$ROOT/tools/earth-/index.html"
+          sed -i 's|https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg|./assets/earth_atmos_2048.jpg|g' "$ROOT/tools/earth-/index.html"
+          sed -i 's|https://threejs.org/examples/textures/planets/earth_clouds_1024.png|./assets/earth_clouds_1024.png|g' "$ROOT/tools/earth-/index.html"
+          # Tailwind is bundled once and reused by Hafez instead of depending on its CDN.
+          sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/hafez/index.html"
           sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/flashlight-dic/index.html"
           test -s "$ROOT/tools/flashlight-dic/index.html"
           # The online page loads Vazirmatn from Google Fonts; remove the remote import in the offline APK copy.
@@ -937,7 +967,7 @@ jobs:
 
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
           UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"افزوده‌شدن قطب‌نما و قبله‌نمای آفلاین به کتابخانه دوم؛ بسته‌بندی نسخه اصلاح‌شده برای اندروید.",updatedAt:$date}')"
+          JSON="$(jq -n --arg version "$VERSION" --arg url "$DOWNLOAD_URL" --arg date "$UPDATED_AT" '{version:$version,published:true,downloadUrl:$url,releaseNotes:"یکپارچه‌سازی کسب‌یار، زمین‌شناسی سه‌بعدی و حافظ در پروژه واحد؛ ذخیره پایدار متن غزل‌های دریافت‌شده و بسته‌بندی دارایی‌های زمین‌شناسی برای استفاده آفلاین.",updatedAt:$date}')"
           CONTENT="$(printf '%s' "$JSON" | base64 -w 0)"
           FILE_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/contents/update.json" --jq '.sha')"
 
