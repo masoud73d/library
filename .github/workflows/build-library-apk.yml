@@ -100,6 +100,7 @@ jobs:
           grep -q '"ashpazi"' index.html
           grep -q 'child.__libraryHandleAndroidBack' "$JAVA"
           grep -q 'window.__libraryHandleAndroidBack' ashpazi/index.html
+          echo "Notebook project is included in the 38-book Android library."
           echo "WebView trust-boundary checks passed."
 
       - name: Prepare persistent APK signing key
