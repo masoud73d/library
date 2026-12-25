@@ -507,6 +507,40 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   .second-library-book{font-size:11px;gap:1px;padding:3px 1px}
   .second-library-book .book-emblem{font-size:21px}
 }
+/* دفترچه یادداشت: جلد اختصاصی با نماد دفتر سیمی و قلم؛ نماد بالا و عنوان کاملاً جدا و داخل محدوده جلد */
+.second-library-book.notebook-book{
+  left:60.1%;top:58.0%;width:13.5%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.notebook-book .book-emblem{
+  position:absolute;top:2px;left:calc(50% + 2px);right:auto;
+  transform:translateX(-50%);
+  display:block;width:31px;height:31px;min-width:31px;min-height:31px;
+  margin:0;padding:0;overflow:hidden;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.second-library-book.notebook-book .notebook-icon{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+}
+.second-library-book.notebook-book .book-title{
+  position:absolute;top:35px;left:2px;right:2px;
+  width:auto;height:17px;max-width:none;max-height:none;
+  display:flex;align-items:flex-start;justify-content:center;
+  margin:0;padding:0;
+  font-size:12px;line-height:15px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+  .second-library-book.notebook-book .book-emblem{
+    top:2px;width:28px;height:28px;min-width:28px;min-height:28px;
+  }
+  .second-library-book.notebook-book .book-title{
+    top:32px;font-size:11px;line-height:14px;
+  }
+}
+
 /* نت‌بان: نماد کره زمین و سپر؛ نماد بالا و عنوان کوتاه زیر آن، بدون قاب اضافه */
 .second-library-book.netban{
   left:43.1%;top:58.0%;width:14.85%;height:8.7%;
@@ -1584,6 +1618,37 @@ align-items: center;
       </span>
       <span class="book-title">اینترنت</span>
     </button>
+    <button class="second-library-book notebook-book" type="button" aria-label="دفترچه" onclick="openBook(37)">
+      <span class="book-emblem" aria-hidden="true">
+        <svg class="notebook-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="notebookCover" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8e8b8"/>
+              <stop offset=".48" stop-color="#d8a85c"/>
+              <stop offset="1" stop-color="#87552d"/>
+            </linearGradient>
+            <linearGradient id="notebookPage" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffdf3"/>
+              <stop offset="1" stop-color="#d9e8e8"/>
+            </linearGradient>
+            <linearGradient id="notebookPen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d7fff4"/>
+              <stop offset=".5" stop-color="#45c6ad"/>
+              <stop offset="1" stop-color="#126b70"/>
+            </linearGradient>
+          </defs>
+          <path d="M13 10Q13 7 17 7h34q4 0 4 4v43q0 3-4 3H17q-4 0-4-4Z" fill="url(#notebookCover)" stroke="#fff0c8" stroke-width="2"/>
+          <path d="M19 12h29q3 0 3 3v34H19q-4 0-4-4V16q0-4 4-4Z" fill="url(#notebookPage)" stroke="#f8e6bd" stroke-width="1.5"/>
+          <path d="M22 22h21M22 29h21M22 36h17M22 43h19" stroke="#8da8ad" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          <path d="M12 16h6M12 25h6M12 34h6M12 43h6M12 52h6" stroke="#704622" stroke-width="3" stroke-linecap="round"/>
+          <path d="m43 8 8-5 8 8-5 8-8-8Z" fill="url(#notebookPen)" stroke="#e0fff7" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="m46 11 8 8M43 8l-3 10 8-2" fill="none" stroke="#eafff8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="m40 20 7-2-5 6-4 1Z" fill="#f3d28b" stroke="#fff0c8" stroke-width="1"/>
+          <circle cx="47" cy="8" r="1.5" fill="#fff5d5"/>
+        </svg>
+      </span>
+      <span class="book-title">دفترچه</span>
+    </button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1757,7 +1822,8 @@ const books = [
   { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" },
   { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" },
   { name: "حافظ", url: "https://masoud73d.github.io/hafez/" },
-  { name: "اینترنت", url: "https://masoud73d.github.io/internet/" }
+  { name: "اینترنت", url: "https://masoud73d.github.io/internet/" },
+  { name: "دفترچه", url: "https://masoud73d.github.io/notebook-/" }
 ];
 
 let activeUrl = "";
@@ -2067,8 +2133,8 @@ function openBook(index) {
   // آشپزی نیز مانند سایر ابزارها از نسخه بسته‌بندی‌شده داخل APK باز می‌شود و به اینترنت وابسته نیست.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 37) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet"];
+    if (window.AndroidApp && index >= 0 && index < 38) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet","notebook-"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
