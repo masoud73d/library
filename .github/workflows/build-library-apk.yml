@@ -137,6 +137,15 @@ jobs:
           cp second-library-image.webp "$ROOT/second-library-image.webp"
           test -s "$ROOT/second-library-image.webp" || { echo "::error::Missing full-resolution second library image"; exit 1; }
           cp update.json "$ROOT/update.json"
+          # The three remaining hosted books now live in this repository as part of the
+          # single Library project; copy the same source into the Android offline package.
+          for slug in kasb-o-kar earth- hafez; do
+            mkdir -p "$ROOT/tools/$slug"
+            cp -R "tools/$slug/." "$ROOT/tools/$slug/"
+          done
+          # Keep the 495-entry Hafez index bundled so its complete catalogue opens offline.
+          test -s "$ROOT/tools/hafez/divan-list.json"
+          python3 -c 'import json; from pathlib import Path; x=json.loads(Path("android/app/src/main/assets/offline/tools/hafez/divan-list.json").read_text(encoding="utf-8")); assert len(x)==495, f"Expected 495 ghazals, got {len(x)}"'
           # Sync the latest cooking app and its verified local dish-photo cache from its source repository.
           test -s cooking-source/index.html
           test -d cooking-source/images/dishes
@@ -271,6 +280,19 @@ jobs:
           # remains styled when the tool is opened from the APK without network access.
           curl -fLsS "https://cdn.tailwindcss.com" -o "$ROOT/vendor/tailwindcss.js"
           test -s "$ROOT/vendor/tailwindcss.js"
+          # Bundle Earth Explorer's exact Three.js runtime and planet textures for offline use.
+          mkdir -p "$ROOT/tools/earth-/vendor" "$ROOT/tools/earth-/assets"
+          curl -fLsS "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" -o "$ROOT/tools/earth-/vendor/three.module.js"
+          curl -fLsS "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg" -o "$ROOT/tools/earth-/assets/earth_atmos_2048.jpg"
+          curl -fLsS "https://threejs.org/examples/textures/planets/earth_clouds_1024.png" -o "$ROOT/tools/earth-/assets/earth_clouds_1024.png"
+          test -s "$ROOT/tools/earth-/vendor/three.module.js"
+          test -s "$ROOT/tools/earth-/assets/earth_atmos_2048.jpg"
+          test -s "$ROOT/tools/earth-/assets/earth_clouds_1024.png"
+          sed -i 's|https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js|./vendor/three.module.js|g' "$ROOT/tools/earth-/index.html"
+          sed -i 's|https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg|./assets/earth_atmos_2048.jpg|g' "$ROOT/tools/earth-/index.html"
+          sed -i 's|https://threejs.org/examples/textures/planets/earth_clouds_1024.png|./assets/earth_clouds_1024.png|g' "$ROOT/tools/earth-/index.html"
+          # Tailwind is bundled once and reused by Hafez instead of depending on its CDN.
+          sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/hafez/index.html"
           sed -i 's|https://cdn.tailwindcss.com|../../vendor/tailwindcss.js|g' "$ROOT/tools/flashlight-dic/index.html"
           test -s "$ROOT/tools/flashlight-dic/index.html"
           # The online page loads Vazirmatn from Google Fonts; remove the remote import in the offline APK copy.
