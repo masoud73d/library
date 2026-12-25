@@ -1863,10 +1863,10 @@ const books = [
   { name: "کتیبه‌نامه", url: "https://masoud73d.github.io/katibe/" },
   { name: "مترجم مورس", url: "https://masoud73d.github.io/flashlight-dic/" },
   { name: "استودیو کدنویسی", url: "https://masoud73d.github.io/coding-/" },
-  { name: "کسب‌یار", url: "https://masoud73d.github.io/kasb-o-kar/?v=20261220-4" },
+  { name: "کسب‌یار", url: "./tools/kasb-o-kar/" },
   { name: "آکادمی موسیقی", url: "https://masoud73d.github.io/music-academy-/" },
-  { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" },
-  { name: "حافظ", url: "https://masoud73d.github.io/hafez/" },
+  { name: "زمین‌شناسی سه‌بعدی", url: "./tools/earth-/" },
+  { name: "حافظ", url: "./tools/hafez/" },
   { name: "اینترنت", url: "https://masoud73d.github.io/internet/" },
   { name: "دفترچه", url: "https://masoud73d.github.io/notebook-/" },
   { name: "قطب‌نما و قبله‌نما", url: "https://masoud73d.github.io/qotb-nama/" }
@@ -2180,7 +2180,7 @@ function openBook(index) {
   let targetUrl = book.url;
   try {
     if (window.AndroidApp && index >= 0 && index < 39) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet","notebook-","qotb-nama"];
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-","kasb-o-kar","music-academy","earth-","hafez","internet","notebook-","qotb-nama"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
