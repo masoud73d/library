@@ -83,7 +83,7 @@ jobs:
           grep -q 'public String searchDuckDuckGoHtml(String query)' "$JAVA"
           grep -q 'path.startsWith("/assets/offline/")' "$JAVA"
           grep -q 'boolean trustedAssetPath' "$JAVA"
-          grep -q 'allow="microphone https://appassets.androidplatform.net https://masoud73d.github.io; camera https://appassets.androidplatform.net https://masoud73d.github.io; clipboard-read; clipboard-write; fullscreen"' index.html
+          grep -q 'allow="microphone https://appassets.androidplatform.net https://masoud73d.github.io; camera https://appassets.androidplatform.net https://masoud73d.github.io; accelerometer https://appassets.androidplatform.net https://masoud73d.github.io; gyroscope https://appassets.androidplatform.net https://masoud73d.github.io; magnetometer https://appassets.androidplatform.net https://masoud73d.github.io; clipboard-read; clipboard-write; fullscreen"' index.html
           grep -q 'langPath: "https://tessdata.projectnaptha.com/4.0.0"' "$GITHUB_WORKSPACE/android/app/src/main/assets/offline/tools/Text-reader/index.html"
           grep -q 'if (!trustedLocalPageLoaded) return "{}";' "$JAVA"
           grep -q 'WebViewCompat.addWebMessageListener' "$JAVA"
@@ -186,7 +186,7 @@ jobs:
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
             [notebook-]=0be3540318e246ee86e8b299043ae1835e4f1576
-            [qotb-nama]=fb8f7d67eee8b9615cc2dcf95c938bd92ea284a5
+            [qotb-nama]=c4b76061dedc8e2fc0cffb4305ff98d9ec4357a9
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -817,6 +817,8 @@ jobs:
           grep -q "const qibla=" "$ROOT/tools/qotb-nama/index.html"
           grep -q "navigator.geolocation.getCurrentPosition" "$ROOT/tools/qotb-nama/index.html"
           grep -q "navigator.mediaDevices" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "deviceorientationabsolute" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "function onAbsoluteOrientation" "$ROOT/tools/qotb-nama/index.html"
                     test -s "$ROOT/tools/internet/index.html"
           grep -q "بررسی امنیت و اعتبار وب‌سایت" "$ROOT/tools/internet/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/internet/index.html"
