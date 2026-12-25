@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>مدیریت هوشمند فروشگاه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f6fb;--panel:rgba(255,255,255,.82);--card:#fff;--text:#172235;--muted:#758197;--line:#e6ebf2;--primary:#5268e8;--primary2:#7b61d1;--good:#159b76;--warn:#d58b25;--bad:#d65364;--shadow:0 12px 35px rgba(32,48,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}body.dark{--bg:#0e1726;--panel:rgba(23,35,53,.9);--card:#172337;--text:#edf3ff;--muted:#9baac0;--line:#2b3a50;--shadow:0 12px 35px rgba(0,0,0,.2)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{background:#121d30;color:#eaf0fb;padding:25px 17px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 27px}.brandmark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#7386ff,#9a68d8);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 20px #6576dc55}.brand b{font-size:15px}.brand small{display:block;color:#9eacc2;font-size:11px;margin-top:3px}.nav-label{font-size:10px;color:#8291a8;padding:12px 12px 8px}.nav button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;color:#aebbd0;padding:12px;border-radius:12px;text-align:right;margin:3px 0;font-size:13px}.nav button.active,.nav button:hover{background:#263653;color:#fff}.nav .ico{width:23px;text-align:center;font-size:17px}.side-foot{position:absolute;bottom:22px;right:20px;left:20px;color:#8291a8;font-size:11px;line-height:2}.main{padding:27px clamp(16px,3vw,42px);min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}.eyebrow{color:var(--muted);font-size:12px}.topbar h1{font-size:23px;margin:4px 0 0}.top-actions{display:flex;gap:9px;align-items:center}.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:13px}.profile{display:flex;align-items:center;gap:9px;background:var(--card);padding:6px 12px;border-radius:14px;border:1px solid var(--line);font-size:12px}.avatar{width:29px;height:29px;border-radius:10px;background:#e8eaff;color:#5366dc;display:grid;place-items:center;font-weight:800}.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(115deg,#465bd4,#7861c7);color:white;border-radius:22px;padding:25px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 15px 35px #5965c333;margin-bottom:22px;overflow:hidden}.welcome h2{margin:0 0 7px;font-size:19px}.welcome p{margin:0;color:#e2e5ff;font-size:12px}.welcome .bigicon{font-size:60px;opacity:.22}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel,.module-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#eef0ff;color:#5a68dd;display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:22px;margin-top:12px}.stat small{color:var(--muted);font-size:10px}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.panel{padding:19px;margin-bottom:16px}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.panel-title h3{margin:0;font-size:14px}.muted{color:var(--muted);font-size:11px}.btn{background:var(--primary);color:white;padding:10px 15px;border-radius:11px;font-size:12px;font-weight:600}.btn.secondary{background:var(--card);border:1px solid var(--line);color:var(--text)}.btn.soft{background:#eef0ff;color:#5364d8}.btn.danger{background:#fff0f1;color:#c64e5c}.btn.small{padding:7px 10px;font-size:11px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:var(--bg);border:1px solid var(--line);padding:15px 10px;border-radius:14px;color:var(--text);font-size:12px}.quick span{display:block;font-size:22px;margin-bottom:7px}.barwrap{height:150px;display:flex;align-items:end;gap:12px;padding:10px 8px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:min(28px,70%);border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#7c8bff,#5268e8);min-height:4px}.barcol small{font-size:10px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:right;color:var(--muted);font-weight:500;background:var(--bg)}th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{color:var(--text)}.table-wrap{overflow:auto}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#edf7f3;color:#168565}.status.wait{background:#fff5e7;color:#b5791e}.status.done{background:#edf0ff;color:#5969d9}.status.cancel{background:#fff0f1;color:#c64e5c}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{font-size:19px;margin:0 0 4px}.section-head p{margin:0;color:var(--muted);font-size:11px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;min-width:0}.field label{font-size:11px;color:var(--muted)}.field input,.field select,.field textarea,.filters input,.filters select{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 11px;outline:none;width:100%;font-size:12px}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8793f4}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.formgrid .full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modalbox{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{margin:0;font-size:16px}.close{background:var(--bg);color:var(--text);border-radius:9px;width:32px;height:32px}.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}.amount{font-weight:700;direction:ltr;display:inline-block}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}.invoice-preview{background:#fff;color:#172235;border-radius:12px;padding:25px;margin-top:15px}.invoice-preview h2{margin:0 0 5px}.invoice-preview table{color:#172235}.invoice-preview th{background:#f2f4f8;color:#4d5870}.invoice-preview td{color:#172235}.invoice-summary{margin-right:auto;width:min(270px,100%);font-size:12px;line-height:2}.toast{position:fixed;bottom:22px;left:22px;background:#172337;color:white;padding:12px 17px;border-radius:12px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.footnote{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:var(--bg);color:var(--muted)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px 14px}.brand{padding:4px 5px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav button span:last-child{font-size:11px}.main{padding:19px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.topbar h1{font-size:19px}}
+@media(max-width:520px){.welcome{padding:19px}.welcome .bigicon{display:none}.topbar{align-items:flex-start}.profile span{display:none}.quick{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.stat{padding:13px}.stat strong{font-size:19px}.section-head{align-items:flex-start;flex-direction:column}}
+@media print{body{background:white!important}.sidebar,.topbar,.section-head,.filters,.no-print,.modalhead,.toast{display:none!important}.app{display:block}.main{padding:0}.page{display:none!important}#invoices.page{display:block!important}.invoice-preview{display:block!important;box-shadow:none;border:0;margin:0;padding:10mm}.invoice-preview .no-print{display:none!important}}
+
+/* Mobile-first app shell and touch layout */
+@media (max-width: 700px) {
+  body { font-size: 14px; padding-bottom: 78px; }
+  .app { display:block; min-height:100dvh; }
+  .sidebar {
+    position:fixed; z-index:30; top:auto; bottom:0; right:0; left:0;
+    width:100%; height:auto; padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(18,29,48,.97); backdrop-filter:blur(18px);
+    border-top:1px solid rgba(255,255,255,.12);
+  }
+  .brand, .nav-label, .side-foot { display:none !important; }
+  .nav {
+    display:grid; grid-template-columns:repeat(8,minmax(0,1fr));
+    gap:2px; overflow:visible; width:100%;
+  }
+  .nav button {
+    min-width:0; width:100%; margin:0; padding:7px 1px 5px;
+    border-radius:11px; display:flex; flex-direction:column; gap:3px;
+    justify-content:center; align-items:center; color:#aebbd0;
+  }
+  .nav button .ico { width:auto; font-size:19px; line-height:1.15; }
+  .nav button span:last-child { font-size:8px; white-space:nowrap; }
+  .nav button.active { background:#31466a; color:#fff; }
+  .main { padding:15px 13px 24px; width:100%; min-width:0; }
+  .topbar { margin-bottom:16px; gap:8px; align-items:center; }
+  .topbar h1 { font-size:18px; line-height:1.5; }
+  .eyebrow { font-size:10px; }
+  .top-actions { gap:6px; }
+  .iconbtn { width:37px; height:37px; border-radius:12px; }
+  .profile { padding:4px; border:0; background:transparent; }
+  .profile span { display:none; }
+  .avatar { width:32px; height:32px; }
+  .welcome { padding:17px; border-radius:17px; margin-bottom:14px; }
+  .welcome h2 { font-size:16px; }
+  .welcome p { font-size:11px; line-height:1.9; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:14px; }
+  .stat { padding:12px; border-radius:15px; min-width:0; }
+  .stat-head { font-size:10px; gap:5px; }
+  .stat-icon { width:29px; height:29px; border-radius:9px; flex:none; }
+  .stat strong { font-size:18px; margin-top:8px; overflow-wrap:anywhere; }
+  .stat small { font-size:9px; line-height:1.6; }
+  .grid2 { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .panel { padding:14px; border-radius:16px; margin-bottom:12px; }
+  .panel-title { gap:8px; margin-bottom:12px; }
+  .panel-title h3 { font-size:13px; }
+  .quick { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .quick button { padding:12px 4px; font-size:10px; border-radius:12px; }
+  .quick span { font-size:20px; margin-bottom:5px; }
+  .section-head { flex-direction:column; align-items:stretch; gap:11px; margin-bottom:13px; }
+  .section-head h2 { font-size:17px; }
+  .section-head p { font-size:10px; line-height:1.8; }
+  .section-head > .btn { width:100%; min-height:42px; }
+  .filters { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .filters input { grid-column:1/-1; max-width:none !important; }
+  .filters select { max-width:none !important; width:100%; }
+  .btn { min-height:40px; padding:9px 13px; }
+  .btn.small { min-height:34px; padding:6px 9px; }
+  .table-wrap { overflow:visible; }
+  table, thead, tbody, tr, th, td { display:block; }
+  table { width:100%; }
+  thead { display:none; }
+  tbody { display:grid; gap:9px; }
+  tbody tr {
+    display:block; background:var(--bg); border:1px solid var(--line);
+    border-radius:13px; padding:7px 11px; min-width:0;
+  }
+  tbody td {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:12px; white-space:normal; text-align:left; direction:rtl;
+    padding:8px 0; border-bottom:1px dashed var(--line);
+    font-size:11px; line-height:1.7; overflow-wrap:anywhere;
+  }
+  tbody td:last-child { border-bottom:0; flex-wrap:wrap; justify-content:flex-start; }
+  tbody td::before {
+    content:attr(data-label); color:var(--muted); font-size:10px;
+    flex:0 0 34%; text-align:right;
+  }
+  tbody td[colspan] { display:block; text-align:center; }
+  tbody td[colspan]::before { content:none; }
+  .status { white-space:nowrap; }
+  .barwrap { height:125px; gap:5px; padding-inline:2px; }
+  .barcol small { font-size:9px; }
+  /* Keep every dialog above the fixed bottom navigation and inside the visible screen. */
+  .modal {
+    z-index:60; align-items:center; justify-content:center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    overflow:hidden;
+  }
+  .modalbox {
+    position:relative; z-index:61; width:100%; max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius:20px; padding:16px 15px 18px;
+    overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .modalhead { position:sticky; top:-16px; z-index:2; background:var(--card); padding:4px 0 12px; }
+  .modalhead h3 { font-size:15px; }
+  .formgrid { grid-template-columns:1fr 1fr; gap:0 9px; }
+  .formgrid .full { grid-column:1/-1; }
+  .field { margin-bottom:10px; gap:5px; }
+  .field label { font-size:10px; }
+  .field input, .field select, .field textarea { min-height:42px; padding:9px; font-size:12px; }
+  .field textarea { min-height:75px; }
+  .actions { position:sticky; bottom:-18px; z-index:2; background:var(--card); padding:10px 0 2px; flex-wrap:wrap; }
+  .actions .btn { flex:1; }
+  .invrow { grid-template-columns:minmax(0,1fr) 65px !important; gap:7px !important; }
+  .invrow .field:first-child { grid-column:1/-1; }
+  .invrow .field:nth-child(3) { grid-column:1; }
+  .invrow > button { grid-column:2; grid-row:2; width:100%; }
+  .invoice-preview { padding:15px; overflow:hidden; }
+  .invoice-preview h2 { font-size:16px; }
+  .invoice-preview table { display:table; font-size:10px; }
+  .invoice-preview thead { display:table-header-group; }
+  .invoice-preview tbody { display:table-row-group; }
+  .invoice-preview tr { display:table-row; background:transparent; border:0; padding:0; }
+  .invoice-preview th, .invoice-preview td { display:table-cell; padding:8px 5px; white-space:normal; }
+  .invoice-preview td::before { content:none; }
+  .invoice-summary { width:100%; margin-top:15px; }
+  .footnote { font-size:9px; }
+}
+@media (max-width:380px) {
+  .nav button span:last-child { font-size:8px; }
+  .nav button .ico { font-size:17px; }
+  .main { padding-inline:10px; }
+  .stats { gap:7px; }
+  .stat { padding:10px; }
+  .stat strong { font-size:16px; }
+  .formgrid { grid-template-columns:1fr; }
+  .formgrid .full { grid-column:auto; }
+  .invrow { grid-template-columns:minmax(0,1fr) 58px !important; }
+}
+
+.jalali-date{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.side-foot{line-height:1.9}.side-foot span{color:#8fc9ff;font-size:10px}.filters{flex-wrap:wrap}
+
+/* Custom mobile navigation placed under dashboard welcome */
+.mobile-nav-dock{display:none}
+@media(max-width:700px){
+ body{padding-bottom:18px}
+ .sidebar{display:none!important}
+ .mobile-nav-dock{display:block;position:relative;margin:-2px 0 16px;z-index:20}
+ .mobile-menu-toggle{display:flex;width:100%;height:48px;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(171,190,224,.2);border-radius:15px;background:linear-gradient(115deg,#263a5b,#192941);color:#f2f6ff;font-size:13px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+ .menu-toggle-icon{font-size:21px;line-height:1;color:#aebeff}
+ .menu-chevron{font-size:18px;color:#aebeff;transition:transform .2s}
+ .mobile-menu-toggle[aria-expanded=true] .menu-chevron{transform:rotate(180deg)}
+ .mobile-nav{display:none;position:absolute;right:0;left:0;top:calc(100% + 8px);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:11px;border:1px solid rgba(155,177,215,.24);border-radius:20px;background:linear-gradient(145deg,rgba(31,48,75,.99),rgba(17,29,48,.99));box-shadow:0 18px 48px rgba(4,12,25,.38);backdrop-filter:blur(20px);max-height:min(65dvh,430px);overflow-y:auto;overscroll-behavior:contain}
+ .mobile-nav.open{display:grid}
+ .mobile-nav button{min-height:53px;width:100%;margin:0;padding:9px 10px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;border:1px solid rgba(173,190,220,.1);border-radius:13px;background:rgba(255,255,255,.045);color:#d2dced;text-align:right;white-space:normal}
+ .mobile-nav button .ico{width:25px;flex:0 0 25px;font-size:19px;text-align:center;color:#aebeff}
+ .mobile-nav button span:last-child{font-size:11px;line-height:1.6;white-space:normal}
+ .mobile-nav button.active{background:linear-gradient(120deg,#405a86,#34486d);border-color:rgba(175,195,255,.24);color:#fff}
+ .mobile-nav button.active .ico{color:#fff}
+}
+@media(min-width:701px){.mobile-nav-dock{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">◈</div><div><b>مدیریت هوشمند فروشگاه</b><small>پنل یکپارچه کسب‌وکار</small></div></div>
+ <div class="nav-label">منوی اصلی</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span>داشبورد</span></button>
+  <button data-page="orders"><span class="ico">▤</span><span>سفارش و خدمات</span></button>
+  <button data-page="invoices"><span class="ico">▧</span><span>فاکتورساز</span></button>
+  <button data-page="finance"><span class="ico">🧮</span><span>ماشین‌حساب</span></button>
+  <button data-page="accounts"><span class="ico">◫</span><span>حسابداری</span></button>
+  <button data-page="reports"><span class="ico">▥</span><span>گزارش‌ها</span></button>
+  <button data-page="archive"><span class="ico">▣</span><span>بایگانی اطلاعات</span></button>
+  <button data-page="settings"><span class="ico">⚙</span><span>تنظیمات و پشتیبان</span></button>
+ </nav>
+ <div class="side-foot">نسخه آفلاین مستقل HTML<br><span id="storageStatus">در حال آماده‌سازی ذخیره‌سازی…</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">پنل مدیریت کسب‌وکار</div><h1 id="pageTitle">داشبورد</h1></div><div class="top-actions"><button class="iconbtn" id="themeBtn" title="تغییر پوسته">☾</button><div class="profile"><div class="avatar">م</div><span>مدیر فروشگاه</span></div></div></header>
+ <section class="page active" id="dashboard">
+  <div class="welcome"><div><h2>خوش آمدید 👋</h2><p>وضعیت سفارش‌ها، درآمد و عملکرد فروشگاه را یکجا مدیریت کنید.</p></div><div class="bigicon">◈</div></div>
+  <div class="mobile-nav-dock" id="mobileNavDock"></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-head"><span>سفارش‌های باز</span><span class="stat-icon">▤</span></div><strong id="openOrders">۰</strong><small>در انتظار انجام یا تحویل</small></div>
+   <div class="stat"><div class="stat-head"><span>فاکتورهای ثبت‌شده</span><span class="stat-icon">▧</span></div><strong id="invoiceCount">۰</strong><small>تمام فاکتورهای ذخیره‌شده</small></div>
+   <div class="stat"><div class="stat-head"><span>مجموع درآمد</span><span class="stat-icon">↗</span></div><strong id="incomeTotal">۰</strong><small>بر اساس تراکنش‌های ثبت‌شده</small></div>
+   <div class="stat"><div class="stat-head"><span>مجموع هزینه</span><span class="stat-icon">↘</span></div><strong id="expenseTotal">۰</strong><small>بر اساس تراکنش‌های ثبت‌شده</small></div>
+  </div>
+  <div class="grid2">
+   <div class="panel"><div class="panel-title"><h3>آخرین سفارش‌ها</h3><button class="btn soft small" onclick="showPage('orders')">مشاهده همه</button></div><div class="table-wrap"><table><thead><tr><th>شماره</th><th>مشتری</th><th>شرح</th><th>وضعیت</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+   <div class="panel"><div class="panel-title"><h3>میانبرهای سریع</h3><span class="muted">دسترسی سریع</span></div><div class="quick"><button onclick="openOrder()"><span>＋</span>ثبت سفارش</button><button onclick="openInvoice()"><span>▧</span>صدور فاکتور</button><button onclick="openTransaction()"><span>⇄</span>ثبت تراکنش</button></div><div class="footnote">برای شروع، از میانبرها استفاده کنید یا یکی از بخش‌های منو را باز کنید.</div></div>
+  </div>
+  <div class="panel"><div class="panel-title"><h3>نمای کلی درآمد و هزینه</h3><span class="muted">۶ ماه اخیر · تومان</span></div><div class="barwrap" id="miniChart"></div></div>
+ </section>
+ <section class="page" id="orders">
+  <div class="section-head"><div><h2>مدیریت سفارش و خدمات</h2><p>ثبت سفارش مشتری، پیگیری مراحل کار و هزینه‌ها</p></div><button class="btn" onclick="openOrder()">＋ سفارش جدید</button></div>
+  <div class="panel"><div class="filters"><input id="orderSearch" placeholder="جست‌وجوی مشتری، شماره یا شرح سفارش…" oninput="renderOrders()" style="max-width:290px"><select id="orderFilter" onchange="renderOrders()" style="max-width:170px"><option value="">همه وضعیت‌ها</option><option>جدید</option><option>در حال انجام</option><option>آماده تحویل</option><option>تحویل‌شده</option></select></div><div class="table-wrap"><table><thead><tr><th>شماره سفارش</th><th>مشتری</th><th>شرح خدمات</th><th>قطعات</th><th>دستمزد</th><th>تحویل</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="ordersBody"></tbody></table></div><div id="ordersEmpty" class="empty" hidden>هنوز سفارشی ثبت نشده است.</div></div>
+ </section>
+ <section class="page" id="invoices">
+  <div class="section-head"><div><h2>فاکتورساز هوشمند</h2><p>فاکتور فروش، پیش‌فاکتور و فاکتور خدمات</p></div><button class="btn" onclick="openInvoice()">＋ ساخت فاکتور</button></div>
+  <div class="panel"><div class="panel-title"><h3>فاکتورهای ذخیره‌شده</h3><span class="pill">قابل چاپ و خروجی PDF</span></div><div class="table-wrap"><table><thead><tr><th>شماره</th><th>نوع</th><th>مشتری</th><th>تاریخ</th><th>مبلغ نهایی</th><th>عملیات</th></tr></thead><tbody id="invoicesBody"></tbody></table></div><div id="invoicesEmpty" class="empty">هنوز فاکتوری ساخته نشده است.</div></div>
+  <div id="invoicePreview" class="invoice-preview" hidden></div>
+ </section>
+ <section class="page" id="accounts">
+  <div class="section-head"><div><h2>حسابداری شخصی و کسب‌وکار</h2><p>ثبت درآمد، هزینه، بدهکاری و بستانکاری</p></div><button class="btn" onclick="openTransaction()">＋ ثبت تراکنش</button></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-head"><span>درآمد</span><span class="stat-icon">↗</span></div><strong id="accIncome">۰</strong><small>جمع درآمدها</small></div>
+   <div class="stat"><div class="stat-head"><span>هزینه</span><span class="stat-icon">↘</span></div><strong id="accExpense">۰</strong><small>جمع هزینه‌ها</small></div>
+   <div class="stat"><div class="stat-head"><span>سود / زیان</span><span class="stat-icon">∑</span></div><strong id="accProfit">۰</strong><small>درآمد منهای هزینه</small></div>
+   <div class="stat"><div class="stat-head"><span>مانده اشخاص</span><span class="stat-icon">◉</span></div><strong id="accBalance">۰</strong><small>بدهکاری خالص ثبت‌شده</small></div>
+  </div>
+  <div class="panel"><div class="filters"><input id="txSearch" placeholder="جست‌وجوی شرح یا شخص…" oninput="renderTransactions()" style="max-width:260px"><select id="txTypeFilter" onchange="renderTransactions()" style="max-width:150px"><option value="">همه انواع</option><option>درآمد</option><option>هزینه</option><option>بدهکاری</option><option>بستانکاری</option></select><select id="txMonthFilter" onchange="renderTransactions()" style="max-width:150px"><option value="">همه ماه‌ها</option></select></div><div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>دسته‌بندی</th><th>شرح</th><th>شخص</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="transactionsBody"></tbody></table></div><div id="transactionsEmpty" class="empty">تراکنشی ثبت نشده است.</div></div>
+ </section>
+ <section class="page" id="reports">
+  <div class="section-head"><div><h2>گزارش‌های مالی</h2><p>خلاصه عملکرد ثبت‌شده در سیستم</p></div><button class="btn secondary" onclick="exportCSV()">خروجی CSV تراکنش‌ها</button></div>
+  <div class="stats"><div class="stat"><div class="stat-head">کل درآمد</div><strong id="repIncome">۰</strong></div><div class="stat"><div class="stat-head">کل هزینه</div><strong id="repExpense">۰</strong></div><div class="stat"><div class="stat-head">سود / زیان</div><strong id="repProfit">۰</strong></div><div class="stat"><div class="stat-head">تعداد تراکنش</div><strong id="repCount">۰</strong></div></div>
+  <div class="panel"><div class="panel-title"><h3>مقایسه ماهانه درآمد و هزینه</h3><span class="muted">بر اساس تاریخ ثبت</span></div><div id="reportChart" class="barwrap"></div></div>
+  <div class="panel"><div class="panel-title"><h3>جمع‌بندی دسته‌بندی هزینه‌ها</h3></div><div class="table-wrap"><table><thead><tr><th>دسته‌بندی</th><th>مجموع هزینه</th></tr></thead><tbody id="categoryReport"></tbody></table></div></div>
+ </section>
+ <section class="page" id="finance">
+  <div class="section-head"><div><h2>ماشین‌حساب مالی</h2><p>محاسبه تقریبی اقساط وام و سود سپرده بانکی</p></div></div>
+  <div class="grid2">
+   <div class="panel">
+    <div class="panel-title"><h3>🏦 محاسبه اقساط وام</h3><span class="pill">اقساط مساوی ماهانه</span></div>
+    <div class="formgrid">
+     <div class="field full"><label>مبلغ وام (${data.settings.currency})</label><input id="loanPrincipal" type="number" min="0" step="100000" inputmode="decimal" placeholder="مثلاً ۵۰۰۰۰۰۰۰۰" oninput="calcFinance()"></div>
+     <div class="field"><label>نرخ سود سالانه (%)</label><input id="loanRate" type="number" min="0" max="100" step=".1" inputmode="decimal" placeholder="مثلاً ۲۳" oninput="calcFinance()"></div>
+     <div class="field"><label>مدت بازپرداخت (ماه)</label><input id="loanMonths" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="مثلاً ۳۶" oninput="calcFinance()"></div>
+    </div>
+    <div class="panel" style="background:var(--bg);box-shadow:none;margin:8px 0 0">
+     <div class="muted">مبلغ هر قسط</div><strong id="loanInstallment" style="display:block;font-size:23px;margin:5px 0">—</strong>
+     <div class="formgrid" style="margin-top:12px"><div><div class="muted">مجموع بازپرداخت</div><b id="loanTotal">—</b></div><div><div class="muted">کل سود وام</div><b id="loanInterest">—</b></div></div>
+    </div>
+    <p class="footnote">محاسبه بر اساس نرخ ماهانه (نرخ سالانه تقسیم بر ۱۲) و روش اقساط ثابت با مانده کاهشی انجام می‌شود. کارمزد، بیمه و هزینه‌های جانبی لحاظ نشده‌اند.</p>
+   </div>
+   <div class="panel">
+    <div class="panel-title"><h3>💰 محاسبه سود سپرده</h3><span class="pill">سود سالانه</span></div>
+    <div class="formgrid">
+     <div class="field full"><label>مبلغ سپرده (${data.settings.currency})</label><input id="depositPrincipal" type="number" min="0" step="100000" inputmode="decimal" placeholder="مثلاً ۱۰۰۰۰۰۰۰۰" oninput="calcFinance()"></div>
+     <div class="field"><label>نرخ سود سالانه (%)</label><input id="depositRate" type="number" min="0" max="100" step=".1" inputmode="decimal" placeholder="مثلاً ۲۰" oninput="calcFinance()"></div>
+     <div class="field"><label>مدت سپرده (ماه)</label><input id="depositMonths" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="مثلاً ۱۲" oninput="calcFinance()"></div>
+     <div class="field full"><label>روش محاسبه</label><select id="depositMethod" onchange="calcFinance()"><option value="simple">دریافت سود ماهانه (بدون افزودن سود به اصل سپرده)</option><option value="compound">سود مرکب ماهانه (افزودن سود به سپرده)</option></select></div>
+    </div>
+    <div class="panel" style="background:var(--bg);box-shadow:none;margin:8px 0 0">
+     <div class="muted" id="depositMonthlyLabel">سود ماهانه</div><strong id="depositMonthly" style="display:block;font-size:23px;margin:5px 0">—</strong>
+     <div class="formgrid" style="margin-top:12px"><div><div class="muted">مجموع سود دوره</div><b id="depositInterest">—</b></div><div><div class="muted">اصل سپرده + سود</div><b id="depositTotal">—</b></div></div>
+    </div>
+    <p class="footnote">در روش سود ماهانه، سود هر ماه بر اساس اصل سپرده محاسبه می‌شود. در روش مرکب، سود هر ماه به اصل اضافه می‌شود. نرخ و شرایط واقعی بانک ممکن است متفاوت باشد.</p>
+   </div>
+  </div>
+ </section>
+ <section class="page" id="archive">
+  <div class="section-head"><div><h2>بایگانی اطلاعات</h2><p>همه سفارش‌ها، فاکتورها و تراکنش‌های ذخیره‌شده در یکجا</p></div><button class="btn" onclick="printArchive()">چاپ / ذخیره PDF</button></div>
+  <div class="stats"><div class="stat"><div class="stat-head">سفارش‌ها</div><strong id="archiveOrders">۰</strong></div><div class="stat"><div class="stat-head">فاکتورها</div><strong id="archiveInvoices">۰</strong></div><div class="stat"><div class="stat-head">تراکنش‌ها</div><strong id="archiveTransactions">۰</strong></div></div>
+  <div class="panel"><div class="filters"><input id="archiveSearch" placeholder="جست‌وجو در نام، شماره، آدرس، شرح یا مبلغ…" oninput="renderArchive()" style="max-width:320px"><select id="archiveType" onchange="renderArchive()" style="max-width:170px"><option value="all">همه اطلاعات</option><option value="orders">سفارش‌ها</option><option value="invoices">فاکتورها</option><option value="transactions">تراکنش‌ها</option></select><button class="btn secondary small" onclick="printArchive(document.getElementById('archiveType').value)">PDF همین دسته</button></div><div class="table-wrap"><table><thead><tr><th>نوع</th><th>شماره / تاریخ</th><th>نام / طرف حساب</th><th>شرح</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="archiveBody"></tbody></table></div><div id="archiveEmpty" class="empty" hidden>موردی برای نمایش پیدا نشد.</div></div>
+  <div class="footnote">اطلاعات به‌صورت محلی روی همین دستگاه نگهداری می‌شود. برای جلوگیری از ازدست‌رفتن اطلاعات، مرتباً از بخش تنظیمات نسخه پشتیبان JSON بگیر.</div>
+ </section>
+ <section class="page" id="settings">
+  <div class="section-head"><div><h2>تنظیمات و پشتیبان‌گیری</h2><p>مدیریت اطلاعات و تنظیمات پایه فاکتور</p></div></div>
+  <div class="panel"><h3 style="font-size:14px;margin-top:0">اطلاعات فروشگاه</h3><div class="formgrid"><div class="field"><label>نام فروشگاه</label><input id="shopName" placeholder="نام فروشگاه"></div><div class="field"><label>شماره تماس</label><input id="shopPhone" placeholder="شماره تماس"></div><div class="field full"><label>نشانی</label><input id="shopAddress" placeholder="نشانی فروشگاه"></div><div class="field"><label>درصد مالیات پیش‌فرض</label><input id="defaultTax" type="number" min="0" max="100" step=".1" value="0"></div><div class="field"><label>واحد پول</label><select id="currency"><option value="تومان">تومان</option><option value="ریال">ریال</option></select></div></div><button class="btn" onclick="saveSettings()">ذخیره تنظیمات</button></div>
+  <div class="panel"><h3 style="font-size:14px;margin-top:0">پشتیبان اطلاعات</h3><p class="muted">از اطلاعات سفارش‌ها، فاکتورها، تراکنش‌ها و تنظیمات یک فایل پشتیبان JSON بگیرید. برای انتقال به دستگاه دیگر، فایل را در همین بخش بازیابی کنید.</p><div class="actions"><button class="btn" onclick="backupData()">دریافت نسخه پشتیبان</button><label class="btn secondary" for="restoreFile">بازیابی نسخه پشتیبان</label><input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreData(event)"></div><p class="footnote">اطلاعات به‌صورت آفلاین در پایگاه داده محلی IndexedDB و نسخه پشتیبان در حافظه محلی نگهداری می‌شود. حذف داده‌های برنامه/مرورگر یا حذف برنامه ممکن است اطلاعات را پاک کند؛ مرتباً نسخه پشتیبان JSON بگیر.</p></div>
+ </section>
+</main>
+</div>
+
+<div class="modal" id="orderModal"><div class="modalbox"><div class="modalhead"><h3 id="orderModalTitle">ثبت سفارش جدید</h3><button class="close" onclick="closeModal('orderModal')">×</button></div><form id="orderForm"><input type="hidden" id="orderId"><div class="formgrid">
+ <div class="field"><label>نام مشتری *</label><input id="oCustomer" required></div><div class="field"><label>شماره تماس</label><input id="oPhone" inputmode="tel"></div><div class="field full"><label>آدرس مشتری</label><textarea id="oAddress" rows="2" placeholder="استان، شهر، خیابان، پلاک و واحد"></textarea></div>
+ <div class="field full"><label>شرح خدمات / سفارش *</label><textarea id="oDescription" required></textarea></div>
+ <div class="field"><label>هزینه قطعات</label><input id="oParts" type="number" min="0" value="0"></div><div class="field"><label>دستمزد</label><input id="oLabor" type="number" min="0" value="0"></div>
+ <div class="field"><label>تاریخ ثبت</label><input id="oDate" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۳"></div><div class="field"><label>تاریخ تحویل</label><input id="oDue" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۳"></div>
+ <div class="field"><label>وضعیت</label><select id="oStatus"><option>جدید</option><option>در حال انجام</option><option>آماده تحویل</option><option>تحویل‌شده</option></select></div>
+ <div class="field"><label>یادداشت</label><input id="oNote"></div></div><div class="actions"><button class="btn" type="submit">ذخیره سفارش</button><button class="btn secondary" type="button" onclick="closeModal('orderModal')">انصراف</button></div></form></div></div>
+
+<div class="modal" id="invoiceModal"><div class="modalbox"><div class="modalhead"><h3>ساخت فاکتور جدید</h3><button class="close" onclick="closeModal('invoiceModal')">×</button></div><form id="invoiceForm">
+ <div class="formgrid"><div class="field"><label>نوع سند</label><select id="iType"><option>فاکتور فروش</option><option>پیش‌فاکتور</option><option>فاکتور خدمات</option></select></div><div class="field"><label>نام مشتری</label><input id="iCustomer" required></div><div class="field"><label>شماره تماس</label><input id="iPhone"></div><div class="field"><label>تاریخ</label><input id="iDate" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۳" required></div></div>
+ <div class="panel" style="box-shadow:none;padding:13px;margin:3px 0 14px"><div class="panel-title"><h3>اقلام فاکتور</h3><button class="btn soft small" type="button" onclick="addInvoiceRow()">＋ افزودن ردیف</button></div><div id="invoiceRows"></div></div>
+ <div class="formgrid"><div class="field"><label>تخفیف (مبلغ)</label><input id="iDiscount" type="number" min="0" value="0" oninput="calcInvoice()"></div><div class="field"><label>مالیات (%)</label><input id="iTax" type="number" min="0" step=".1" value="0" oninput="calcInvoice()"></div></div>
+ <div id="invoiceCalc" class="muted" style="line-height:2.2;margin-bottom:12px">جمع جزء: ۰ | مبلغ نهایی: ۰</div><div class="actions"><button class="btn" type="submit">ذخیره و نمایش فاکتور</button><button class="btn secondary" type="button" onclick="closeModal('invoiceModal')">انصراف</button></div></form></div></div>
+
+<div class="modal" id="txModal"><div class="modalbox"><div class="modalhead"><h3>ثبت تراکنش</h3><button class="close" onclick="closeModal('txModal')">×</button></div><form id="txForm"><div class="formgrid">
+ <div class="field"><label>نوع تراکنش</label><select id="tType"><option>درآمد</option><option>هزینه</option><option>بدهکاری</option><option>بستانکاری</option></select></div><div class="field"><label>مبلغ *</label><input id="tAmount" type="number" min="1" required></div>
+ <div class="field"><label>دسته‌بندی</label><select id="tCategory"><option>فروش</option><option>خدمات</option><option>خرید قطعات</option><option>اجاره</option><option>حقوق و دستمزد</option><option>قبوض</option><option>حمل‌ونقل</option><option>شخصی</option><option>سایر</option></select></div><div class="field"><label>تاریخ</label><input id="tDate" class="jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۳" required></div>
+ <div class="field"><label>طرف حساب</label><input id="tPerson" placeholder="نام شخص یا شرکت"></div><div class="field"><label>شرح</label><input id="tDescription" placeholder="توضیحات تراکنش"></div></div><div class="actions"><button class="btn" type="submit">ذخیره تراکنش</button><button class="btn secondary" type="button" onclick="closeModal('txModal')">انصراف</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), KEY='smart_store_manager_v1';
+let data={orders:[],invoices:[],transactions:[],settings:{shopName:'',shopPhone:'',shopAddress:'',defaultTax:0,currency:'تومان'}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const faCal=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+function isoToJalali(iso){if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);if(!y||!m||!d)return '';const v={};faCal.formatToParts(new Date(Date.UTC(y,m-1,d,12))).forEach(p=>{if(p.type!=='literal')v[p.type]=p.value});return `${v.year}/${String(v.month).padStart(2,'0')}/${String(v.day).padStart(2,'0')}`}
+function jalaliToISO(value){if(!value)return '';const z=String(value).trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[.-]/g,'/');const a=z.split('/').map(Number);if(a.length!==3||a.some(n=>!Number.isFinite(n))||a[1]<1||a[1]>12||a[2]<1||a[2]>31)return '';const [jy,jm,jd]=a;for(let t=Date.UTC(jy+620,0,1,12);t<Date.UTC(jy+623,0,1,12);t+=86400000){const dt=new Date(t),v={};faCal.formatToParts(dt).forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});if(v.year===jy&&v.month===jm&&v.day===jd)return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,'0')}-${String(dt.getUTCDate()).padStart(2,'0')}`}return ''}
+function setJDate(id,iso){$(id).value=isoToJalali(iso)}
+function readJDate(id){const el=$(id),iso=jalaliToISO(el.value);if(el.value.trim()&&!iso){el.setCustomValidity('تاریخ شمسی معتبر وارد کنید؛ نمونه: ۱۴۰۵/۰۹/۲۳');el.reportValidity();return null}el.setCustomValidity('');return iso}
+const money=n=>new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0));
+const rawMoney=n=>(Math.round(Number(n)||0)).toLocaleString('en-US');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const DB_NAME='smart_store_manager_db',DB_VERSION=1;
+function openStoreDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB در دسترس نیست'));return}const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('records'))db.createObjectStore('records',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function readIndexedState(){const db=await openStoreDB();return new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly'),req=tx.objectStore('records').get('main');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function writeIndexedState(){const db=await openStoreDB();return new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({id:'main',payload:data,updatedAt:Date.now()});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}})}
+function mergeState(x){if(!x)return;data={...data,...x,orders:Array.isArray(x.orders)?x.orders:data.orders,invoices:Array.isArray(x.invoices)?x.invoices:data.invoices,transactions:Array.isArray(x.transactions)?x.transactions:data.transactions,settings:{...data.settings,...(x.settings||{})}}}
+async function load(){try{const x=JSON.parse(localStorage.getItem(KEY));mergeState(x)}catch(e){}try{const saved=await readIndexedState();if(saved&&saved.payload&&saved.updatedAt>Number(localStorage.getItem(KEY+'_time')||0)){mergeState(saved.payload);try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'_time',String(saved.updatedAt))}catch(e){}}}catch(e){console.warn('IndexedDB read:',e)} }
+function save(){const snapshot=JSON.stringify(data);let localOK=true;try{localStorage.setItem(KEY,snapshot);localStorage.setItem(KEY+'_time',String(Date.now()))}catch(e){localOK=false;console.error('Local save failed',e)}writeIndexedState().then(()=>{const el=$('storageStatus');if(el)el.textContent='ذخیره شد · روی دستگاه';}).catch(e=>{const el=$('storageStatus');if(el)el.textContent='خطا در ذخیره‌سازی؛ فوراً پشتیبان بگیر';console.error('IndexedDB save failed',e)});refresh();const el=$('storageStatus');if(el)el.textContent=localOK?'در حال ذخیره روی دستگاه…':'در حال ذخیره در پایگاه داده محلی…'}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));placeMobileMenu(id);$('pageTitle').textContent=({dashboard:'داشبورد',orders:'مدیریت سفارش و خدمات',invoices:'فاکتورساز هوشمند',accounts:'حسابداری',reports:'گزارش‌های مالی',finance:'ماشین‌حساب مالی',archive:'بایگانی اطلاعات',settings:'تنظیمات و پشتیبان‌گیری'})[id];if(id==='invoices')renderInvoices();if(id==='reports')renderReports();if(id==='accounts')renderTransactions();if(id==='archive')renderArchive()}
+const mobileDock=$('mobileNavDock');
+const mobileToggle=document.createElement('button');mobileToggle.type='button';mobileToggle.className='mobile-menu-toggle';mobileToggle.id='mobileMenuToggle';mobileToggle.setAttribute('aria-expanded','false');mobileToggle.innerHTML='<span class="menu-toggle-icon">☷</span><span>منوی بخش‌ها</span><span class="menu-chevron">⌄</span>';
+const mobileNav=document.querySelector('.sidebar .nav').cloneNode(true);mobileNav.classList.add('mobile-nav');mobileNav.querySelectorAll('button').forEach(b=>b.onclick=()=>{showPage(b.dataset.page);mobileNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')});
+mobileDock.append(mobileToggle,mobileNav);
+mobileToggle.onclick=()=>{const open=mobileNav.classList.toggle('open');mobileToggle.setAttribute('aria-expanded',String(open))};
+function placeMobileMenu(id){if(!mobileDock)return;if(id==='dashboard')$('dashboard').querySelector('.welcome').after(mobileDock);else $('pageTitle').closest('.topbar').after(mobileDock);mobileNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.addEventListener('click',e=>{if(!mobileDock.contains(e.target)){mobileNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')}});
+function calcFinance(){
+ const p=Math.max(0,Number($('loanPrincipal').value)||0),annual=Math.max(0,Number($('loanRate').value)||0),n=Math.floor(Number($('loanMonths').value)||0);
+ if(p>0&&n>0){const r=annual/1200,factor=r===0?1:Math.pow(1+r,n),installment=r===0?p/n:p*(r*factor)/(factor-1),total=installment*n;$('loanInstallment').textContent=money(installment)+' '+data.settings.currency;$('loanTotal').textContent=money(total)+' '+data.settings.currency;$('loanInterest').textContent=money(Math.max(0,total-p))+' '+data.settings.currency}
+ else{$('loanInstallment').textContent='—';$('loanTotal').textContent='—';$('loanInterest').textContent='—'}
+ const dp=Math.max(0,Number($('depositPrincipal').value)||0),dr=Math.max(0,Number($('depositRate').value)||0),dm=Math.floor(Number($('depositMonths').value)||0),method=$('depositMethod').value;
+ if(dp>0&&dm>0){const mr=dr/1200,monthly=dp*mr;let interest=0,total=dp;if(method==='compound'){total=dp*Math.pow(1+mr,dm);interest=total-dp;$('depositMonthlyLabel').textContent='سود ماه اول'}else{interest=monthly*dm;total=dp+interest;$('depositMonthlyLabel').textContent='سود ماهانه'}$('depositMonthly').textContent=money(monthly)+' '+data.settings.currency;$('depositInterest').textContent=money(interest)+' '+data.settings.currency;$('depositTotal').textContent=money(total)+' '+data.settings.currency}
+ else{$('depositMonthlyLabel').textContent='سود ماهانه';$('depositMonthly').textContent='—';$('depositInterest').textContent='—';$('depositTotal').textContent='—'}
+}
+
+function openModal(id){$(id).classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
+function statusClass(s){return s==='تحویل‌شده'?'done':s==='آماده تحویل'?'done':s==='در حال انجام'?'wait':s==='لغوشده'?'cancel':''}
+function openOrder(id){$('orderForm').reset();$('orderId').value='';setJDate('oDate',today());$('oDue').value='';$('oParts').value=0;$('oLabor').value=0;$('orderModalTitle').textContent='ثبت سفارش جدید';if(id){const o=data.orders.find(x=>x.id===id);if(!o)return;$('orderModalTitle').textContent='ویرایش سفارش';$('orderId').value=o.id;$('oCustomer').value=o.customer;$('oPhone').value=o.phone||'';$('oAddress').value=o.address||'';$('oDescription').value=o.description;$('oParts').value=o.parts;$('oLabor').value=o.labor;setJDate('oDate',o.date);setJDate('oDue',o.due||'');$('oStatus').value=o.status;$('oNote').value=o.note||''}openModal('orderModal')}
+$('orderForm').onsubmit=e=>{e.preventDefault();const id=$('orderId').value,orderDate=readJDate('oDate'),dueDate=readJDate('oDue');if(orderDate===null||dueDate===null)return;const o={id:id||uid(),number:id?(data.orders.find(x=>x.id===id)||{}).number:'S-'+String(Date.now()).slice(-6),customer:$('oCustomer').value.trim(),phone:$('oPhone').value,address:$('oAddress').value.trim(),description:$('oDescription').value.trim(),parts:+$('oParts').value||0,labor:+$('oLabor').value||0,date:orderDate,due:dueDate,status:$('oStatus').value,note:$('oNote').value};if(id)data.orders=data.orders.map(x=>x.id===id?o:x);else data.orders.unshift(o);save();closeModal('orderModal');toast('سفارش ذخیره شد')};
+function renderOrders(){const q=($('orderSearch')?.value||'').toLowerCase(),f=$('orderFilter')?.value||'';const arr=data.orders.filter(o=>(!f||o.status===f)&&[o.number,o.customer,o.address,o.description].join(' ').toLowerCase().includes(q));$('ordersBody').innerHTML=arr.map(o=>`<tr><td>${o.number}</td><td>${esc(o.customer)}<div class="muted" style="font-size:11px">${esc(o.address||'بدون آدرس')}</div></td><td>${esc(o.description)}</td><td>${money(o.parts)}</td><td>${money(o.labor)}</td><td>${o.due?isoToJalali(o.due):'—'}</td><td><span class="status ${statusClass(o.status)}">${o.status}</span></td><td><button class="btn soft small" onclick="openOrder('${o.id}')">ویرایش</button> <button class="btn danger small" onclick="deleteOrder('${o.id}')">حذف</button></td></tr>`).join('');$('ordersEmpty').hidden=arr.length>0}
+function deleteOrder(id){if(confirm('این سفارش حذف شود؟')){data.orders=data.orders.filter(o=>o.id!==id);save()}}
+function openInvoice(){ $('invoiceForm').reset();setJDate('iDate',today());$('iTax').value=data.settings.defaultTax||0;$('iDiscount').value=0;$('invoiceRows').innerHTML='';addInvoiceRow();addInvoiceRow();calcInvoice();openModal('invoiceModal')}
+function addInvoiceRow(){const d=document.createElement('div');d.className='formgrid invrow';d.style.cssText='grid-template-columns:2fr .7fr 1fr 32px;gap:7px;align-items:end;margin-bottom:8px';d.innerHTML=`<div class="field"><label>شرح کالا / خدمت</label><input class="rname" placeholder="عنوان قلم"></div><div class="field"><label>تعداد</label><input class="rqty" type="number" min="0" value="1" oninput="calcInvoice()"></div><div class="field"><label>قیمت واحد</label><input class="rprice" type="number" min="0" value="0" oninput="calcInvoice()"></div><button type="button" class="close" style="margin-bottom:13px" onclick="this.parentElement.remove();calcInvoice()">×</button>`;$('invoiceRows').appendChild(d)}
+function invoiceTotals(){let sub=0;document.querySelectorAll('.invrow').forEach(r=>sub+=(+r.querySelector('.rqty').value||0)*(+r.querySelector('.rprice').value||0));let discount=Math.max(0,+$('iDiscount').value||0),base=Math.max(0,sub-discount),tax=base*(Math.max(0,+$('iTax').value||0)/100);return{sub,discount,tax,total:base+tax,taxRate:Math.max(0,+$('iTax').value||0)}}
+function calcInvoice(){if(!$('invoiceRows'))return;const t=invoiceTotals();$('invoiceCalc').textContent=`جمع جزء: ${money(t.sub)} ${data.settings.currency}  |  تخفیف: ${money(t.discount)}  |  مالیات: ${money(t.tax)}  |  مبلغ نهایی: ${money(t.total)} ${data.settings.currency}`}
+$('invoiceForm').onsubmit=e=>{e.preventDefault();const invoiceDate=readJDate('iDate');if(invoiceDate===null)return;const rows=[...document.querySelectorAll('.invrow')].map(r=>({name:r.querySelector('.rname').value.trim(),qty:+r.querySelector('.rqty').value||0,price:+r.querySelector('.rprice').value||0})).filter(r=>r.name&&r.qty>0);if(!rows.length){toast('حداقل یک قلم معتبر وارد کنید');return}const t=invoiceTotals(),inv={id:uid(),number:'F-'+String(Date.now()).slice(-6),type:$('iType').value,customer:$('iCustomer').value,phone:$('iPhone').value,date:invoiceDate,rows,...t};data.invoices.unshift(inv);data.transactions.unshift({id:uid(),type:'درآمد',amount:t.total,category:'فروش',date:inv.date,person:inv.customer,description:'ثبت خودکار از '+inv.number,source:inv.id});save();closeModal('invoiceModal');showPage('invoices');renderInvoicePreview(inv.id);toast('فاکتور ذخیره شد')}
+function renderInvoices(){$('invoicesBody').innerHTML=data.invoices.map(i=>`<tr><td>${i.number}</td><td>${i.type}</td><td>${esc(i.customer)}</td><td>${isoToJalali(i.date)}</td><td>${money(i.total)}</td><td><button class="btn soft small" onclick="renderInvoicePreview('${i.id}')">نمایش / چاپ</button> <button class="btn danger small" onclick="deleteInvoice('${i.id}')">حذف</button></td></tr>`).join('');$('invoicesEmpty').hidden=data.invoices.length>0}
+function renderInvoicePreview(id){const i=data.invoices.find(x=>x.id===id);if(!i)return;const s=data.settings;$('invoicePreview').hidden=false;$('invoicePreview').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>${esc(s.shopName||'فروشگاه')}</h2><div style="font-size:11px;color:#68748a">${esc(s.shopAddress||'')}<br>${esc(s.shopPhone||'')}</div></div><div style="text-align:left"><h2>${i.type}</h2><div>شماره: ${i.number}</div><div>تاریخ: ${isoToJalali(i.date)}</div></div></div><hr style="border:0;border-top:1px solid #e5e9f0;margin:20px 0"><div>مشتری: <b>${esc(i.customer)}</b>　 تلفن: ${esc(i.phone||'—')}</div><table style="margin-top:16px"><thead><tr><th>ردیف</th><th>شرح</th><th>تعداد</th><th>قیمت واحد</th><th>مبلغ</th></tr></thead><tbody>${i.rows.map((r,n)=>`<tr><td>${n+1}</td><td>${esc(r.name)}</td><td>${money(r.qty)}</td><td>${money(r.price)}</td><td>${money(r.qty*r.price)}</td></tr>`).join('')}</tbody></table><div class="invoice-summary"><div>جمع جزء: ${money(i.sub)} ${s.currency}</div><div>تخفیف: ${money(i.discount)} ${s.currency}</div><div>مالیات: ${money(i.tax)} ${s.currency}</div><hr><b>مبلغ نهایی: ${money(i.total)} ${s.currency}</b></div><div class="no-print" style="margin-top:20px;display:flex;gap:8px"><button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="$('invoicePreview').hidden=true">بستن پیش‌نمایش</button></div>`;$('invoicePreview').scrollIntoView({behavior:'smooth',block:'start'})}
+function deleteInvoice(id){if(confirm('فاکتور حذف شود؟ (تراکنش درآمد خودکار آن نیز حذف می‌شود)')){data.invoices=data.invoices.filter(i=>i.id!==id);data.transactions=data.transactions.filter(t=>t.source!==id);save();renderInvoices();$('invoicePreview').hidden=true}}
+function openTransaction(){$('txForm').reset();setJDate('tDate',today());openModal('txModal')}
+$('txForm').onsubmit=e=>{e.preventDefault();const txDate=readJDate('tDate');if(txDate===null)return;data.transactions.unshift({id:uid(),type:$('tType').value,amount:+$('tAmount').value,category:$('tCategory').value,date:txDate,person:$('tPerson').value,description:$('tDescription').value});save();closeModal('txModal');toast('تراکنش ثبت شد')}
+function renderTransactions(){const q=($('txSearch')?.value||'').toLowerCase(),f=$('txTypeFilter')?.value||'',m=$('txMonthFilter')?.value||'';const months=[...new Set(data.transactions.map(t=>(t.date||'').slice(0,7)).filter(Boolean))].sort().reverse();if($('txMonthFilter')){$('txMonthFilter').innerHTML='<option value="">همه ماه‌ها</option>'+months.map(x=>`<option value="${x}" ${m===x?'selected':''}>${isoToJalali(x+'-01').slice(0,7)}</option>`).join('')};const arr=data.transactions.filter(t=>(!f||t.type===f)&&(!m||(t.date||'').startsWith(m))&&[t.person,t.description,t.category].join(' ').toLowerCase().includes(q));$('transactionsBody').innerHTML=arr.map(t=>`<tr><td>${t.date?isoToJalali(t.date):'—'}</td><td><span class="status ${t.type==='هزینه'||t.type==='بدهکاری'?'wait':'done'}">${t.type}</span></td><td>${esc(t.category)}</td><td>${esc(t.description||'—')}</td><td>${esc(t.person||'—')}</td><td>${money(t.amount)} ${data.settings.currency}</td><td><button class="btn danger small" onclick="deleteTx('${t.id}')">حذف</button></td></tr>`).join('');$('transactionsEmpty').hidden=arr.length>0}
+function deleteTx(id){if(confirm('این تراکنش حذف شود؟')){data.transactions=data.transactions.filter(t=>t.id!==id);save()}}
+function totals(){const income=data.transactions.filter(t=>t.type==='درآمد'||t.type==='بستانکاری').reduce((a,t)=>a+t.amount,0),expense=data.transactions.filter(t=>t.type==='هزینه'||t.type==='بدهکاری').reduce((a,t)=>a+t.amount,0);return{income,expense,profit:income-expense,balance:data.transactions.filter(t=>t.type==='بدهکاری').reduce((a,t)=>a+t.amount,0)-data.transactions.filter(t=>t.type==='بستانکاری').reduce((a,t)=>a+t.amount,0)}}
+function renderReports(){const t=totals();$('repIncome').textContent=money(t.income);$('repExpense').textContent=money(t.expense);$('repProfit').textContent=money(t.profit);$('repCount').textContent=money(data.transactions.length);const cats={};data.transactions.filter(x=>x.type==='هزینه').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);$('categoryReport').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v)} ${data.settings.currency}</td></tr>`).join('')||'<tr><td colspan="2">داده‌ای برای نمایش نیست.</td></tr>';drawChart('reportChart')}
+function drawChart(id){const months=[];const d=new Date();for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}const vals=months.map(m=>({m,inc:data.transactions.filter(t=>t.type==='درآمد'&&t.date.startsWith(m)).reduce((a,t)=>a+t.amount,0),exp:data.transactions.filter(t=>t.type==='هزینه'&&t.date.startsWith(m)).reduce((a,t)=>a+t.amount,0)}));const max=Math.max(1,...vals.flatMap(v=>[v.inc,v.exp]));$(id).innerHTML=vals.map(v=>`<div class="barcol"><div style="display:flex;align-items:end;gap:3px;height:100%;width:100%;justify-content:center"><div class="bar" title="درآمد ${money(v.inc)}" style="height:${Math.max(3,v.inc/max*90)}%;background:linear-gradient(#7e91ff,#5268e8)"></div><div class="bar" title="هزینه ${money(v.exp)}" style="height:${Math.max(3,v.exp/max*90)}%;background:linear-gradient(#f2c77b,#d99538)"></div></div><small>${new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'short'}).format(new Date(v.m+'-01T12:00:00'))}</small></div>`).join('')}
+function refresh(){renderOrders();renderInvoices();renderTransactions();if($('archive')){ $('archiveOrders').textContent=money(data.orders.length);$('archiveInvoices').textContent=money(data.invoices.length);$('archiveTransactions').textContent=money(data.transactions.length);if($('archive').classList.contains('active'))renderArchive()}const t=totals();$('openOrders').textContent=money(data.orders.filter(o=>o.status!=='تحویل‌شده').length);$('invoiceCount').textContent=money(data.invoices.length);$('incomeTotal').textContent=money(t.income);$('expenseTotal').textContent=money(t.expense);$('accIncome').textContent=money(t.income);$('accExpense').textContent=money(t.expense);$('accProfit').textContent=money(t.profit);$('accBalance').textContent=money(t.balance);$('recentOrders').innerHTML=data.orders.slice(0,5).map(o=>`<tr><td>${o.number}</td><td>${esc(o.customer)}<div class="muted" style="font-size:11px">${esc(o.address||'بدون آدرس')}</div></td><td>${esc(o.description)}</td><td><span class="status ${statusClass(o.status)}">${o.status}</span></td></tr>`).join('')||'<tr><td colspan="4" class="muted">هنوز سفارشی ثبت نشده است.</td></tr>';drawChart('miniChart');if($('settings').classList.contains('active'))fillSettings()}
+function renderArchive(){
+ const q=($('archiveSearch')?.value||'').trim().toLowerCase(),type=$('archiveType')?.value||'all',rows=[];
+ if(type==='all'||type==='orders')data.orders.forEach(o=>rows.push({kind:'سفارش',key:o.number||'—',date:o.date,name:o.customer,desc:o.description+' '+(o.address||''),amount:(+o.parts||0)+(+o.labor||0),id:o.id,raw:o}));
+ if(type==='all'||type==='invoices')data.invoices.forEach(i=>rows.push({kind:'فاکتور',key:i.number||'—',date:i.date,name:i.customer,desc:i.type+' · '+(i.rows||[]).map(r=>r.name).join('، '),amount:i.total,id:i.id,raw:i}));
+ if(type==='all'||type==='transactions')data.transactions.forEach(t=>rows.push({kind:'تراکنش · '+t.type,key:'—',date:t.date,name:t.person,desc:(t.category||'')+' · '+(t.description||''),amount:t.amount,id:t.id,raw:t}));
+ const filtered=rows.filter(r=>[r.kind,r.key,r.date?isoToJalali(r.date):'',r.name,r.desc,r.amount].join(' ').toLowerCase().includes(q));
+ $('archiveBody').innerHTML=filtered.map(r=>`<tr><td>${esc(r.kind)}</td><td>${esc(r.key)}<div class="muted">${r.date?isoToJalali(r.date):'—'}</div></td><td>${esc(r.name||'—')}</td><td>${esc(r.desc||'—')}</td><td>${money(r.amount)} ${esc(data.settings.currency)}</td><td>${r.kind==='سفارش'?`<button class="btn soft small" onclick="openOrder('${r.id}')">ویرایش</button>`:r.kind==='فاکتور'?`<button class="btn soft small" onclick="editInvoice('${r.id}')">ویرایش</button> <button class="btn secondary small" onclick="renderInvoicePreview('${r.id}');showPage('invoices')">نمایش / چاپ</button>`:`<button class="btn soft small" onclick="editTransaction('${r.id}')">ویرایش</button>`} <button class="btn danger small" onclick="archiveDelete('${r.kind}','${r.id}')">حذف</button></td></tr>`).join('');$('archiveEmpty').hidden=filtered.length>0;
+}
+function archiveDelete(kind,id){if(kind==='سفارش')deleteOrder(id);else if(kind==='فاکتور')deleteInvoice(id);else deleteTx(id);renderArchive()}
+function editInvoice(id){
+ const inv=data.invoices.find(x=>x.id===id);if(!inv)return;
+ const customer=prompt('نام مشتری',inv.customer||'');if(customer===null)return;
+ const phone=prompt('شماره تماس',inv.phone||'');if(phone===null)return;
+ const dateText=prompt('تاریخ شمسی (مثلاً ۱۴۰۵/۰۹/۲۳)',isoToJalali(inv.date)||'');if(dateText===null)return;
+ const date=jalaliToISO(dateText);if(!date){alert('تاریخ شمسی معتبر نیست.');return}
+ const rows=(inv.rows||[]).map((r,n)=>{const name=prompt(`شرح قلم ${n+1}`,r.name);if(name===null)return null;const qty=prompt(`تعداد ${n+1}`,String(r.qty));if(qty===null)return null;const price=prompt(`قیمت واحد قلم ${n+1}`,String(r.price));if(price===null)return null;if(!name.trim()||Number(qty)<=0||Number(price)<0||!Number.isFinite(Number(qty))||!Number.isFinite(Number(price)))throw new Error('اطلاعات یکی از اقلام معتبر نیست.');return{name:name.trim(),qty:Number(qty),price:Number(price)}});
+ if(rows.some(x=>x===null))return;
+ try{inv.customer=customer.trim();inv.phone=phone;inv.date=date;inv.rows=rows;inv.sub=rows.reduce((a,r)=>a+r.qty*r.price,0);inv.discount=Math.min(inv.sub,Math.max(0,Number(inv.discount)||0));const base=inv.sub-inv.discount;const taxRate=Number.isFinite(Number(inv.taxRate))?Number(inv.taxRate)/100:(inv.sub>0?(Number(inv.tax)||0)/(Math.max(0,Number(inv.sub)-Number(inv.discount))||1):0);inv.tax=base*taxRate;inv.total=base+inv.tax;const tx=data.transactions.find(t=>t.source===id);if(tx){tx.amount=inv.total;tx.date=inv.date;tx.person=inv.customer;tx.description='ثبت خودکار از '+inv.number}save();toast('فاکتور ویرایش شد')}catch(e){alert(e.message||'ویرایش انجام نشد.')}
+}
+function editTransaction(id){const t=data.transactions.find(x=>x.id===id);if(!t)return;const type=prompt('نوع تراکنش: درآمد، هزینه، بدهکاری یا بستانکاری',t.type);if(type===null)return;if(!['درآمد','هزینه','بدهکاری','بستانکاری'].includes(type)){alert('نوع واردشده معتبر نیست.');return}const amount=prompt('مبلغ',String(t.amount));if(amount===null)return;if(!Number.isFinite(Number(amount))||Number(amount)<=0){alert('مبلغ معتبر وارد کنید.');return}const person=prompt('طرف حساب',t.person||'');if(person===null)return;const description=prompt('شرح',t.description||'');if(description===null)return;t.type=type;t.amount=Number(amount);t.person=person;t.description=description;save();toast('تراکنش ویرایش شد')}
+function printArchive(kind='all'){
+ const titleMap={all:'گزارش جامع اطلاعات فروشگاه',orders:'گزارش سفارش‌ها',invoices:'گزارش فاکتورها',transactions:'گزارش تراکنش‌ها'},title=titleMap[kind]||titleMap.all;
+ const sections=[];
+ if(kind==='all'||kind==='orders')sections.push(`<h2>سفارش‌ها (${data.orders.length})</h2><table><thead><tr><th>شماره</th><th>تاریخ</th><th>مشتری</th><th>تلفن</th><th>آدرس</th><th>شرح</th><th>قطعات</th><th>دستمزد</th><th>وضعیت</th><th>یادداشت</th></tr></thead><tbody>${data.orders.map(o=>`<tr><td>${esc(o.number)}</td><td>${o.date?isoToJalali(o.date):'—'}</td><td>${esc(o.customer)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${esc(o.description)}</td><td>${money(o.parts)}</td><td>${money(o.labor)}</td><td>${esc(o.status)}</td><td>${esc(o.note)}</td></tr>`).join('')}</tbody></table>`);
+ if(kind==='all'||kind==='invoices')sections.push(`<h2>فاکتورها (${data.invoices.length})</h2><table><thead><tr><th>شماره</th><th>نوع</th><th>تاریخ</th><th>مشتری</th><th>تلفن</th><th>اقلام</th><th>جمع جزء</th><th>تخفیف</th><th>مالیات</th><th>مبلغ نهایی</th></tr></thead><tbody>${data.invoices.map(i=>`<tr><td>${esc(i.number)}</td><td>${esc(i.type)}</td><td>${i.date?isoToJalali(i.date):'—'}</td><td>${esc(i.customer)}</td><td>${esc(i.phone)}</td><td>${(i.rows||[]).map(r=>esc(r.name)+' × '+money(r.qty)).join('، ')}</td><td>${money(i.sub)}</td><td>${money(i.discount)}</td><td>${money(i.tax)}</td><td>${money(i.total)}</td></tr>`).join('')}</tbody></table>`);
+ if(kind==='all'||kind==='transactions')sections.push(`<h2>تراکنش‌ها (${data.transactions.length})</h2><table><thead><tr><th>تاریخ</th><th>نوع</th><th>دسته‌بندی</th><th>شرح</th><th>طرف حساب</th><th>مبلغ</th></tr></thead><tbody>${data.transactions.map(t=>`<tr><td>${t.date?isoToJalali(t.date):'—'}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${esc(t.description)}</td><td>${esc(t.person)}</td><td>${money(t.amount)} ${esc(data.settings.currency)}</td></tr>`).join('')}</tbody></table>`);
+ const w=window.open('','_blank');if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return}w.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#182235}h1{font-size:20px}h2{font-size:16px;margin:26px 0 8px}p{line-height:2}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:20px}th,td{border:1px solid #ccd3df;padding:6px;text-align:right;vertical-align:top}th{background:#edf1f8}header{border-bottom:2px solid #5268e8;padding-bottom:12px}@media print{body{padding:0}table{page-break-inside:auto}tr{page-break-inside:avoid}h2{page-break-after:avoid}}</style></head><body><header><h1>${title}</h1><p>${esc(data.settings.shopName||'فروشگاه')} · ${esc(data.settings.shopPhone||'')} · تاریخ تهیه: ${isoToJalali(today())}</p></header>${sections.join('')||'<p>اطلاعاتی برای گزارش وجود ندارد.</p>'}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close();
+}
+function fillSettings(){for(const k of ['shopName','shopPhone','shopAddress','defaultTax','currency'])$(k).value=data.settings[k]??''}
+function saveSettings(){data.settings={shopName:$('shopName').value,shopPhone:$('shopPhone').value,shopAddress:$('shopAddress').value,defaultTax:+$('defaultTax').value||0,currency:$('currency').value};save();toast('تنظیمات ذخیره شد')}
+function backupData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='store-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('نسخه پشتیبان آماده شد')}
+function restoreData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.orders)||!Array.isArray(x.invoices)||!Array.isArray(x.transactions))throw Error();data={...data,...x};save();toast('اطلاعات بازیابی شد')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};r.readAsText(f)}
+function exportCSV(){const rows=[['date','type','category','description','person','amount'],...data.transactions.map(t=>[t.date,t.type,t.category,t.description,t.person,t.amount])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='transactions.csv';a.click();URL.revokeObjectURL(a.href)}
+
+function labelResponsiveTables(){
+ document.querySelectorAll('.page table').forEach(table=>{
+  const labels=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  table.querySelectorAll('tbody tr').forEach(tr=>{
+   [...tr.children].forEach((td,i)=>{
+    if(td.tagName==='TD' && !td.hasAttribute('colspan') && labels[i]) td.setAttribute('data-label',labels[i]);
+   });
+  });
+ });
+}
+const tableLabelObserver=new MutationObserver(()=>labelResponsiveTables());
+document.querySelectorAll('.page').forEach(p=>tableLabelObserver.observe(p,{childList:true,subtree:true}));
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('store_theme',document.body.classList.contains('dark')?'dark':'light');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾'};
+if(localStorage.getItem('store_theme')==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀'}
+(async()=>{await load();try{await writeIndexedState()}catch(e){console.warn('IndexedDB migration:',e)}try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(e){}fillSettings();refresh();labelResponsiveTables();const st=$('storageStatus');if(st)st.textContent='آماده · ذخیره‌سازی محلی فعال';})().catch(e=>{console.error(e);const st=$('storageStatus');if(st)st.textContent='خطا در بارگذاری اطلاعات';});
+window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}});
+</script>
+</body></html>
