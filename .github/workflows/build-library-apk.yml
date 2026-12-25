@@ -184,7 +184,7 @@ jobs:
             [flashlight-dic]=690a2724eedf2dc240d23dd1ce6eef396dd77af4
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
-            [notebook-]=e21fb38be52c2758dc322b55361e8da78c1c32cb
+            [notebook-]=9110901c5c7715e9d1eba18c39647419ab2ba3f3
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
