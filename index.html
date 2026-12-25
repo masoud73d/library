@@ -541,6 +541,32 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   }
 }
 
+/* قطب‌نما — جلد هماهنگ با کتابخانه دوم، نماد در بالای محدوده امن و عنوان کوتاه زیر آن */
+.second-library-book.qotba-nama{
+  left:76.0%;top:58.0%;width:13.5%;height:8.7%;
+  display:block;box-sizing:border-box;padding:1px 2px 2px;
+  overflow:hidden;contain:paint;
+}
+.second-library-book.qotba-nama .book-emblem{
+  position:absolute;top:2px;left:50%;right:auto;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;
+  width:30px;height:30px;min-width:30px;min-height:30px;
+  margin:0;padding:0;overflow:visible;font-size:27px;line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.42));
+}
+.second-library-book.qotba-nama .book-title{
+  position:absolute;top:35px;left:2px;right:2px;
+  width:auto;height:17px;max-width:none;max-height:none;
+  display:flex;align-items:flex-start;justify-content:center;
+  margin:0;padding:0;font-size:11px;line-height:14px;font-weight:900;
+  text-align:center;text-align-last:center;direction:rtl;
+  white-space:nowrap;overflow:hidden;overflow-wrap:normal;word-break:keep-all;
+}
+@media(max-width:380px){
+  .second-library-book.qotba-nama .book-emblem{top:2px;width:27px;height:27px;min-width:27px;min-height:27px;font-size:24px}
+  .second-library-book.qotba-nama .book-title{top:32px;font-size:10px;line-height:13px}
+}
+
 /* نت‌بان: نماد کره زمین و سپر؛ نماد بالا و عنوان کوتاه زیر آن، بدون قاب اضافه */
 .second-library-book.netban{
   left:43.1%;top:58.0%;width:14.85%;height:8.7%;
@@ -1663,6 +1689,10 @@ align-items: center;
       </span>
       <span class="book-title">دفترچه</span>
     </button>
+    <button class="second-library-book qotba-nama" type="button" aria-label="قطب‌نما و قبله‌نما" onclick="openBook(38)">
+      <span class="book-emblem" aria-hidden="true">🧭</span>
+      <span class="book-title">قطب‌نما</span>
+    </button>
   </div>
   <button class="second-library-back" type="button" onclick="closeSecondLibrary()">📚 کتابخانه اول</button>
   <button class="exit-button" type="button" onclick="showExitConfirm()">خروج از برنامه</button>
@@ -1837,7 +1867,8 @@ const books = [
   { name: "زمین‌شناسی سه‌بعدی", url: "https://masoud73d.github.io/earth-/" },
   { name: "حافظ", url: "https://masoud73d.github.io/hafez/" },
   { name: "اینترنت", url: "https://masoud73d.github.io/internet/" },
-  { name: "دفترچه", url: "https://masoud73d.github.io/notebook-/" }
+  { name: "دفترچه", url: "https://masoud73d.github.io/notebook-/" },
+  { name: "قطب‌نما و قبله‌نما", url: "https://masoud73d.github.io/qotb-nama/" }
 ];
 
 let activeUrl = "";
@@ -2147,8 +2178,8 @@ function openBook(index) {
   // آشپزی نیز مانند سایر ابزارها از نسخه بسته‌بندی‌شده داخل APK باز می‌شود و به اینترنت وابسته نیست.
   let targetUrl = book.url;
   try {
-    if (window.AndroidApp && index >= 0 && index < 38) {
-      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet","notebook-"];
+    if (window.AndroidApp && index >= 0 && index < 39) {
+      const localTools = ["jadval-tanavobi","darooshenas","taghvim","etela-ate-system-","azmayeshgah","ghoree-keshi","calculator","Khodshenasi-va-taghvim","adad-khan","Taas","Qr.Code","Colors","Text-reader","dictionary","motarjeme-ramzi","weather","Jaahaan-shenasi","markaz-zaman","fasle-yab","attari","daneshnameye-moein","iran-shenasi","ashpazi","janevar-shenasi","human-anatomy","cosmos","tarikh","sang-shenasi","physics-and-electronic","katibe","flashlight-dic","coding-",null,"music-academy",null,null,"internet","notebook-","qotb-nama"];
       if (localTools[index]) {
         targetUrl = "https://appassets.androidplatform.net/assets/offline/tools/" +
           localTools[index] + "/index.html";
