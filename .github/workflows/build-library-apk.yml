@@ -186,7 +186,7 @@ jobs:
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
             [notebook-]=0be3540318e246ee86e8b299043ae1835e4f1576
-            [qotb-nama]=ef9f826db38e36780593368ca99094d3affcd449
+            [qotb-nama]=ad399e0f1b588bc5fd0c63a540235e699b65a78d
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
@@ -819,6 +819,8 @@ jobs:
           grep -q "navigator.mediaDevices" "$ROOT/tools/qotb-nama/index.html"
           grep -q "deviceorientationabsolute" "$ROOT/tools/qotb-nama/index.html"
           grep -q "function onAbsoluteOrientation" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "DeviceOrientationEvent.requestPermission(true)" "$ROOT/tools/qotb-nama/index.html"
+          grep -q "smoothHeading=norm(smoothHeading+signed(magneticHeading-smoothHeading)*.22)" "$ROOT/tools/qotb-nama/index.html"
                     test -s "$ROOT/tools/internet/index.html"
           grep -q "بررسی امنیت و اعتبار وب‌سایت" "$ROOT/tools/internet/index.html"
           grep -q "window.__libraryHandleAndroidBack" "$ROOT/tools/internet/index.html"
