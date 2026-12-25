@@ -1279,6 +1279,15 @@ align-items: center;
   }
 }
 
+
+/* کنترل‌های مشترک کتابخانه دوم: فهرست، درباره من و اعلان نسخه جدید */
+.second-library-tools{position:absolute;z-index:10025;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:94%;padding:6px;border:1px solid rgba(238,197,126,.65);border-radius:14px;background:rgba(28,14,7,.88);box-shadow:0 5px 18px #0009;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);line-height:1}
+.second-library-tools button{min-height:32px;padding:7px 11px;border:1px solid #d5a45e;border-radius:9px;color:#fff0d2;background:linear-gradient(145deg,#70451f,#321b0d);font:700 11px Tahoma,Arial,sans-serif;white-space:nowrap}
+.second-library-tools button:active{transform:scale(.97)}
+.second-library-screen .update-banner.second-library-update-banner{position:absolute;z-index:10025;top:56px;left:4%;width:92%;min-height:44px;padding:5px 7px;border-radius:12px;box-shadow:0 5px 18px #0009}
+.second-library-screen .update-banner.second-library-update-banner[hidden]{display:none}
+@media(max-width:380px){.second-library-tools{top:7px;gap:4px;padding:4px}.second-library-tools button{min-height:29px;padding:6px 8px;font-size:10px}.second-library-screen .update-banner.second-library-update-banner{top:49px;left:3%;width:94%;gap:4px;padding:4px 5px}.second-library-screen .update-banner-download{padding:4px 6px;font-size:8px}}
+
 </style>
 </head>
 
@@ -1370,6 +1379,19 @@ align-items: center;
 <button class="first-library-entry" id="firstLibraryEntry" type="button" onclick="openSecondLibrary()">📚 کتاب خونه دوم</button>
 
 <div class="second-library-screen" id="secondLibraryScreen" aria-label="کتابخانه دوم">
+  <nav class="second-library-tools" aria-label="ابزارهای کتابخانه">
+    <button type="button" onclick="showList()">☷ فهرست کتاب‌ها</button>
+    <button type="button" onclick="showAbout()">ⓘ درباره من</button>
+  </nav>
+  <section class="update-banner second-library-update-banner" id="updateBannerSecond" hidden aria-live="polite">
+    <span class="update-banner-icon" aria-hidden="true">🚀</span>
+    <div class="update-banner-copy">
+      <span class="update-banner-title">نسخه جدید منتشر شد!</span>
+      <span class="update-banner-version" id="bannerVersionSecond"></span>
+    </div>
+    <button class="update-banner-download" id="bannerDownloadSecond" type="button" onclick="beginUpdateDownload()">⬇ دانلود نسخه جدید</button>
+    <button class="update-banner-close" type="button" aria-label="بستن اعلان" onclick="document.getElementById('updateBannerSecond').hidden=true">×</button>
+  </section>
   <div class="second-library-scene">
     <img class="second-library-image" id="secondLibraryImage" alt="کتابخانه دوم" draggable="false">
     <button class="second-library-book herbs" type="button" aria-label="گیاهان دارویی" onclick="openBook(19)">
@@ -2052,9 +2074,10 @@ let updateBannerRetryCount = 0;
 let updateBannerRetryTimer = null;
 
 async function checkUpdateBanner() {
-  const banner = document.getElementById("updateBanner");
-  const version = document.getElementById("bannerVersion");
-  const download = document.getElementById("bannerDownload");
+  const banners = [
+    { banner: document.getElementById("updateBanner"), version: document.getElementById("bannerVersion"), download: document.getElementById("bannerDownload") },
+    { banner: document.getElementById("updateBannerSecond"), version: document.getElementById("bannerVersionSecond"), download: document.getElementById("bannerDownloadSecond") }
+  ].filter(item => item.banner && item.version && item.download);
 
   try {
     const info = await fetchUpdateInfo();
@@ -2067,22 +2090,26 @@ async function checkUpdateBanner() {
     const needsUpdate = installedVersion
       ? isNewerVersion(info.version, installedVersion)
       : isAndroidApp;
+    const shouldShow = info.published === true && validUrl && needsUpdate;
 
-    if (info.published === true && validUrl && needsUpdate) {
-      version.textContent = "نسخه " + info.version;
-      download.dataset.downloadUrl = info.downloadUrl;
-      download.dataset.version = info.version;
-      banner.hidden = false;
-    } else {
-      banner.hidden = true;
-    }
+    banners.forEach(({banner, version, download}) => {
+      banner.hidden = !shouldShow;
+      if (shouldShow) {
+        version.textContent = "نسخه " + info.version;
+        download.dataset.downloadUrl = info.downloadUrl;
+        download.dataset.version = info.version;
+      } else {
+        download.dataset.downloadUrl = "";
+        download.dataset.version = "";
+      }
+    });
     updateBannerRetryCount = 0;
     if (updateBannerRetryTimer) {
       clearTimeout(updateBannerRetryTimer);
       updateBannerRetryTimer = null;
     }
   } catch (error) {
-    banner.hidden = true;
+    banners.forEach(({banner}) => { banner.hidden = true; });
     // The app may have opened its offline copy before the connection was ready.
     // Retry a few times, and also retry immediately when connectivity returns.
     if (!updateBannerRetryTimer) {
@@ -2471,7 +2498,9 @@ function pollUpdateDownload(){
  }catch(e){}
 }
 function beginUpdateDownload(){
- const banner=document.getElementById("bannerDownload"),modal=document.getElementById("updateDownload");
+ const modal=document.getElementById("updateDownload");
+ const banners=Array.from(document.querySelectorAll(".update-banner:not([hidden]) .update-banner-download"));
+ const banner=banners.find(item=>item.dataset.downloadUrl)||document.getElementById("bannerDownload");
  const url=(modal&&!modal.hidden&&modal.dataset.downloadUrl)||(banner&&banner.dataset.downloadUrl)||"";
  const version=(modal&&!modal.hidden&&modal.dataset.version)||(banner&&banner.dataset.version)||"";
  if(!url){document.getElementById("updateStatus").textContent="نشانی دانلود معتبر در دسترس نیست.";return;}
