@@ -589,6 +589,8 @@ body.second-library-active .scene{transform:translate3d(0,0,0) perspective(1200p
   .second-library-book.netban .book-emblem{top:2px;width:28px;height:28px;min-width:28px;min-height:28px}
   .second-library-book.netban .book-title{top:32px;font-size:11px;line-height:14px}
 }
+/* پنجره دانلود باید روی صفحه دوم هم دیده شود؛ لایه صفحه دوم z-index بالاتری از overlay عمومی دارد. */
+#updateOverlay{z-index:10040}
 #appOverlay{z-index:10030}
  .second-library-screen .exit-button{position:fixed;left:50%;bottom:2.2%;top:auto;transform:translateX(-50%);z-index:4;min-width:170px} .second-library-screen .exit-button:active{transform:translateX(-50%) scale(.97)}
 @media(prefers-reduced-motion:reduce){.scene,.second-library-screen,.second-library-screen:before,.second-library-image{transition-duration:.01ms!important}}
