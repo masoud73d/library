@@ -1,7 +1,7 @@
 {
-  "version": "1.0.931",
+  "version": "1.0.932",
   "published": true,
-  "downloadUrl": "https://github.com/masoud73d/library/releases/download/v1.0.931/library-1.0.931.apk",
-  "releaseNotes": "صدای بوق مورس به‌صورت پیش‌فرض خاموش شد؛ هم‌زمان‌سازی بهتر صدای بوق با چراغ‌قوه و حفظ مکث ۳۵۰ میلی‌ثانیه‌ای بین علامت‌ها.",
-  "updatedAt": "2026-12-25T22:18:10Z"
+  "downloadUrl": "https://github.com/masoud73d/library/releases/download/v1.0.932/library-1.0.932.apk",
+  "releaseNotes": "جدول ۳۲ حرف فارسی مترجم مورس مطابق مرجع Morse24 اصلاح شد و راهنمای خواندن پایین صفحه نیز با همین جدول هماهنگ شد؛ جدول انگلیسی و اعداد بدون تغییر ماندند.",
+  "updatedAt": "2026-12-25T22:49:02Z"
 }
