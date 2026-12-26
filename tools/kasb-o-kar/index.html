@@ -418,8 +418,36 @@ function printArchive(kind='all'){
 }
 function fillSettings(){for(const k of ['shopName','shopPhone','shopAddress','defaultTax','currency'])$(k).value=data.settings[k]??''}
 function saveSettings(){data.settings={shopName:$('shopName').value,shopPhone:$('shopPhone').value,shopAddress:$('shopAddress').value,defaultTax:+$('defaultTax').value||0,currency:$('currency').value};save();toast('تنظیمات ذخیره شد')}
-function backupData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='store-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('نسخه پشتیبان آماده شد')}
-function restoreData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.orders)||!Array.isArray(x.invoices)||!Array.isArray(x.transactions))throw Error();data={...data,...x};save();toast('اطلاعات بازیابی شد')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};r.readAsText(f)}
+async function backupData(){
+ try{
+  const payload={format:'kasbyar-backup',version:1,createdAt:new Date().toISOString(),data};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  if(!blob.size)throw new Error('empty-backup');
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='kasb-yar-backup-'+today()+'.json';a.style.display='none';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('فایل پشتیبان آماده دانلود است');
+ }catch(err){toast('ساخت فایل پشتیبان انجام نشد؛ دوباره تلاش کنید')}
+}
+async function restoreData(e){
+ const input=e.target,f=input.files&&input.files[0];if(!f)return;
+ const previous=data;
+ try{
+  if(f.size>20*1024*1024)throw new Error('فایل پشتیبان بیش از حد بزرگ است.');
+  const textContent=await f.text();
+  const parsed=JSON.parse(textContent);
+  const x=parsed&&parsed.format==='kasbyar-backup'?parsed.data:parsed;
+  if(!x||typeof x!=='object'||Array.isArray(x)||!Array.isArray(x.orders)||!Array.isArray(x.invoices)||!Array.isArray(x.transactions))throw new Error('ساختار فایل پشتیبان معتبر نیست.');
+  if(x.settings!==undefined&&(!x.settings||typeof x.settings!=='object'||Array.isArray(x.settings)))throw new Error('بخش تنظیمات فایل پشتیبان معتبر نیست.');
+  data={...previous,...x,orders:x.orders,invoices:x.invoices,transactions:x.transactions,settings:{...previous.settings,...(x.settings||{})}};
+  const snapshot=JSON.stringify(data);
+  try{localStorage.setItem(KEY,snapshot);localStorage.setItem(KEY+'_time',String(Date.now()))}catch(storageError){data=previous;throw new Error('فضای ذخیره‌سازی دستگاه کافی یا در دسترس نیست؛ اطلاعات قبلی حفظ شد.')}
+  try{await writeIndexedState()}catch(dbError){/* نسخه localStorage به‌عنوان مسیر جایگزین ذخیره شده است. */}
+  refresh();toast('اطلاعات با موفقیت بازیابی شد');
+ }catch(err){data=previous;const message=err instanceof SyntaxError?'محتوای فایل JSON قابل خواندن نیست.':(err.message||'فایل پشتیبان معتبر نیست.');toast(message)}
+ finally{input.value=''}
+}
 function exportCSV(){const rows=[['date','type','category','description','person','amount'],...data.transactions.map(t=>[t.date,t.type,t.category,t.description,t.person,t.amount])];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='transactions.csv';a.click();URL.revokeObjectURL(a.href)}
 
 function labelResponsiveTables(){
