@@ -825,14 +825,23 @@ public class MainActivity extends Activity {
 
         String scheme = uri.getScheme();
 
-        if (scheme == null ||
-                (!scheme.equals("http") && !scheme.equals("https"))) {
-            return;
-        }
+        if (scheme == null) return;
 
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-            startActivity(intent);
+            if ("mailto".equalsIgnoreCase(scheme)) {
+                // Open the user's installed email app directly in compose mode.
+                Intent emailIntent = new Intent(Intent.ACTION_SENDTO, uri);
+                startActivity(emailIntent);
+                return;
+            }
+
+            if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+            }
+        } catch (android.content.ActivityNotFoundException e) {
+            // No email/browser handler is installed; keep the app stable.
+            e.printStackTrace();
         } catch (Exception e) {
             e.printStackTrace();
         }
