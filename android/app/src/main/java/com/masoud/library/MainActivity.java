@@ -87,6 +87,9 @@ public class MainActivity extends Activity {
     private volatile File downloadedUpdateFile = null;
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
+    private static final int KASBYAR_BACKUP_REQUEST_CODE = 1007;
+    private byte[] pendingKasbyarBackupBytes;
+    private String pendingKasbyarBackupName = "kasb-yar-backup.json";
 
     private static final String WEBSITE_URL =
             "https://masoud73d.github.io/library/";
@@ -808,6 +811,19 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { return false; }
     }
 
+    private void notifyKasbyarBackupResult(boolean success, String message) {
+        runOnUiThread(() -> {
+            if (webView == null) return;
+            String safe = JSONObject.quote(message == null ? "" : message);
+            String script = "(function(){var m=" + safe + ";try{"
+                    + "var f=document.getElementById('appFrame');"
+                    + "if(f&&f.contentWindow&&typeof f.contentWindow.toast==='function')f.contentWindow.toast(m);"
+                    + "else if(typeof window.toast==='function')window.toast(m);"
+                    + "}catch(e){}})();";
+            webView.evaluateJavascript(script, null);
+        });
+    }
+
     private boolean isTrustedLibraryPageLoaded() {
         if (trustedLocalPageLoaded) return true;
         WebView current = webView;
@@ -910,6 +926,36 @@ public class MainActivity extends Activity {
     }
 
     private class AndroidBridge {
+
+        @JavascriptInterface
+        public void saveKasbyarBackup(String base64, String filename) {
+            if (!isTrustedLibraryPageLoaded() || base64 == null || base64.length() > 28_000_000) {
+                notifyKasbyarBackupResult(false, "درخواست ذخیره فایل معتبر نیست.");
+                return;
+            }
+            runOnUiThread(() -> {
+                try {
+                    byte[] bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                    if (bytes.length == 0 || bytes.length > 20 * 1024 * 1024) {
+                        notifyKasbyarBackupResult(false, "حجم فایل پشتیبان نامعتبر است.");
+                        return;
+                    }
+                    pendingKasbyarBackupBytes = bytes;
+                    String safeName = (filename == null ? "kasb-yar-backup.json" : filename)
+                            .replaceAll("[^A-Za-z0-9._-]", "_");
+                    if (!safeName.toLowerCase(Locale.ROOT).endsWith(".json")) safeName += ".json";
+                    pendingKasbyarBackupName = safeName;
+                    Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    create.addCategory(Intent.CATEGORY_OPENABLE);
+                    create.setType("application/json");
+                    create.putExtra(Intent.EXTRA_TITLE, pendingKasbyarBackupName);
+                    startActivityForResult(create, KASBYAR_BACKUP_REQUEST_CODE);
+                } catch (Exception error) {
+                    pendingKasbyarBackupBytes = null;
+                    notifyKasbyarBackupResult(false, "باز کردن محل ذخیره فایل ممکن نشد.");
+                }
+            });
+        }
 
         public void speakText(String text, String languageTag) {
             if (text == null || text.trim().isEmpty()) {
@@ -1726,6 +1772,24 @@ public class MainActivity extends Activity {
             Intent data) {
 
         super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == KASBYAR_BACKUP_REQUEST_CODE) {
+            byte[] bytes = pendingKasbyarBackupBytes;
+            pendingKasbyarBackupBytes = null;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && bytes != null) {
+                try (java.io.OutputStream output = getContentResolver().openOutputStream(data.getData(), "w")) {
+                    if (output == null) throw new java.io.IOException("No output stream");
+                    output.write(bytes);
+                    output.flush();
+                    notifyKasbyarBackupResult(true, "فایل پشتیبان با موفقیت ذخیره شد.");
+                } catch (Exception error) {
+                    notifyKasbyarBackupResult(false, "ذخیره فایل ناموفق بود؛ فضای دستگاه را بررسی کنید.");
+                }
+            } else {
+                notifyKasbyarBackupResult(false, "ذخیره فایل پشتیبان لغو شد.");
+            }
+            return;
+        }
 
         if (requestCode == FILE_CHOOSER_REQUEST_CODE
                 && filePathCallback != null) {
