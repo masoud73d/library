@@ -52,6 +52,7 @@ import java.util.Locale;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
+import androidx.webkit.WebSettingsCompat;
 
 public class MainActivity extends Activity {
     // Version-aware update banner release. Camera permission is bridged to Android runtime consent.
@@ -154,6 +155,15 @@ public class MainActivity extends Activity {
                 .build();
 
         WebSettings settings = webView.getSettings();
+
+        // Preserve the carefully authored dark/light colors in bundled tools.
+        // Android's automatic WebView darkening can invert native form controls
+        // (especially select/dropdown text) and make them unreadable in phone dark mode.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, false);
+        } else if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+            WebSettingsCompat.setForceDark(settings, WebSettingsCompat.FORCE_DARK_OFF);
+        }
 
         settings.setJavaScriptEnabled(true);
         settings.setGeolocationEnabled(true);
