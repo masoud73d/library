@@ -167,6 +167,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{di
  .mobile-nav button.active .ico{color:#fff}
 }
 @media(min-width:701px){.mobile-nav-dock{display:none!important}}
+
+/* Kasb-Yar: dedicated full-width mobile app layout */
+html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden}
+body{min-height:100dvh;padding:0 0 20px!important}
+.app{display:block!important;width:100%!important;max-width:100%!important;min-height:100dvh;margin:0!important;grid-template-columns:minmax(0,1fr)!important;overflow-x:hidden}
+.sidebar{display:none!important}
+.main{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:14px 12px 26px!important}
+.topbar{width:100%;min-width:0;gap:8px;margin-bottom:14px}
+.topbar>div:first-child{min-width:0}
+.topbar h1{font-size:18px;overflow-wrap:anywhere}
+.top-actions{flex:0 0 auto}
+.mobile-nav-dock{display:block!important;position:relative;width:100%;max-width:100%;margin:0 0 14px!important;z-index:20}
+.mobile-menu-toggle{width:100%;min-height:46px}
+.mobile-nav{width:100%;max-width:100%;box-sizing:border-box}
+.page{width:100%;min-width:0}
+.page.active{display:block;width:100%}
+.welcome{width:100%;padding:16px;border-radius:16px;margin-bottom:13px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid2{grid-template-columns:minmax(0,1fr);gap:10px}
+.panel,.stat,.module-card{min-width:0;max-width:100%}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formgrid>*{min-width:0}
+.field input,.field select,.field textarea,.filters input,.filters select{min-width:0;max-width:100%}
+.table-wrap{max-width:100%;overflow-x:auto}
+#storageStatus,.side-foot{display:none!important}
+.toast{left:12px;right:12px;bottom:12px;text-align:center;z-index:100}
+@media(max-width:380px){
+ .main{padding-inline:9px!important}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .formgrid .full{grid-column:auto}
+ .stats{gap:7px}
+ .stat{padding:10px}
+ .stat strong{font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -310,8 +345,8 @@ function openStoreDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in
 async function readIndexedState(){const db=await openStoreDB();return new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly'),req=tx.objectStore('records').get('main');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
 async function writeIndexedState(){const db=await openStoreDB();return new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({id:'main',payload:data,updatedAt:Date.now()});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}})}
 function mergeState(x){if(!x)return;data={...data,...x,orders:Array.isArray(x.orders)?x.orders:data.orders,invoices:Array.isArray(x.invoices)?x.invoices:data.invoices,transactions:Array.isArray(x.transactions)?x.transactions:data.transactions,settings:{...data.settings,...(x.settings||{})}}}
-async function load(){try{const x=JSON.parse(localStorage.getItem(KEY));mergeState(x)}catch(e){}try{const saved=await readIndexedState();if(saved&&saved.payload&&saved.updatedAt>Number(localStorage.getItem(KEY+'_time')||0)){mergeState(saved.payload);try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'_time',String(saved.updatedAt))}catch(e){}}}catch(e){console.warn('IndexedDB read:',e)} }
-function save(){const snapshot=JSON.stringify(data);let localOK=true;try{localStorage.setItem(KEY,snapshot);localStorage.setItem(KEY+'_time',String(Date.now()))}catch(e){localOK=false;console.error('Local save failed',e)}writeIndexedState().then(()=>{const el=$('storageStatus');if(el)el.textContent='ذخیره شد · روی دستگاه';}).catch(e=>{const el=$('storageStatus');if(el)el.textContent='خطا در ذخیره‌سازی؛ فوراً پشتیبان بگیر';console.error('IndexedDB save failed',e)});refresh();const el=$('storageStatus');if(el)el.textContent=localOK?'در حال ذخیره روی دستگاه…':'در حال ذخیره در پایگاه داده محلی…'}
+async function load(){try{const x=JSON.parse(localStorage.getItem(KEY));mergeState(x)}catch(e){}try{const saved=await readIndexedState();if(saved&&saved.payload&&saved.updatedAt>Number(localStorage.getItem(KEY+'_time')||0)){mergeState(saved.payload);try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'_time',String(saved.updatedAt))}catch(e){}}}catch(e){/* ذخیره‌سازی محلی جایگزین در دسترس می‌ماند. */} }
+function save(){const snapshot=JSON.stringify(data);let localOK=true;try{localStorage.setItem(KEY,snapshot);localStorage.setItem(KEY+'_time',String(Date.now()))}catch(e){localOK=false}writeIndexedState().catch(()=>{if(!localOK)toast('ذخیره‌سازی در دسترس نیست؛ لطفاً از اطلاعات پشتیبان بگیر')});refresh()}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));placeMobileMenu(id);$('pageTitle').textContent=({dashboard:'داشبورد',orders:'مدیریت سفارش و خدمات',invoices:'فاکتورساز هوشمند',accounts:'حسابداری',reports:'گزارش‌های مالی',finance:'ماشین‌حساب مالی',archive:'بایگانی اطلاعات',settings:'تنظیمات و پشتیبان‌گیری'})[id];if(id==='invoices')renderInvoices();if(id==='reports')renderReports();if(id==='accounts')renderTransactions();if(id==='archive')renderArchive()}
 const mobileDock=$('mobileNavDock');
@@ -403,7 +438,7 @@ document.querySelectorAll('.page').forEach(p=>tableLabelObserver.observe(p,{chil
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('store_theme',document.body.classList.contains('dark')?'dark':'light');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾'};
 if(localStorage.getItem('store_theme')==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀'}
-(async()=>{await load();try{await writeIndexedState()}catch(e){console.warn('IndexedDB migration:',e)}try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(e){}fillSettings();refresh();labelResponsiveTables();const st=$('storageStatus');if(st)st.textContent='آماده · ذخیره‌سازی محلی فعال';})().catch(e=>{console.error(e);const st=$('storageStatus');if(st)st.textContent='خطا در بارگذاری اطلاعات';});
+(async()=>{await load();try{await writeIndexedState()}catch(e){}try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(e){}fillSettings();refresh();labelResponsiveTables();})().catch(()=>{toast('بارگذاری اطلاعات کامل نشد؛ بخش پشتیبان‌گیری را بررسی کن')});
 window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}});
 </script>
 </body></html>
