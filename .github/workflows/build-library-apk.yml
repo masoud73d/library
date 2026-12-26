@@ -621,6 +621,9 @@ jobs:
           html:not(.dark) :is([role="listbox"],[data-dropdown-menu],.custom-dropdown-menu,.dropdown-menu,.select-menu) :is([role="option"],.dropdown-item,.select-option) { color:#243746!important; }
           html:not(.dark) :is([aria-haspopup="listbox"],[role="combobox"],[data-dropdown-trigger],.custom-dropdown-trigger,.select-trigger) { --library-select-text:#243746; }
           html:not(.dark) :is([role="listbox"],[data-dropdown-menu],.custom-dropdown-menu,.dropdown-menu,.select-menu) { --library-select-menu-text:#243746; }
+          /* Prevent Android long-press text selection and the Copy/Translate popup across every tool. Keep editable controls selectable. */
+          html,body,body * { -webkit-user-select:none!important; user-select:none!important; -webkit-touch-callout:none!important; }
+          input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable="true"] *,[role="textbox"],.monaco-editor,.CodeMirror,.cm-content,.allow-text-selection,[data-allow-text-selection] { -webkit-user-select:text!important; user-select:text!important; -webkit-touch-callout:default!important; }
           </style>
           """
           theme_boot = r"""
