@@ -509,20 +509,26 @@ public class MainActivity extends Activity {
 
         String url = uri.toString();
         String accept = "";
+        String fetchDestination = "";
         try {
             Map<String, String> requestHeaders = request.getRequestHeaders();
             if (requestHeaders != null) {
                 for (Map.Entry<String, String> header : requestHeaders.entrySet()) {
                     if ("accept".equalsIgnoreCase(header.getKey())) {
                         accept = header.getValue() == null ? "" : header.getValue().toLowerCase(Locale.ROOT);
-                        break;
+                    } else if ("sec-fetch-dest".equalsIgnoreCase(header.getKey())) {
+                        fetchDestination = header.getValue() == null ? "" : header.getValue().toLowerCase(Locale.ROOT);
                     }
                 }
             }
         } catch (Exception ignored) { }
         String path = uri.getPath() == null ? "" : uri.getPath().toLowerCase(Locale.ROOT);
-        boolean imageRequest = accept.contains("image/")
-                || path.matches(".*\\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)(\\?.*)?$");
+        // WebView versions differ in which request headers they expose. Recognize
+        // image requests through all three signals so extensionless image URLs
+        // are persisted too, instead of being fetched again on every page render.
+        boolean imageRequest = "image".equals(fetchDestination)
+                || accept.contains("image/")
+                || path.matches(".*\\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)$");
         if (!imageRequest) return null;
 
         File cacheDir = new File(getFilesDir(), "persistent-image-cache");
