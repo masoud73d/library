@@ -803,6 +803,12 @@ jobs:
           """
           for page in root.glob("*/index.html"):
               s = page.read_text(encoding="utf-8")
+              # Kasb-Yar has its own responsive navigation and select controls.
+              # Do not inject the global dropdown script into it: keep its native controls
+              # and avoid breaking its inline JavaScript in Android WebView.
+              if page.parent.name == "kasb-o-kar":
+                  page.write_text(s, encoding="utf-8")
+                  continue
               if page.parent.name == "fasle-yab" and "/* MASOUD_VISUAL_REDESIGN_V1 */" in s:
                   start = s.index("/* MASOUD_VISUAL_REDESIGN_V1 */")
                   end = s.find("/* GPS origin control */", start)
@@ -832,7 +838,7 @@ jobs:
           assert "library-unified-dropdowns" in distance and "LIBRARY_DISTANCE_LIGHT_THEME" in distance
           assert distance.count('id="library-select') >= 0
           pages = list(root.glob("*/index.html"))
-          missing = [str(p) for p in pages if "library-unified-dropdowns" not in p.read_text(encoding="utf-8")]
+          missing = [str(p) for p in pages if p.parent.name != "kasb-o-kar" and "library-unified-dropdowns" not in p.read_text(encoding="utf-8")]
           if missing:
               raise SystemExit("Unified dropdown injection missing: " + ", ".join(missing))
           print(f"Unified themed dropdowns and light-first theme injected into {len(pages)} offline tools.")
