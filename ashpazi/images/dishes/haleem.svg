@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f6e8d2"/><stop offset="1" stop-color="#e7c9a4"/></linearGradient><radialGradient id="b"><stop stop-color="#f4d59a"/><stop offset=".78" stop-color="#c88a45"/><stop offset="1" stop-color="#87502c"/></radialGradient><linearGradient id="bowl" x2="0" y2="1"><stop stop-color="#fff5e3"/><stop offset="1" stop-color="#c9a47a"/></linearGradient></defs>
+<rect width="900" height="600" fill="url(#bg)"/><ellipse cx="450" cy="500" rx="310" ry="38" fill="#9a6c45" opacity=".22"/>
+<path d="M170 270 Q450 220 730 270 L680 440 Q450 535 220 440Z" fill="url(#bowl)" stroke="#8c6343" stroke-width="12"/>
+<ellipse cx="450" cy="275" rx="280" ry="105" fill="#75452b"/><ellipse cx="450" cy="265" rx="263" ry="91" fill="url(#b)"/>
+<path d="M250 255 Q330 215 410 252 T575 250 T675 255" fill="none" stroke="#f8e5bb" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+<g fill="#8a4c26"><path d="M330 240 q35 -26 65 0 q-30 27 -65 0"/><path d="M490 285 q35 -26 65 0 q-30 27 -65 0"/><path d="M410 300 q25 -20 48 0 q-23 20 -48 0"/></g>
+<g fill="#d9b36b"><circle cx="365" cy="285" r="8"/><circle cx="555" cy="235" r="7"/><circle cx="460" cy="230" r="6"/><circle cx="590" cy="290" r="6"/></g>
+<g fill="#70452c" font-family="sans-serif" font-weight="700" text-anchor="middle"><text x="450" y="555" font-size="34">حلیم سنتی</text></g>
+</svg>
