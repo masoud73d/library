@@ -366,8 +366,9 @@ if(mobileDock&&sourceNav){
  mobileToggle.setAttribute('aria-expanded','false');
  mobileToggle.innerHTML='<span class="menu-toggle-icon">☷</span><span>منوی بخش‌ها</span><span class="menu-chevron">⌄</span>';
  mobileNav=sourceNav.cloneNode(true);mobileNav.classList.add('mobile-nav');mobileNav.removeAttribute('id');
- mobileNav.querySelectorAll('button').forEach(b=>{b.type='button';b.onclick=()=>{showPage(b.dataset.page);mobileNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')}});
- mobileDock.innerHTML='';mobileDock.append(mobileToggle,mobileNav);
+ const mobileButtons=mobileNav.querySelectorAll('button');
+ for(let i=0;i<mobileButtons.length;i++){const b=mobileButtons[i];b.type='button';b.onclick=()=>{showPage(b.dataset.page);mobileNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')}}
+ mobileDock.innerHTML='';mobileDock.appendChild(mobileToggle);mobileDock.appendChild(mobileNav);
  mobileToggle.onclick=()=>{const open=mobileNav.classList.toggle('open');mobileToggle.setAttribute('aria-expanded',String(open))};
 }
 function placeMobileMenu(id){
