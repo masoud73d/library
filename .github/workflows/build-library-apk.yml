@@ -98,7 +98,7 @@ jobs:
           grep -q '"earth-"' index.html
           grep -q '"hafez"' index.html
           grep -q 'library-hafez-poems-v1' tools/hafez/index.html
-          grep -q 'navigator.storage' tools/kasb-o-kar/index.html
+          grep -q 'navigator.storage' tools/kasb-o-kar/app.js
           test -s tools/earth-/index.html
           test -s tools/hafez/divan-list.json
           python3 -c 'import json; from pathlib import Path; x=json.loads(Path("tools/hafez/divan-list.json").read_text(encoding="utf-8")); assert len(x)==495, f"Expected 495 ghazals, got {len(x)}"'
