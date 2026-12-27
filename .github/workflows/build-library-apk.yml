@@ -203,7 +203,7 @@ jobs:
             [coding-]=0662302658a65caa43ba0366d762758bc9f0e5fd
             [internet]=2461c874478a3e67f9373a48bfe19a790bafd39d
             [notebook-]=0be3540318e246ee86e8b299043ae1835e4f1576
-            [qotb-nama]=fdbdc96bb03ba0429730f456b84d7301fbf3a5d6
+            [qotb-nama]=9fc51c96c714e4f200b123060a13c9b9d0e62aa3
           )
           declare -A TOOLS=(
             [jadval-tanavobi]=jadval-tanavobi
